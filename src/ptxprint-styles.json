@@ -1,0 +1,693 @@
+{
+ "source": {
+  "ptxprint": "gtkstyleditor.py stylemap/topLevelOrder/dialogKeys, ptxprint.glade tb_StyleEditor",
+  "commit": "486e63b232c67c85438b795cde24c7e2244a54a0"
+ },
+ "tab": "tb_StyleEditor",
+ "level": 5,
+ "categories": [
+  "Identification",
+  "Introduction",
+  "Chapters & Verses",
+  "Paragraphs",
+  "Poetry",
+  "Titles & Headings",
+  "Tables",
+  "Lists",
+  "Footnotes",
+  "Cross References",
+  "Special Text",
+  "Character Styling",
+  "Cover",
+  "Diglot",
+  "Module",
+  "Peripheral Materials",
+  "Peripheral References",
+  "Extended Study Content",
+  "Strong's Index",
+  "Milestones",
+  "Conditional text",
+  "Breaks",
+  "Other",
+  "Obsolete & Deprecated"
+ ],
+ "groups": [
+  {
+   "id": "ex_styChar",
+   "label": "Character settings"
+  },
+  {
+   "id": "ex_styPara",
+   "label": "Paragraph settings"
+  },
+  {
+   "id": "ex_styNote",
+   "label": "Note settings"
+  },
+  {
+   "id": "ex_styTable",
+   "label": "Table settings"
+  },
+  {
+   "id": "ex_stySB",
+   "label": "Sidebar settings"
+  }
+ ],
+ "controls": [
+  {
+   "id": "bl_font_styFontName",
+   "key": "font",
+   "kind": "font",
+   "label": "Font",
+   "level": 5,
+   "group": "ex_styChar",
+   "line": 33166,
+   "resettable": true
+  },
+  {
+   "id": "col_styColor",
+   "key": "Color",
+   "kind": "colour",
+   "label": "Color",
+   "tooltip": "Sets text color for text in this style.",
+   "default": "x000000",
+   "level": 5,
+   "group": "ex_styChar",
+   "line": 33325,
+   "resettable": true
+  },
+  {
+   "id": "s_styFontSize",
+   "key": "FontSize",
+   "kind": "number",
+   "label": "Font size factor",
+   "tooltip": "This is a factor or proportion of the base font size.\nSo 1.0 is the same as the base font size from the \nLayout tab. (Not available for \\p, which always\nuses the Base Font Size.)",
+   "default": 1,
+   "level": 5,
+   "group": "ex_styChar",
+   "line": 33180,
+   "resettable": true,
+   "min": 0.1,
+   "max": 50.0,
+   "step": 0.01,
+   "digits": 2,
+   "labelSwitched": "Font scale"
+  },
+  {
+   "id": "c_styFaceBold",
+   "key": "Bold",
+   "kind": "check",
+   "label": "Bold",
+   "default": false,
+   "level": 5,
+   "group": "ex_styChar",
+   "line": 33227,
+   "resettable": true
+  },
+  {
+   "id": "c_styFaceItalic",
+   "key": "Italic",
+   "kind": "check",
+   "label": "Italic",
+   "default": false,
+   "level": 5,
+   "group": "ex_styChar",
+   "line": 33243,
+   "resettable": true
+  },
+  {
+   "id": "c_stySmallCap",
+   "key": "Smallcaps",
+   "kind": "check",
+   "label": "SmallCaps",
+   "default": false,
+   "level": 5,
+   "group": "ex_styChar",
+   "line": 33282,
+   "resettable": true
+  },
+  {
+   "id": "c_styFaceSuperscript",
+   "key": "Superscript",
+   "kind": "check",
+   "label": "Superscript",
+   "tooltip": "The superscript option overrides these settings:\n   Font Size Factor is set to 0.75\n   Raise is set to 0.85 times the x-height of the font (which\n   defaults to 1/2 the ascent if not specified in the font).",
+   "default": false,
+   "level": 5,
+   "group": "ex_styChar",
+   "line": 33260,
+   "resettable": true
+  },
+  {
+   "id": "s_styRaise",
+   "key": "Raise",
+   "kind": "number",
+   "label": "Raise",
+   "tooltip": "How much to raise the text (in pts).",
+   "default": 0,
+   "level": 5,
+   "group": "ex_styChar",
+   "line": 33300,
+   "resettable": true,
+   "min": -50.0,
+   "max": 50.0,
+   "step": 0.1,
+   "digits": 2
+  },
+  {
+   "id": "c_styFaceUnderline",
+   "key": "Underline",
+   "kind": "check",
+   "label": "Underline",
+   "tooltip": "Note that underlining in printed scripture\ntext is actively discouraged.",
+   "default": false,
+   "level": 5,
+   "group": "ex_styChar",
+   "line": 33438,
+   "resettable": false
+  },
+  {
+   "id": "fcb_styJustification",
+   "key": "Justification",
+   "kind": "list",
+   "label": "Alignment",
+   "tooltip": "If text is justified but Justify Paragraphs is turned off on the\nBody tab then an alignment of Justified here is treated as \nLeft, (and maybe swapped if Right-to-Left).\n\nWhen the Writing system text flow direction is Right-to-Left\nthe interpretation of Left and Right is swapped. Top-to-Bottom\nflow is treated as Left-to-Right.\n\nInner vs Outer (used for Marginal Notes, Xrefs or Headings)\n  Inner = closer to the center:\n    In a 2-column layout: closer to the space between columns.\n    In a 1-column layout: closer to the spine of the page spread.\n  Outer = further from the center:\n    In a 2-column layout: closer to the outer edge of the page.\n    In a 1-column layout: closer to the outer edge of the page spread.\n  Note: Marginal notes cannot switch sides mid-paragraph \n             if the page or column changes.",
+   "default": "Justified",
+   "level": 5,
+   "group": "ex_styPara",
+   "line": 33548,
+   "resettable": true,
+   "options": [
+    {
+     "value": "Justified",
+     "label": "Justified"
+    },
+    {
+     "value": "Left",
+     "label": "Left"
+    },
+    {
+     "value": "LeftBal",
+     "label": "LeftBal"
+    },
+    {
+     "value": "Center",
+     "label": "Center"
+    },
+    {
+     "value": "Right",
+     "label": "Right"
+    },
+    {
+     "value": "Inner",
+     "label": "Inner"
+    },
+    {
+     "value": "Outer",
+     "label": "Outer"
+    }
+   ]
+  },
+  {
+   "id": "s_styFirstLineIndent",
+   "key": "FirstLineIndent",
+   "kind": "number",
+   "label": "First line indent factor",
+   "tooltip": "This is multiplied by the Base Paragraph Indent\nvalue (specified on the Layout tab) to get the final\nindentation amount.",
+   "default": "0",
+   "level": 5,
+   "group": "ex_styPara",
+   "line": 33588,
+   "resettable": true,
+   "min": -50.0,
+   "max": 50.0,
+   "step": 0.01,
+   "digits": 2
+  },
+  {
+   "id": "s_styLeftMargin",
+   "key": "LeftMargin",
+   "kind": "number",
+   "label": "Left indent factor",
+   "tooltip": "This is multiplied by the Base Paragraph Indent\nvalue (specified on the Layout tab) to get the final\nindentation amount. \n\nWhen the Writing system text flow direction is Right-to-Left\nthe interpretation of Left and Right is swapped.",
+   "default": 0,
+   "level": 5,
+   "group": "ex_styPara",
+   "line": 33610,
+   "resettable": true,
+   "min": -100.0,
+   "max": 100.0,
+   "step": 0.01,
+   "digits": 2
+  },
+  {
+   "id": "s_styRightMargin",
+   "key": "RightMargin",
+   "kind": "number",
+   "label": "Right indent factor",
+   "tooltip": "This is multiplied by the Base Paragraph Indent\nvalue (specified on the Layout tab) to get the final\nindentation amount.\n\nWhen the Writing system text flow direction is Right-to-Left\nthe interpretation of Left and Right is swapped.",
+   "default": 0,
+   "level": 5,
+   "group": "ex_styPara",
+   "line": 33633,
+   "resettable": true,
+   "min": 0.0,
+   "max": 100.0,
+   "step": 0.01,
+   "digits": 2
+  },
+  {
+   "id": "s_styLineSpacing",
+   "key": "LineSpacing",
+   "kind": "number",
+   "label": "Line spacing factor",
+   "tooltip": "This is a proportion of the base line spacing.\nSo 1.0 is the same as the base line spacing from the Layout tab.\nIf Absolute Spacing is set, then this value is the line spacing in pts.",
+   "default": 1,
+   "level": 5,
+   "group": "ex_styPara",
+   "line": 33656,
+   "resettable": true,
+   "min": 0.0,
+   "max": 72.0,
+   "step": 0.01,
+   "digits": 2,
+   "labelSwitched": "Baseline"
+  },
+  {
+   "id": "s_stySpaceBefore",
+   "key": "SpaceBefore",
+   "kind": "number",
+   "label": "Space before factor",
+   "tooltip": "Amount of space to insert before the paragraph. The actual space is this factor multiplied by the base line spacing from the Layout tab.",
+   "default": 0,
+   "level": 5,
+   "group": "ex_styPara",
+   "line": 33698,
+   "resettable": true,
+   "min": -1.0,
+   "max": 5.0,
+   "step": 0.01,
+   "digits": 2
+  },
+  {
+   "id": "s_stySpaceAfter",
+   "key": "SpaceAfter",
+   "kind": "number",
+   "label": "Space after factor",
+   "tooltip": "Amount of space to insert after the paragraph. The actual space is this factor multiplied by the base line spacing from the Layout tab.",
+   "default": 0,
+   "level": 5,
+   "group": "ex_styPara",
+   "line": 33721,
+   "resettable": true,
+   "min": -1.0,
+   "max": 5.0,
+   "step": 0.01,
+   "digits": 2
+  },
+  {
+   "id": "s_styNonJustifiedFill",
+   "key": "NonJustifiedFill",
+   "kind": "number",
+   "label": "Maximum ragged space",
+   "tooltip": "How much of the column-width can be\nempty space at a non-justified edge? This\naffects mid-paragraph line-breaking and \nmay cause stretching of other spacing if \nthe line would be too short otherwise. It \ndoes not stop the final line of a paragraph\nfrom being shorter.\n\nThis value is set as the proportion of the\ncolumn width, with sensible values being\nwith the range of 0.20 to 0.75 (where 1.00\nrepresents the entire column width).\nDiscretionary breaks (//) will be ignored if \nbreaking there would leave more than this \nmuch space.",
+   "default": 0.25,
+   "level": 5,
+   "group": "ex_styPara",
+   "line": 33994,
+   "resettable": true,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "digits": 2
+  },
+  {
+   "id": "t_styCallerStyle",
+   "key": "CallerStyle",
+   "kind": "text",
+   "label": "Caller style",
+   "tooltip": "The style which is used to style the caller\nin the main text. If none is specified then\n\\v is used.",
+   "default": "",
+   "level": 5,
+   "group": "ex_styNote",
+   "line": 34296,
+   "resettable": true
+  },
+  {
+   "id": "t_styNoteCallerStyle",
+   "key": "NoteCallerStyle",
+   "kind": "text",
+   "label": "Note caller style",
+   "tooltip": "The style which is used to style the caller\nin the note itself. If none is specified then\n\\v is used.",
+   "default": "",
+   "level": 5,
+   "group": "ex_styNote",
+   "line": 34309,
+   "resettable": true
+  },
+  {
+   "id": "t_NoteBlendInto",
+   "key": "NoteBlendInto",
+   "kind": "text",
+   "label": "Note blend into style",
+   "tooltip": "Insert the notes of the marker being defined\ninto the collection of notes in the\nmarker specified here.\n\nFor example, if when defining the \\x style,\nif this value was set to f then all cross references\nwould be blended into the \\f footnotes.",
+   "default": "",
+   "level": 5,
+   "group": "ex_styNote",
+   "line": 34322,
+   "resettable": true
+  },
+  {
+   "id": "s_styCallerRaise",
+   "key": "CallerRaise",
+   "kind": "number",
+   "label": "Caller raise",
+   "tooltip": "Raise the caller in the main text by\nthis number of points.",
+   "default": 0,
+   "level": 5,
+   "group": "ex_styNote",
+   "line": 34122,
+   "resettable": true,
+   "min": -20.0,
+   "max": 20.0,
+   "step": 0.1,
+   "digits": 1
+  },
+  {
+   "id": "s_styNoteCallerRaise",
+   "key": "NoteCallerRaise",
+   "kind": "number",
+   "label": "Note caller raise",
+   "tooltip": "Raise the caller in the note by\nthis number of points.",
+   "default": 0,
+   "level": 5,
+   "group": "ex_styNote",
+   "line": 34145,
+   "resettable": true,
+   "min": -20.0,
+   "max": 20.0,
+   "step": 0.1,
+   "digits": 1
+  },
+  {
+   "id": "t_sbPgPos",
+   "key": "Position",
+   "kind": "text",
+   "label": "Size and position",
+   "tooltip": "Choose the frame size and position of\nthis category of sidebar on the page.",
+   "default": "t",
+   "level": 5,
+   "group": "ex_stySB",
+   "line": 34678,
+   "resettable": false
+  },
+  {
+   "id": "s_sbWidth",
+   "key": "Scale",
+   "kind": "number",
+   "label": "Width",
+   "tooltip": "Sidebar width as a proportion of the\ncolumn/page width (1.0 = full width,\n0.5 = half width).",
+   "default": 1,
+   "level": 5,
+   "group": "ex_stySB",
+   "line": 34530,
+   "resettable": true,
+   "min": 0.25,
+   "max": 2.5,
+   "step": 0.05,
+   "digits": 2
+  },
+  {
+   "id": "s_sbAlpha",
+   "key": "Alpha",
+   "kind": "number",
+   "label": "Alpha",
+   "tooltip": "The transparency or alpha value\nof the background colour: \n0 is transparent, 1 is solid.",
+   "default": 0.5,
+   "level": 5,
+   "group": "ex_stySB",
+   "line": 34505,
+   "resettable": true,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.05,
+   "digits": 2
+  },
+  {
+   "id": "col_sb_backColor",
+   "key": "BgColor",
+   "kind": "colour",
+   "label": "Color",
+   "tooltip": "Sets the background color for the sidebar.",
+   "default": "0.8 0.8 0.8",
+   "level": 5,
+   "group": "ex_stySB",
+   "line": 34488,
+   "resettable": true
+  },
+  {
+   "id": "fcb_stytcVpos",
+   "key": "VerticalAlign",
+   "kind": "list",
+   "label": "Vertical position",
+   "tooltip": "Where text sits vertically in a table cell\nthat is shorter than the tallest cell in\nthe row. Gridded Center keeps the text\non whole lines.",
+   "level": 5,
+   "group": "ex_styTable",
+   "line": 34411,
+   "resettable": false,
+   "options": [
+    {
+     "value": "t",
+     "label": "Top"
+    },
+    {
+     "value": "c",
+     "label": "Center"
+    },
+    {
+     "value": "b",
+     "label": "Bottom"
+    },
+    {
+     "value": "g",
+     "label": "Gridded Center"
+    }
+   ]
+  },
+  {
+   "id": "c_styFontScale",
+   "key": "_fontsize",
+   "kind": "check",
+   "label": "Scale relative to parent",
+   "tooltip": "Normally the Font Size is relative to the Base Font Size\n(Layout tab). Tick this to make it relative to the\nsize of the surrounding text instead. Note that \n\\p has a FontSize of 12 in the underlying stylesheet.",
+   "default": false,
+   "level": 5,
+   "group": "ex_styChar",
+   "line": 33203,
+   "resettable": true
+  },
+  {
+   "id": "c_styAbsoluteLineSpacing",
+   "key": "_linespacing",
+   "kind": "check",
+   "label": "Use absolute spacing (in pts)",
+   "tooltip": "The Line Spacing is usually calculated as a factor of the Font Size. If you prefer to specify an exact/absolute line spacing (in points), then enable this option.",
+   "default": false,
+   "level": 5,
+   "group": "ex_styPara",
+   "line": 33680,
+   "resettable": true
+  },
+  {
+   "id": "c_styTextProperties",
+   "key": "_publishable",
+   "kind": "check",
+   "label": "Include contents of marker",
+   "tooltip": "Uncheck this option to set the marker to\n\"non-publishable\" so the contents of this \nmarker will not be included in the output.",
+   "default": false,
+   "level": 5,
+   "line": 34865,
+   "resettable": true
+  }
+ ],
+ "buttons": {
+  "btn_styAdd": {
+   "label": "Add",
+   "tooltip": "Find a style within the appropriate section which is similar to the new style you wish to create. Then click this Add button to create a new style based on the currently selected style."
+  },
+  "btn_styDel": {
+   "label": "Del",
+   "tooltip": "Click to delete this style (only styles\nyou have added can be deleted).\nWarning: There is no \nconfirmation or undo!"
+  },
+  "btn_styReset": {
+   "label": "Reset",
+   "tooltip": "Click to remove all changes made to\nthis style, returning it to the values\nin the underlying stylesheets."
+  },
+  "btn_styEdit": {
+   "label": "Edit",
+   "tooltip": "Click to Edit additional  \nproperties for this style."
+  }
+ },
+ "search": {
+  "label": "Find",
+  "tooltip": "If you are not sure which category\nyour marker can be found under,\nthen use this Search tool to find\nthe marker you need."
+ },
+ "filter": {
+  "tooltip": "Enable (or disable) the filter to\nonly show markers that are in \nuse in the current set of books."
+ },
+ "dialog": [
+  {
+   "key": "Marker",
+   "id": "t_styMarker",
+   "label": "Marker",
+   "required": true,
+   "tooltip": "The marker code without the backslash,\ne.g. zpeople. It can only be set when\nadding a new style."
+  },
+  {
+   "key": "EndMarker",
+   "id": "t_styEndMarker",
+   "label": "End marker",
+   "required": false,
+   "tooltip": "If the closing marker for this marker is not the same as the marker followed by a * then enter it here. For example, with paired milestones, do not create a new milestone just specify the closing milestone marker here."
+  },
+  {
+   "key": "Name",
+   "id": "t_styName",
+   "label": "Name",
+   "required": false,
+   "tooltip": "Consists of: Marker..Endmarker - Group - short description \nand helps to place the marker in the tree listing all markers."
+  },
+  {
+   "key": "Description",
+   "id": "txbf_styDesc",
+   "label": "Description",
+   "required": false,
+   "tooltip": "You can say what you like here to\ndescribe the purpose of the style."
+  },
+  {
+   "key": "mrktype",
+   "id": "fcb_styType",
+   "label": "Type",
+   "required": true,
+   "tooltip": "[Required] This tells PTXprint what kind of\nmarker this is.",
+   "options": [
+    {
+     "value": "header",
+     "label": "Header"
+    },
+    {
+     "value": "title",
+     "label": "Title"
+    },
+    {
+     "value": "introduction",
+     "label": "Introduction"
+    },
+    {
+     "value": "introchar",
+     "label": "Introduction Character"
+    },
+    {
+     "value": "sectionpara",
+     "label": "Section Paragraph"
+    },
+    {
+     "value": "versepara",
+     "label": "Verse Paragraph"
+    },
+    {
+     "value": "char",
+     "label": "Character"
+    },
+    {
+     "value": "list",
+     "label": "List"
+    },
+    {
+     "value": "listchar",
+     "label": "List Character"
+    },
+    {
+     "value": "milestone",
+     "label": "Milestone"
+    },
+    {
+     "value": "standalone",
+     "label": "Standalone Milestone"
+    },
+    {
+     "value": "otherpara",
+     "label": "Other Paragraph"
+    },
+    {
+     "value": "crossreference",
+     "label": "Cross Reference"
+    },
+    {
+     "value": "crossreferencechar",
+     "label": "Cross Reference Character"
+    },
+    {
+     "value": "footnote",
+     "label": "Footnote"
+    },
+    {
+     "value": "footnotecharacter",
+     "label": "Footnote Character"
+    },
+    {
+     "value": "cell",
+     "label": "Cell"
+    },
+    {
+     "value": "attrib",
+     "label": "Attribute"
+    },
+    {
+     "value": "ident",
+     "label": "Identification"
+    },
+    {
+     "value": "internal",
+     "label": "Internal"
+    }
+   ]
+  }
+ ],
+ "hoverHelp": [
+  {
+   "label": "Why are some parameters bold?",
+   "tooltip": "When a setting's name is in bold it indicates that \nthe value is different from what is in the stylesheet.\n\nNote that you can click on a bold setting name of \nany parameter to RESET it to the stylesheet value."
+  },
+  {
+   "label": "How are stylesheets applied?",
+   "tooltip": "Stylesheets are applied in this order with later settings overriding earlier settings:\n\nusfm_sb.sty is the underlying Paratext stylesheet (uneditable).\n\nptx2pdf.sty contains PTXprint application modifications to make things work better (uneditable).\n\nOptional: custom.sty contains style modifications that are project-wide and also affect display of text within Paratext itself (can be edited from the Advanced tab). Typically used to add project-specific markers.\n\nptxprint.sty contains the config's settings as edited by this Styles editor.\n\nOptional: ptxprint-mods.sty can be edited from the Advanced tab. Because it comes last, it takes priority."
+  }
+ ],
+ "notBuilt": [
+  {
+   "id": "btn_sbBorders",
+   "label": "Borders…",
+   "tooltip": "Click for additional settings\nto control the look of borders\nfor this category of sidebar.",
+   "why": "PTXprint's Borders dialog (borderstyle.py, about 40 settings) is not built yet"
+  },
+  {
+   "id": "btn_sbFGIDia",
+   "label": "Foreground image…",
+   "tooltip": "Click for additional settings\nto use a foreground image\nfor this category of sidebar.",
+   "why": "PTXprint's Foreground image dialog (imagestyle.py) picks a file with its own chooser; not built yet"
+  },
+  {
+   "id": "btn_sbBGIDia",
+   "label": "Background image…",
+   "tooltip": "Click for additional settings\nto use a background image\nfor this category of sidebar.",
+   "why": "PTXprint's Background image dialog (imagestyle.py) picks a file with its own chooser; not built yet"
+  },
+  {
+   "id": "btn_sbSizePosition",
+   "label": "Size and position…",
+   "tooltip": "Choose the frame size and position of\nthis category of sidebar on the page.",
+   "why": "PTXprint's Size and position dialog is not built yet; type the position code in the box beside it"
+  }
+ ]
+}

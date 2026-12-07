@@ -1,0 +1,17 @@
+{
+  "built": "2026-12-02T22:42:14",
+  "ptxprintCommit": "486e63b232c67c85438b795cde24c7e2244a54a0",
+  "pinnedCommit": "486e63b232c67c85438b795cde24c7e2244a54a0",
+  "ptxprintLocalChanges": 0,
+  "pythonVersion": "3.14.3",
+  "pythonDll": "python314",
+  "sizesMB": {
+    "python": 114.9,
+    "ptxprint/python (package)": 65.5,
+    "ptxprint/xetex": 45.1,
+    "ptxprint/src (macros)": 3.5,
+    "ptxprint/fonts": 3.6,
+    "bridge": 0.1,
+    "total": 232.7
+  }
+}

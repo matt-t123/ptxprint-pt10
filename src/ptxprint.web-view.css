@@ -1,0 +1,17 @@
+@import './tailwind.css';
+
+/* The page, or the two facing pages of a spread, centred on the desk */
+.ptx-pdf-spread {
+  align-items: flex-start;
+  display: flex;
+  justify-content: center;
+  min-width: min-content;
+}
+
+/* Pages of the PDF preview: white paper on the desk, with a soft edge */
+.ptx-pdf-page {
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 25%);
+  display: block;
+  flex: none;
+}

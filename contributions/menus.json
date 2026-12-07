@@ -1,0 +1,38 @@
+{
+  "mainMenu": {
+    "columns": {},
+    "groups": {},
+    "items": []
+  },
+  "defaultWebViewTopMenu": {
+    "columns": {},
+    "groups": {
+      "ptxprintPt10.exportOrPrint": {
+        "menuItem": "ptxprintPt10.exportOrPrintSubmenu",
+        "order": 1,
+        "isExtensible": true
+      }
+    },
+    "items": [
+      {
+        "id": "ptxprintPt10.exportOrPrintSubmenu",
+        "label": "%ptxprintPt10_menu_exportOrPrint%",
+        "localizeNotes": "≡ tab menu > Project > Export or print ▸ (a flyout holding PDF in this version; RTF and USX belong to another area, and the flyout stays extensible for them). Paratext 10 has no separate Print command; printing goes through this item.",
+        "group": "platform.projectTop",
+        "order": 40
+      },
+      {
+        "label": "%ptxprintPt10_menu_pdf%",
+        "localizeNotes": "≡ tab menu > Project > Export or print > PDF (opens the Export to PDF dialog for this project; no “…” after PDF, a product decision)",
+        "group": "ptxprintPt10.exportOrPrint",
+        "order": 1,
+        "command": "ptxprintPt10.open"
+      }
+    ]
+  },
+  "defaultWebViewContextMenu": {
+    "groups": {},
+    "items": []
+  },
+  "webViewMenus": {}
+}

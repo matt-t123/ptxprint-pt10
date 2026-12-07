@@ -1,0 +1,1262 @@
+{
+  "metadata": {
+    "%ptxprintPt10_dialogTitle%": {
+      "notes": "Title of the PDF dialog. {projectName} is the project's short name; {fullName} is its full name."
+    },
+    "%ptxprintPt10_savedSettings_missingFonts%": {
+      "notes": "{fonts} is a list of font names; {tab} is the name of a PTXprint settings tab (English, from PTXprint). \"Body text (regular)\" is PTXprint's label for the font setting."
+    },
+    "%ptxprintPt10_savedSettings_fontReplaced%": {
+      "notes": "{fonts} is a list of font names; {font} is one font name."
+    },
+    "%ptxprintPt10_requiresOn%": {
+      "notes": "Shown under a setting that is disabled. {label} is the label of the PTXprint setting that must be turned on (English, from PTXprint)."
+    },
+    "%ptxprintPt10_requiresValue%": {
+      "notes": "Shown under a setting that is disabled. {label} is a PTXprint setting's label, {value} one of its choices (English, from PTXprint)."
+    },
+    "%ptxprintPt10_requiresValues%": {
+      "notes": "Shown under a setting that is disabled. {label} is a PTXprint setting's label, {values} a comma-separated list of its choices (English, from PTXprint)."
+    },
+    "%ptxprintPt10_colourHint%": {
+      "notes": "#rrggbb and rgb(r, g, b) are color codes: keep them as they are."
+    },
+    "%ptxprintPt10_colourBad%": {
+      "notes": "#rrggbb, rgb(r, g, b) and #1c71d8 are color codes: keep them as they are."
+    },
+    "%ptxprintPt10_result_pages%": {
+      "notes": "{pages} is a page count (more than one); {seconds} is a number."
+    },
+    "%ptxprintPt10_result_onePage%": {
+      "notes": "{seconds} is a number."
+    },
+    "%ptxprintPt10_preview_tooLarge%": {
+      "notes": "{size} is a whole number of megabytes."
+    },
+    "%ptxprintPt10_font_missingLetters%": {
+      "notes": "{count} is a number of characters."
+    },
+    "%ptxprintPt10_coverage_warning%": {
+      "notes": "{font} is a font name; {count} a number; {sample} a few characters separated by spaces."
+    },
+    "%ptxprintPt10_configName_new%": {
+      "notes": "{name} is the name the user typed for a new configuration."
+    },
+    "%ptxprintPt10_saved%": {
+      "notes": "{name} is the name of a configuration."
+    },
+    "%ptxprintPt10_fontFollows%": {
+      "notes": "{font} is a font name."
+    },
+    "%ptxprintPt10_pdf_page%": {
+      "notes": "Accessible name of one page of the PDF. {page} is a page number."
+    },
+    "%ptxprintPt10_closeHint%": {
+      "notes": "× is the close button on the window's tab."
+    },
+    "%ptxprintPt10_created%": {
+      "notes": "{name} is the file name of the PDF that was made."
+    },
+    "%ptxprintPt10_saveCopy_exists%": {
+      "notes": "{name} is a file name."
+    },
+    "%ptxprintPt10_saveCopy_done%": {
+      "notes": "{path} is the full path of the copy."
+    },
+    "%ptxprintPt10_requiresOff%": {
+      "notes": "{label} is the label of a PTXprint check box (English, from PTXprint)."
+    },
+    "%ptxprintPt10_reset%": {
+      "notes": "Button on the Basic tab: puts PTXprint's defaults back for every setting of the layout, as unsaved changes. PTXprint's own label."
+    },
+    "%ptxprintPt10_delete%": {
+      "notes": "Button on the Basic tab: deletes the chosen layout configuration after asking."
+    },
+    "%ptxprintPt10_delete_tooltip%": {
+      "notes": "PTXprint's tooltip, first sentence, in sentence case."
+    },
+    "%ptxprintPt10_delete_confirm%": {
+      "notes": "{name} is a configuration name."
+    },
+    "%ptxprintPt10_delete_done%": {
+      "notes": "{name} and {next} are configuration names."
+    },
+    "%ptxprintPt10_reset_setting%": {
+      "notes": "Button beside a setting (copyright, callers, colophon, tab groups): puts PTXprint's default for it back."
+    },
+    "%ptxprintPt10_reset_noCopyright%": {
+      "notes": "PTXprint's own message, word for word."
+    },
+    "%ptxprintPt10_reset_copyright_done%": {
+      "notes": "{label} is a PTXprint setting label."
+    },
+    "%ptxprintPt10_reset_callers_done%": {
+      "notes": "{label} is a PTXprint setting label."
+    },
+    "%ptxprintPt10_reset_colophon_done%": {
+      "notes": "{label} is a PTXprint setting label."
+    },
+    "%ptxprintPt10_reset_tabGroups_done%": {
+      "notes": "{label} is a PTXprint setting label."
+    },
+    "%ptxprintPt10_path_inProject%": {
+      "notes": "{path} is a file path."
+    },
+    "%ptxprintPt10_path_inProjects%": {
+      "notes": "{path} is a file path."
+    },
+    "%ptxprintPt10_path_withPtxprint%": {
+      "notes": "{path} is a file path."
+    },
+    "%ptxprintPt10_path_inOutput%": {
+      "notes": "{path} is a file path."
+    },
+    "%ptxprintPt10_files_discarded%": {
+      "notes": "{file} is a file name such as changes.txt."
+    },
+    "%ptxprintPt10_files_editTip%": {
+      "notes": "{file} is a file name such as changes.txt."
+    },
+    "%ptxprintPt10_files_viewTip%": {
+      "notes": "{file} is a file name such as custom.sty."
+    },
+    "%ptxprintPt10_files_notUsed%": {
+      "notes": "{label} is a PTXprint setting's label (English, from PTXprint)."
+    },
+    "%ptxprintPt10_frt_basic%": {
+      "notes": "PTXprint's own wording (uppercase first word, line break kept)."
+    },
+    "%ptxprintPt10_frt_codesText%": {
+      "notes": "PTXprint's own help text. Keep every code (\\nopagenums, \\zvar|…\\* and so on) exactly as it is."
+    },
+    "%ptxprintPt10_frt_generated%": {
+      "notes": "{template} is BASIC, ADVANCED, DIGLOT or PARATEXT (PTXprint’s template names)."
+    },
+    "%ptxprintPt10_frt_localFrontMatter%": {
+      "notes": "{label} is PTXprint's label “Local front matter”; FRTlocal.sfm is a file name."
+    },
+    "%ptxprintPt10_vars_added%": {
+      "notes": "{names} is a comma-separated list of variable names."
+    },
+    "%ptxprintPt10_viewer_fromRun%": {
+      "notes": "{when} is a date and time, e.g. 2026-12-03 14:05."
+    },
+    "%ptxprintPt10_pic_loadError%": {
+      "notes": "{error} is an error message in English from the engine."
+    },
+    "%ptxprintPt10_pic_generated%": {
+      "notes": "{books} is a list of book codes (e.g. MAT MRK); {count} a number."
+    },
+    "%ptxprintPt10_pic_refreshed%": {
+      "notes": "{count} is a number. 'Done!' is PTXprint's own wording."
+    },
+    "%ptxprintPt10_pic_refreshMissing%": {
+      "notes": "{count} is a number. Generate is the name of a button."
+    },
+    "%ptxprintPt10_pic_deleted%": {
+      "notes": "{anchor} is a picture's anchor reference, e.g. JHN 4.6."
+    },
+    "%ptxprintPt10_pic_unreadable%": {
+      "notes": "{count} is a number of lines."
+    },
+    "%ptxprintPt10_pic_noList%": {
+      "notes": "\\fig is a USFM marker: keep it as it is."
+    },
+    "%ptxprintPt10_pic_addPlaceholder%": {
+      "notes": "CN01673C.JPG is a file name: keep it as it is."
+    },
+    "%ptxprintPt10_pic_anchorMissing%": {
+      "notes": "GEN 14.19 is a book code and reference: keep it as it is. 'Anchor ref' is PTXprint's label."
+    },
+    "%ptxprintPt10_styles_notForP%": {
+      "notes": "\\p is a USFM marker: keep it as it is. \"Base Font Size\" is PTXprint's name for a setting."
+    },
+    "%ptxprintPt10_styles_add_exists%": {
+      "notes": "{marker} is a USFM marker code; keep the backslash before it."
+    },
+    "%ptxprintPt10_act_waitFor%": {
+      "notes": "{action} is the label of the button whose action is running, e.g. \"Import settings\"."
+    },
+    "%ptxprintPt10_act_pub_add_tip%": {
+      "notes": "PTXprint's tooltip; \\zvars is a USFM marker, not translated."
+    },
+    "%ptxprintPt10_act_pub_status%": {
+      "notes": "PTXprint's own words. {chosen} and {total} are numbers."
+    },
+    "%ptxprintPt10_act_pub_invalid%": {
+      "notes": "{n} is a number."
+    },
+    "%ptxprintPt10_act_pub_copyOf%": {
+      "notes": "{name} is a publication name."
+    },
+    "%ptxprintPt10_act_pub_booksOf%": {
+      "notes": "{name} is a publication name."
+    },
+    "%ptxprintPt10_act_pub_details%": {
+      "notes": "{name} is a publication name."
+    },
+    "%ptxprintPt10_act_pub_deleteAsk%": {
+      "notes": "PTXprint's own words. {name} is a publication name."
+    },
+    "%ptxprintPt10_act_pub_deleted%": {
+      "notes": "{name} is a publication name."
+    },
+    "%ptxprintPt10_act_pub_added%": {
+      "notes": "{name} is a publication name."
+    },
+    "%ptxprintPt10_act_pub_printing%": {
+      "notes": "{name} is a publication name; {n} and {total} are numbers."
+    },
+    "%ptxprintPt10_act_pub_printed%": {
+      "notes": "{files} is a list of \"publication: file name\" pairs."
+    },
+    "%ptxprintPt10_act_pub_failed%": {
+      "notes": "{list} is a list of \"publication: reason\" pairs."
+    },
+    "%ptxprintPt10_act_pub_skipped%": {
+      "notes": "{list} is a list of publication names, each with its reason."
+    },
+    "%ptxprintPt10_act_pub_stopped%": {
+      "notes": "{n} and {total} are numbers."
+    },
+    "%ptxprintPt10_act_pub_booksUnknown%": {
+      "notes": "PTXprint's own words. {codes} is a list of book codes as typed."
+    },
+    "%ptxprintPt10_act_pub_nameExists%": {
+      "notes": "PTXprint's own words. {name} is a publication name."
+    },
+    "%ptxprintPt10_act_pub_name%": {
+      "notes": "PTXprint's column title."
+    },
+    "%ptxprintPt10_act_pub_books%": {
+      "notes": "PTXprint's column title."
+    },
+    "%ptxprintPt10_act_help_link%": {
+      "notes": "PTXprint's link text: the parts of its website, not translated as a sentence."
+    },
+    "%ptxprintPt10_act_help_archived%": {
+      "notes": "{name} is a file name."
+    },
+    "%ptxprintPt10_act_help_report_title%": {
+      "notes": "{name} is a file name; {made} a date and time."
+    },
+    "%ptxprintPt10_act_fonts_added%": {
+      "notes": "{n} is a number; {fonts} a list of font names."
+    },
+    "%ptxprintPt10_act_fonts_none%": {
+      "notes": "{n} is a number."
+    },
+    "%ptxprintPt10_act_missing_found%": {
+      "notes": "{font} is a font name; {n} a number; {chars} the characters, separated by spaces."
+    },
+    "%ptxprintPt10_act_hyph_limitBooks%": {
+      "notes": "Followed by the book codes chosen in What to export."
+    },
+    "%ptxprintPt10_act_hyph_number%": {
+      "notes": "{min} and {max} are numbers; {label} is one of the three Advanced labels."
+    },
+    "%ptxprintPt10_act_magic_set%": {
+      "notes": "{label} is a PTXprint setting label; {value} its new value."
+    },
+    "%ptxprintPt10_act_magic_none%": {
+      "notes": "{lines} is a number of lines."
+    },
+    "%ptxprintPt10_act_imp_fromFile%": {
+      "notes": "PTXprint's own label."
+    },
+    "%ptxprintPt10_act_imp_fromLayout%": {
+      "notes": "PTXprint's own label."
+    },
+    "%ptxprintPt10_act_imp_done%": {
+      "notes": "{n} is a number; {source} a file or configuration name."
+    },
+    "%ptxprintPt10_act_imp_none%": {
+      "notes": "{source} is a file or configuration name."
+    },
+    "%ptxprintPt10_act_imp_font%": {
+      "notes": "{font} is a font name."
+    },
+    "%ptxprintPt10_act_imp_locked%": {
+      "notes": "{n} is a number."
+    },
+    "%ptxprintPt10_act_imp_skipped%": {
+      "notes": "{n} is a number."
+    },
+    "%ptxprintPt10_noBooks_fix%": {
+      "notes": "\"What to export\", \"Book(s)\" and \"Several books…\" are labels in the window: keep them as they are."
+    },
+    "%ptxprintPt10_noFont_fix%": {
+      "notes": "\"Fonts+script\", \"Select font…\" and \"Body text (regular)\" are labels in the window (English, from PTXprint): keep them as they are."
+    },
+    "%ptxprintPt10_reset_done%": {
+      "notes": "{name} is the name of a configuration."
+    },
+    "%ptxprintPt10_pdf_pages%": {
+      "notes": "PTXprint's own preview label. {count} is the number of pages in the PDF."
+    },
+    "%ptxprintPt10_openFolder_tooltip%": {
+      "notes": "{folder} is the export folder, e.g. Documents\\Paratext exports\\SEP."
+    },
+    "%ptxprintPt10_openFolder_done%": {
+      "notes": "{folder} is the export folder; {name} is a file name."
+    },
+    "%ptxprintPt10_opened%": {
+      "notes": "{name} is the file name of the PDF."
+    },
+    "%ptxprintPt10_printed%": {
+      "notes": "Follows \"Opened {name} in your PDF program.\" Ctrl+P is the keyboard shortcut: keep it as it is."
+    },
+    "%ptxprintPt10_configuration%": {
+      "notes": "Label of the row under What to export: the saved configuration (layout) the settings belong to."
+    },
+    "%ptxprintPt10_dismiss%": {
+      "notes": "Button that clears the status message under the settings."
+    },
+    "%ptxprintPt10_moreTabs%": {
+      "notes": "Accessible name and tooltip of the button that lists the settings tabs that do not fit in the one row."
+    },
+    "%ptxprintPt10_tabsLabel%": {
+      "notes": "Accessible name of the row of PTXprint's settings tabs."
+    },
+    "%ptxprintPt10_splitLabel%": {
+      "notes": "Accessible name of the divider between the settings and the PDF; it drags left and right."
+    },
+    "%ptxprintPt10_search_placeholder%": {
+      "notes": "Placeholder of the box under the settings that finds a setting by its name."
+    },
+    "%ptxprintPt10_search_results%": {
+      "notes": "Accessible name of the list of settings that match what was typed."
+    },
+    "%ptxprintPt10_search_empty%": {
+      "notes": "Shown when no setting matches. {word} is what was typed."
+    },
+    "%ptxprintPt10_search_shownFrom%": {
+      "notes": "Under a found setting that is hidden at the current View level. {level} is the View level's name (Basic, Regular or Full)."
+    },
+    "%ptxprintPt10_search_switched%": {
+      "notes": "Said after choosing a found setting that was hidden: the View level changed. {level} is its name."
+    },
+    "%ptxprintPt10_quickRun%": {
+      "notes": "PTXprint's own label for the check box that gives quicker output."
+    },
+    "%ptxprintPt10_quickRun_tooltip%": {
+      "notes": "PTXprint's own tooltip."
+    },
+    "%ptxprintPt10_feedback%": {
+      "notes": "Button that opens PTXprint's feedback form in the web browser."
+    },
+    "%ptxprintPt10_feedback_tooltip%": {
+      "notes": "PTXprint's own tooltip for its feedback button."
+    },
+    "%ptxprintPt10_feedback_opened%": {
+      "notes": "Said after Give feedback was clicked."
+    },
+    "%ptxprintPt10_progress_processing%": {
+      "notes": "Progress word while the settings and text are prepared."
+    },
+    "%ptxprintPt10_progress_layingOut%": {
+      "notes": "Progress word while PTXprint sets the pages."
+    },
+    "%ptxprintPt10_progress_makingPdf%": {
+      "notes": "Progress word while the PDF file is made."
+    },
+    "%ptxprintPt10_progress_finishing%": {
+      "notes": "Progress word while the results are read and the copy is saved."
+    },
+    "%ptxprintPt10_exportPicker_live%": {
+      "notes": "{summary} is what will be exported: a book name, book names, All books or chapters and verses (for example Mark 1:3-5)."
+    },
+    "%ptxprintPt10_exportPicker_tooltip%": {
+      "notes": "PTXprint's own tooltip for its Book list box, with book names in the examples. Keep the book names, the example references and \"Several books…\" (a label in the window) as they are."
+    },
+    "%ptxprintPt10_rangeErr_unknownBook%": {
+      "notes": "{code} is a 3-letter book code the user typed."
+    },
+    "%ptxprintPt10_rangeErr_chapters%": {
+      "notes": "{book} is a book name; {max} is its number of chapters."
+    },
+    "%ptxprintPt10_rangeErr_backwards%": {
+      "notes": "{from} and {to} are references such as \"Mark 5\"."
+    },
+    "%ptxprintPt10_rangeErr_parse%": {
+      "notes": "{token} is the part of the typed text that could not be read; {typed} is all that was typed."
+    },
+    "%ptxprintPt10_rangeErr_empty%": {
+      "notes": "{text} is what the user typed."
+    },
+    "%ptxprintPt10_rangeErr_notInProject%": {
+      "notes": "{books} are book names, comma-separated."
+    },
+    "%ptxprintPt10_rangeErr_fix%": {
+      "notes": "\"What to export\" is the label at the top of the window."
+    },
+    "%ptxprintPt10_booksDialog_frontMatter_tooltip%": {
+      "notes": "\"Peripherals\" is the name of a tab in the window; \"FRT\" is the front matter book code."
+    },
+    "%ptxprintPt10_booksDialog_frontMatter_level%": {
+      "notes": "{level} is a View level name (Mini, Basic, Regular or Full)."
+    },
+    "%ptxprintPt10_configMore%": {
+      "notes": "Accessible name and tooltip of the \"…\" button beside the Configuration box, which opens Reset, Delete, Lock and Save as."
+    },
+    "%ptxprintPt10_configLoaded%": {
+      "notes": "{name} is a configuration name. Shown after choosing another saved configuration."
+    },
+    "%ptxprintPt10_saveAs_exists%": {
+      "notes": "{name} is a configuration name."
+    },
+    "%ptxprintPt10_saveAs_title%": {
+      "notes": "Title of the Save as window (PTXprint's own title)."
+    },
+    "%ptxprintPt10_saveAs_replaceTooltip%": {
+      "notes": "PTXprint's own tooltip."
+    },
+    "%ptxprintPt10_lock_title%": {
+      "notes": "Title of the Lock/unlock window (PTXprint's own title)."
+    },
+    "%ptxprintPt10_lock_tooltip%": {
+      "notes": "PTXprint's own tooltip for the password box."
+    },
+    "%ptxprintPt10_unlock_wrongFix%": {
+      "notes": "Tells where to unlock again: the … button beside the configuration name opens the menu with Unlock…."
+    },
+    "%ptxprintPt10_configLocked%": {
+      "notes": "Tooltip of the lock mark beside the Configuration box, for a configuration locked with a password."
+    },
+    "%ptxprintPt10_busy%": {
+      "notes": "Status line when Create PDF or Update PDF is clicked while a PDF is being made."
+    },
+    "%ptxprintPt10_failed_title%": {
+      "notes": "Title of the message when a PDF could not be made. {name} is PTXprint's name for the PDF."
+    },
+    "%ptxprintPt10_message_close%": {
+      "notes": "The button of a message: it names what it does, never OK."
+    },
+    "%ptxprintPt10_callers_title%": {
+      "notes": "Title of the message about unsupported footnote or cross reference callers."
+    },
+    "%ptxprintPt10_callers_message%": {
+      "notes": "{project} is the project's short name; {characters} is the list of characters (from Paratext 9)."
+    },
+    "%ptxprintPt10_toolbar_openPdf%": {
+      "notes": "Accessible name of the preview toolbar's icon button; its tooltip is PTXprint's own."
+    },
+    "%ptxprintPt10_pdf_contents%": {
+      "notes": "PTXprint's own heading for the list of books and chapters beside the PDF."
+    },
+    "%ptxprintPt10_pdf_adjustments%": {
+      "notes": "PTXprint's own label; drawn but not used in this release."
+    },
+    "%ptxprintPt10_pdf_paragraphBoxes%": {
+      "notes": "PTXprint's own label; drawn but not used in this release."
+    },
+    "%ptxprintPt10_import_done%": {
+      "notes": "{project} is a project's short name and {config} a configuration name; the two are joined by two colons, as PTXprint writes them."
+    },
+    "%ptxprintPt10_import_exported%": {
+      "notes": "{folder} is a folder path."
+    },
+    "%ptxprintPt10_importConfirm_title%": {
+      "notes": "{project} is a project's short name, {config} a configuration name."
+    },
+    "%ptxprintPt10_importConfirm_other%": {
+      "notes": "{project} is a project's short name."
+    },
+    "%ptxprintPt10_importConfirm_exists%": {
+      "notes": "{config} is a configuration name."
+    },
+    "%ptxprintPt10_importConfirm_new%": {
+      "notes": "{config} is a configuration name."
+    },
+    "%ptxprintPt10_importConfirm_nothingElse%": {
+      "notes": "{project} is a project's short name."
+    },
+    "%ptxprintPt10_importConfirm_folder%": {
+      "notes": "{folder} is a folder path."
+    },
+    "%ptxprintPt10_copy_done%": {
+      "notes": "{name} is a configuration name; {projects} is a list of project short names."
+    },
+    "%ptxprintPt10_copy_skipped_exists%": {
+      "notes": "{name} is a configuration name; {projects} is a list of project short names."
+    },
+    "%ptxprintPt10_copy_skipped_locked%": {
+      "notes": "{name} is a configuration name; {projects} is a list of project short names."
+    },
+    "%ptxprintPt10_copyConfirm_title%": {
+      "notes": "{name} is a configuration name."
+    },
+    "%ptxprintPt10_copyConfirm_into%": {
+      "notes": "{projects} is a list of project short names."
+    },
+    "%ptxprintPt10_scripture_done%": {
+      "notes": "{name} is a project's short name."
+    },
+    "%ptxprintPt10_importDlg_importItem%": {
+      "notes": "The last choice in the Project list of Import settings: opens Import scripture. PTXprint's own label."
+    }
+  },
+  "localizedStrings": {
+    "en": {
+      "%ptxprintPt10_menu_exportOrPrint%": "Export or print",
+      "%ptxprintPt10_menu_pdf%": "PDF",
+      "%ptxprintPt10_dialogTitle%": "Export to PDF – Project {projectName} · {fullName}",
+      "%ptxprintPt10_selectProject_title%": "PDF",
+      "%ptxprintPt10_selectProject_prompt%": "Choose the project for the PDF:",
+      "%ptxprintPt10_noProject%": "No project is selected. Choose Export or print › PDF in the ≡ menu of a Scripture editor.",
+      "%ptxprintPt10_books_placeholder%": "Choose books",
+      "%ptxprintPt10_savedSettings_loading%": "Looking for saved PTXprint settings…",
+      "%ptxprintPt10_savedSettings_none%": "This project has no saved PTXprint settings yet, so PTXprint will use its standard layout.",
+      "%ptxprintPt10_savedSettings_missingFonts%": "These settings use {fonts}, which is not installed on this computer. Choose another font in Body text (regular) on the {tab} tab.",
+      "%ptxprintPt10_savedSettings_fontReplaced%": "{fonts} is not installed on this computer, so {font} will be used instead.",
+      "%ptxprintPt10_font_loading%": "Loading fonts…",
+      "%ptxprintPt10_font_search%": "Type to find a font",
+      "%ptxprintPt10_font_none%": "No font with that name",
+      "%ptxprintPt10_font_covering%": "Fonts that cover this project's letters",
+      "%ptxprintPt10_font_other%": "Other fonts",
+      "%ptxprintPt10_font_missingLetter%": "missing 1 letter",
+      "%ptxprintPt10_font_missingLetters%": "missing {count} letters",
+      "%ptxprintPt10_coverage_warning%": "{font} has no letters for {count} of the characters in the chosen books (for example {sample}). They would show as empty boxes.",
+      "%ptxprintPt10_coverage_suggestions%": "Fonts that have them:",
+      "%ptxprintPt10_typeset%": "Create PDF",
+      "%ptxprintPt10_update%": "Update PDF",
+      "%ptxprintPt10_noBooks%": "No books to print.",
+      "%ptxprintPt10_stop%": "Stop",
+      "%ptxprintPt10_starting%": "Starting PTXprint…",
+      "%ptxprintPt10_stopped%": "Typesetting was stopped.",
+      "%ptxprintPt10_result_pages%": "{pages} pages in {seconds} seconds.",
+      "%ptxprintPt10_result_onePage%": "1 page in {seconds} seconds.",
+      "%ptxprintPt10_openPdf%": "Open PDF",
+      "%ptxprintPt10_openPdf_tooltip%": "Open the PDF in your computer’s PDF program.",
+      "%ptxprintPt10_warnings%": "Things to check",
+      "%ptxprintPt10_error_title%": "PTXprint could not make the PDF",
+      "%ptxprintPt10_error_details%": "Details for support",
+      "%ptxprintPt10_preview_loading%": "Preparing the preview…",
+      "%ptxprintPt10_preview_failed%": "The preview cannot be shown here. Use Open PDF to see it in your PDF viewer.",
+      "%ptxprintPt10_preview_tooLarge%": "This PDF is too large to show here ({size} MB). Use Open PDF to see it.",
+      "%ptxprintPt10_viewLevel%": "View level",
+      "%ptxprintPt10_projectId%": "Project ID",
+      "%ptxprintPt10_configName%": "Name",
+      "%ptxprintPt10_configName_tooltip%": "Enter a name for the configuration to be saved.\n\nNote that only Roman/Latin names are supported using: a-z A-Z, 0-9, parentheses, underscores and hyphens.\n\nLonger descriptions may be typed into the Notes field below.",
+      "%ptxprintPt10_configList%": "Saved configurations",
+      "%ptxprintPt10_configName_new%": "New name “{name}”. Click Save to keep it.",
+      "%ptxprintPt10_save%": "Save",
+      "%ptxprintPt10_save_tooltip%": "Save current settings in named Configuration.",
+      "%ptxprintPt10_saving%": "Saving…",
+      "%ptxprintPt10_saving_wait%": "Wait until the settings are saved.",
+      "%ptxprintPt10_panel_wait%": "Wait until the action in progress has finished.",
+      "%ptxprintPt10_saved%": "Saved “{name}”.",
+      "%ptxprintPt10_save_failed%": "The settings could not be saved.",
+      "%ptxprintPt10_changesNotSaved%": "Changes not saved",
+      "%ptxprintPt10_noChanges%": "No changes to save",
+      "%ptxprintPt10_typeset_tooltip%": "Create the PDF as specified (automatically saves settings).",
+      "%ptxprintPt10_update_tooltip%": "Update the PDF",
+      "%ptxprintPt10_locked%": "Locked in this project's PTXprint settings.",
+      "%ptxprintPt10_numberRange%": "Type a number from {min} to {max}.",
+      "%ptxprintPt10_requiresOn%": "Turn on “{label}” to use this.",
+      "%ptxprintPt10_requiresValue%": "Only used when “{label}” is {value}.",
+      "%ptxprintPt10_requiresValues%": "Only used when “{label}” is one of these: {values}.",
+      "%ptxprintPt10_colourHint%": "Choose a color, or type one as #rrggbb or rgb(r, g, b).",
+      "%ptxprintPt10_colourBad%": "This is not a color. Type it as #rrggbb or rgb(r, g, b), for example #1c71d8.",
+      "%ptxprintPt10_colourSwatches%": "Colors",
+      "%ptxprintPt10_font_choose%": "Choose a font",
+      "%ptxprintPt10_font_notInstalled%": "not installed",
+      "%ptxprintPt10_fontFollows%": "Follows Body text (regular): {font}",
+      "%ptxprintPt10_noPdf%": "No PDF yet. Choose your settings, then click Create PDF.",
+      "%ptxprintPt10_pdf_first%": "First page (or spread)",
+      "%ptxprintPt10_pdf_previous%": "Previous page (or spread)",
+      "%ptxprintPt10_pdf_next%": "Next page (or spread)",
+      "%ptxprintPt10_pdf_last%": "Last page (or spread)",
+      "%ptxprintPt10_pdf_pageNumber%": "Page number",
+      "%ptxprintPt10_pdf_pageInput%": "Type page number to jump to.",
+      "%ptxprintPt10_pdf_zoom%": "Zoom",
+      "%ptxprintPt10_pdf_bookView%": "Book view",
+      "%ptxprintPt10_pdf_bookView_tooltip%": "Toggle between a single page view and a book (spread) view.",
+      "%ptxprintPt10_pdf_page%": "Page {page}",
+      "%ptxprintPt10_opened%": "Opened {name} in your PDF program.",
+      "%ptxprintPt10_print%": "Print…",
+      "%ptxprintPt10_print_tooltip%": "Open the PDF in your PDF program, to print it there.",
+      "%ptxprintPt10_print_needsPdf%": "Make the PDF first, with Create PDF.",
+      "%ptxprintPt10_printed%": "Press Ctrl+P there to print it.",
+      "%ptxprintPt10_closeHint%": "Close this window with × when you're done.",
+      "%ptxprintPt10_exportPicker_label%": "What to export",
+      "%ptxprintPt10_exportPicker_allBooks%": "All books",
+      "%ptxprintPt10_exportPicker_noChapters%": "This book has no chapters to choose from.",
+      "%ptxprintPt10_created%": "Created {name}",
+      "%ptxprintPt10_created_quick%": "(Quick run: a draft, not a final PDF)",
+      "%ptxprintPt10_openFolder%": "Open folder",
+      "%ptxprintPt10_openFolder_tooltip%": "Open {folder}, with the PDF selected.",
+      "%ptxprintPt10_openFolder_done%": "Opened {folder}, with {name} selected.",
+      "%ptxprintPt10_openFolder_notExported%": "The PDF is not in the export folder, so there is no folder to open.",
+      "%ptxprintPt10_saveCopy%": "Save a copy…",
+      "%ptxprintPt10_saveCopy_tooltip%": "Save a copy of this PDF: type the folder and file name.",
+      "%ptxprintPt10_saveCopy_label%": "Save a copy as",
+      "%ptxprintPt10_saveCopy_hint%": "Type the folder and file name: Paratext 10 can’t show extensions a file picker yet. A copy can’t go into a project folder.",
+      "%ptxprintPt10_saveCopy_needsPath%": "Type where to save the copy first.",
+      "%ptxprintPt10_saveCopy_save%": "Save copy",
+      "%ptxprintPt10_saveCopy_replace%": "Replace it",
+      "%ptxprintPt10_saveCopy_exists%": "There is already a file called “{name}” in that folder.",
+      "%ptxprintPt10_saveCopy_done%": "Saved a copy as {path}.",
+      "%ptxprintPt10_cancel%": "Cancel",
+      "%ptxprintPt10_footer_running%": "Wait until PTXprint has finished.",
+      "%ptxprintPt10_requiresOff%": "Turn off “{label}” to use this.",
+      "%ptxprintPt10_reset%": "Reset",
+      "%ptxprintPt10_reset_tooltip%": "This will reset all the settings of this configuration to their default values. It will not reset the style settings. The reset is not saved until you click Save.",
+      "%ptxprintPt10_reset_done%": "Every setting of “{name}” is back to PTXprint's defaults.",
+      "%ptxprintPt10_delete%": "Delete…",
+      "%ptxprintPt10_delete_tooltip%": "Delete this saved configuration",
+      "%ptxprintPt10_delete_notSaved%": "Not saved yet: nothing to delete.",
+      "%ptxprintPt10_delete_confirm%": "Delete configuration “{name}”?",
+      "%ptxprintPt10_delete_confirmButton%": "Delete configuration",
+      "%ptxprintPt10_delete_done%": "Deleted configuration “{name}”. Showing {next}.",
+      "%ptxprintPt10_reset_setting%": "Reset",
+      "%ptxprintPt10_reset_loading%": "Reading the project's Paratext settings…",
+      "%ptxprintPt10_reset_unavailable%": "The project's Paratext settings could not be read, so there is nothing to put back.",
+      "%ptxprintPt10_reset_noCopyright%": "No copyright statement found in Paratext settings!",
+      "%ptxprintPt10_reset_copyright_done%": "“{label}” reloaded from the Paratext project settings. Save to keep it.",
+      "%ptxprintPt10_reset_callers_done%": "“{label}” reset. Save to keep it.",
+      "%ptxprintPt10_reset_colophon_done%": "“{label}” reset to PTXprint's default colophon. Save to keep it.",
+      "%ptxprintPt10_reset_tabGroups_done%": "“{label}” reset to PTXprint's default groups. Save to keep it.",
+      "%ptxprintPt10_path_hintFile%": "Type the full path of the file, e.g. C:\\Users\\…\\file.pdf",
+      "%ptxprintPt10_path_hintFolder%": "Type the full path of the folder, e.g. C:\\Users\\…\\Pictures",
+      "%ptxprintPt10_path_use%": "Use this path",
+      "%ptxprintPt10_path_add%": "Add this PDF",
+      "%ptxprintPt10_path_clear%": "Clear",
+      "%ptxprintPt10_path_checking%": "Checking…",
+      "%ptxprintPt10_path_files%": "Files that come with PTXprint",
+      "%ptxprintPt10_path_filesPlaceholder%": "Or choose one by name",
+      "%ptxprintPt10_path_inProject%": "{path} (in this project's folder)",
+      "%ptxprintPt10_path_inProjects%": "{path} (in Paratext's projects folder)",
+      "%ptxprintPt10_path_withPtxprint%": "{path} (comes with PTXprint)",
+      "%ptxprintPt10_path_inOutput%": "{path} (in PTXprint's output folder for this layout)",
+      "%ptxprintPt10_path_none%": "None chosen",
+      "%ptxprintPt10_list_remove%": "Remove",
+      "%ptxprintPt10_list_moveUp%": "Move up",
+      "%ptxprintPt10_list_moveDown%": "Move down",
+      "%ptxprintPt10_list_empty%": "None yet",
+      "%ptxprintPt10_saveCopy_busy%": "Wait until the copy is saved.",
+      "%ptxprintPt10_files_reading%": "Reading the file…",
+      "%ptxprintPt10_files_startingText%": "This file doesn't exist yet. PTXprint's starting text is shown: change it, then Save, to make the file.",
+      "%ptxprintPt10_files_notThere%": "This file doesn't exist yet.",
+      "%ptxprintPt10_files_truncated%": "This file is too large to change here: only its start is shown.",
+      "%ptxprintPt10_files_busy%": "Wait until PTXprint has finished.",
+      "%ptxprintPt10_files_noChanges%": "No changes to discard.",
+      "%ptxprintPt10_files_changesNotSaved%": "Changes not saved",
+      "%ptxprintPt10_files_discard%": "Discard changes",
+      "%ptxprintPt10_files_discardTip%": "Discard any changes that have been made and restore the contents of this file as it was when last saved.",
+      "%ptxprintPt10_files_discarded%": "Discarded your changes to {file}.",
+      "%ptxprintPt10_files_stale%": "This file was changed by another program after you started changing it. Save would not use your changes.",
+      "%ptxprintPt10_files_useSaved%": "Use the saved file",
+      "%ptxprintPt10_files_cancel%": "Cancel",
+      "%ptxprintPt10_files_edit%": "Edit…",
+      "%ptxprintPt10_files_view%": "View…",
+      "%ptxprintPt10_files_close%": "Close",
+      "%ptxprintPt10_files_editTip%": "Show {file} here to edit it. Your changes are kept until you Save.",
+      "%ptxprintPt10_files_viewTip%": "Show {file} here. It can be viewed here, not changed.",
+      "%ptxprintPt10_files_customStyReadOnly%": "custom.sty is Paratext's file: it can be viewed here, not changed.",
+      "%ptxprintPt10_files_printDraftReadOnly%": "PrintDraftChanges.txt is the whole project's file: it can be viewed here, not changed. changes.txt includes it.",
+      "%ptxprintPt10_files_notUsed%": "PTXprint uses this file only when “{label}” is on.",
+      "%ptxprintPt10_frt_title%": "Generate front matter",
+      "%ptxprintPt10_frt_basic%": "BASIC: Front matter contains just a few\nessentials with publication information",
+      "%ptxprintPt10_frt_advanced%": "ADVANCED: template contains several sections\n(some of which require editing before use)",
+      "%ptxprintPt10_frt_diglot%": "DIGLOT: template for a Diglot or Polyglot publication\n(deliberately fuller — delete sections you do not need)",
+      "%ptxprintPt10_frt_paratext%": "PARATEXT: Make a copy of the Project's FRT book\n(which may be edited to make use of \\zvar|variables\\*)",
+      "%ptxprintPt10_frt_noFrtBook%": "This project has no FRT book in Paratext.",
+      "%ptxprintPt10_frt_notDiglot%": "Only for a diglot layout.",
+      "%ptxprintPt10_frt_chooseAnother%": "Choose a template that can be used here.",
+      "%ptxprintPt10_frt_replaces%": "Generate replaces the front matter shown. Nothing is written until you Save.",
+      "%ptxprintPt10_frt_generate%": "Generate",
+      "%ptxprintPt10_frt_generateOpen%": "Generate…",
+      "%ptxprintPt10_frt_generated%": "Front matter made from the {template} template. Save to keep it.",
+      "%ptxprintPt10_frt_codes%": "Codes for front matter",
+      "%ptxprintPt10_frt_codesText%": "Use the following codes to include special text in front matter:\n\n  \\nopagenums - turn OFF page numbers\n  \\dopagenums - turn ON page number\n  \\resetpagenums # - where # is the page number\n(setting # to -1 gives roman numerals i,ii,iii,iv,v,...)\n\n  \\pc \\zcopyright - copyright statement from the Basic tab\n  \\pc \\zlicense - license statement from the Basic tab\n  \\pc \\zimagecopyrights - generated list of images with copyright attribution\n  \\pc \\zimagecopyrightsfr - as above, but localized (fr = French)\n\n  \\zbl|3\\* - inserts 3 blank lines\n  \\zgap|1.5in\\*\n\nTo include one or more table of contents:\n  \\ztoc|<keyword>\\*\nWhere <keyword> can be replaced with:\n  main – primary, all-inclusive table of contents\n  pre – any book prior to scripture (FRT, INT)\n  ot – only Old Testament books are listed\n  heb - OT books sorted according to the Hebrew TaNaKh\n  dc – only Deutero Canonical books are listed\n  nt – only New Testament books are listed\n  post – books that occur after REV (GLO, BAK, TDX, NDX, XXA-G)\n  sorta – alphabetical (main) list sorted by \\toc1\n  sortb – alphabetical (main) list sorted by \\toc2\n  sortc – alphabetical (main) list sorted by \\toc3\n\nIn addition to the above-mentioned codes, you may specify\nyour own config-specific \\zvar|variables\\* as place-holders.\nClick on 'Edit Variables...' to assign values to these variables\non the Peripherals tab. For example:\n  \\mt1 \\zvar|maintitle\\*\n  \\mt2 \\zvar|subtitle\\*",
+      "%ptxprintPt10_frt_localFrontMatter%": "{label} (FRTlocal.sfm)",
+      "%ptxprintPt10_vars_title%": "Variables and values",
+      "%ptxprintPt10_vars_rescan%": "Rescan front matter",
+      "%ptxprintPt10_vars_rescanTip%": "Clicking this button will rescan the Front Matter for any \\zvar|variables\\* and add any that are missing to this table of variable names and values.",
+      "%ptxprintPt10_vars_noFrontMatter%": "There is no front matter to scan yet: generate or type it first.",
+      "%ptxprintPt10_vars_none%": "No variables yet.",
+      "%ptxprintPt10_vars_name%": "Name",
+      "%ptxprintPt10_vars_value%": "Value",
+      "%ptxprintPt10_vars_valueOf%": "Value of {name}",
+      "%ptxprintPt10_vars_delete%": "Del",
+      "%ptxprintPt10_vars_deleteNamed%": "Delete {name}",
+      "%ptxprintPt10_vars_deleteTip%": "Delete this variable.",
+      "%ptxprintPt10_vars_deleted%": "Deleted the variable “{name}”. Save to keep this.",
+      "%ptxprintPt10_vars_add%": "Add",
+      "%ptxprintPt10_vars_addTip%": "Add a new variable.",
+      "%ptxprintPt10_vars_addedOne%": "Added the variable “{name}”. Save to keep it.",
+      "%ptxprintPt10_vars_added%": "Variables added from the front matter: {names}. Save to keep them.",
+      "%ptxprintPt10_vars_noneMissing%": "Rescanned the front matter: no variables were missing.",
+      "%ptxprintPt10_vars_needName%": "Type a name for the variable.",
+      "%ptxprintPt10_vars_badName%": "Use only letters, numbers, - and _ in a name.",
+      "%ptxprintPt10_vars_exists%": "There is already a variable called “{name}”.",
+      "%ptxprintPt10_vars_needValue%": "Type a value for the variable.",
+      "%ptxprintPt10_vars_tooLong%": "That value is too long or has a line break.",
+      "%ptxprintPt10_vars_emptyValue%": "A variable needs a value: use Del to remove it.",
+      "%ptxprintPt10_viewer_book%": "Book in focus",
+      "%ptxprintPt10_viewer_bookTip%": "Choose any book (including those which are not currently in the list to be printed.)",
+      "%ptxprintPt10_viewer_file%": "File",
+      "%ptxprintPt10_viewer_frontMatter%": "Front matter",
+      "%ptxprintPt10_viewer_adjList%": "Adj list",
+      "%ptxprintPt10_viewer_finalSfm%": "Final SFM",
+      "%ptxprintPt10_viewer_tex%": ".tex file",
+      "%ptxprintPt10_viewer_log%": "XeTeX log",
+      "%ptxprintPt10_viewer_generate%": "Generate…",
+      "%ptxprintPt10_viewer_generateTip%": "This button will (re-)generate content for Front Matter.",
+      "%ptxprintPt10_viewer_adjListNoGenerate%": "Generating an adjust list runs PTXprint's typesetting three times inside its own window, so it can't run here. Type the adjustments in the list instead.",
+      "%ptxprintPt10_viewer_finalSfmNoGenerate%": "Create PDF makes the Final SFM here.",
+      "%ptxprintPt10_viewer_nothingToGenerate%": "There is nothing to generate for this file.",
+      "%ptxprintPt10_viewer_rereadLabel%": "Read again",
+      "%ptxprintPt10_viewer_rereadTip%": "Read this file again, for example after Create PDF.",
+      "%ptxprintPt10_viewer_reread%": "Read {file} again.",
+      "%ptxprintPt10_viewer_editVars%": "Edit variables…",
+      "%ptxprintPt10_viewer_hideVars%": "Hide variables",
+      "%ptxprintPt10_viewer_editVarsTip%": "Show the \\zvar|variables\\* the front matter uses, to give them values (also on the Peripherals tab).",
+      "%ptxprintPt10_viewer_noRun%": "This file doesn't exist yet. Click Create PDF to make it.",
+      "%ptxprintPt10_viewer_fromRun%": "From the last PDF made here ({when}). Create PDF or Update PDF makes it again.",
+      "%ptxprintPt10_viewer_truncated%": "[File has been truncated for display]",
+      "%ptxprintPt10_viewer_finalSfmReadOnly%": "Any changes to the text or markers need to be made in Paratext.",
+      "%ptxprintPt10_viewer_adjListTip%": "To balance columns of text on a page it is possible\nto specify paragraphs adjustments (shrink or expand):\n\nA Paragraph Adjust List needs to be in this format:\nMRK 2.7 +1    (i.e. expand the para at Mark 2.7 by one line) \nMRK 3.20 -1   (i.e. shrink the para at Mark 3:20 by one line)\n%MARK 4.14 +1   (ignore this line - treat it as a comment)   \nMRK 5.8 +2    (i.e. expand the para at Mark 5.8 by two lines)\nMRK 6.23 +1[2]  (expand the paragraph AFTER the paragraph \n                              which contains MRK 6.23 e.g. a heading.)\n\nNote that adjusting paragraphs needs to be done right at the\nend when all other settings have been finalized. Otherwise you\nare likely to have to re-do it all again.",
+      "%ptxprintPt10_files_madeOnSave%": "This file doesn't exist yet: Save makes it.",
+      "%ptxprintPt10_frt_notThere%": "There is no front matter yet: Generate puts PTXprint's front matter here.",
+      "%ptxprintPt10_frt_chooseBelow%": "Choose a template below.",
+      "%ptxprintPt10_frt_working%": "Generating the front matter…",
+      "%ptxprintPt10_vars_scanning%": "Rescanning the front matter…",
+      "%ptxprintPt10_viewer_noBooks%": "This project has no books to show.",
+      "%ptxprintPt10_pic_loading%": "Reading this layout's pictures…",
+      "%ptxprintPt10_pic_loadError%": "The pictures could not be read: {error}",
+      "%ptxprintPt10_pic_busy%": "Wait until PTXprint has finished.",
+      "%ptxprintPt10_pic_working%": "Wait until PTXprint has read the text.",
+      "%ptxprintPt10_pic_picturesOff%": "“Include pictures (illustrations)” is off, so these pictures are not printed. Turn it on above to print them.",
+      "%ptxprintPt10_pic_noList%": "This layout has no picture list yet. Generate… makes it from the \\fig markers in the text.",
+      "%ptxprintPt10_pic_emptyList%": "This layout's picture list is empty. Generate… makes it again from the text.",
+      "%ptxprintPt10_pic_emptyReason%": "There are no pictures in the list yet.",
+      "%ptxprintPt10_pic_noSelection%": "Choose a picture in the list first.",
+      "%ptxprintPt10_pic_notBuilt%": "Not built here: Add maps… and Edit maps… write a book into the project; Show catalogue…, Request access… and Get permission… need the internet.",
+      "%ptxprintPt10_pic_cancel%": "Cancel",
+      "%ptxprintPt10_pic_generate%": "Generate picture list",
+      "%ptxprintPt10_pic_noBooks%": "This layout has no books chosen: save a book choice first, or include pictures from all books.",
+      "%ptxprintPt10_pic_generated%": "Made the picture list from the text ({books}): {count} pictures. Save to keep it.",
+      "%ptxprintPt10_pic_refreshed%": "Done! The captions of {count} pictures have been updated. Save to keep them.",
+      "%ptxprintPt10_pic_refreshMissing%": "{count} pictures in the text are not in the list: use Generate to add them.",
+      "%ptxprintPt10_pic_deleted%": "Deleted the picture at {anchor}. Save to keep the change.",
+      "%ptxprintPt10_pic_addFile%": "Picture file",
+      "%ptxprintPt10_pic_addPlaceholder%": "The file's name, e.g. CN01673C.JPG",
+      "%ptxprintPt10_pic_selectFirst%": "Select a picture in the list first.",
+      "%ptxprintPt10_pic_addNeedsFile%": "Type the picture file's name (one line, no double quotes).",
+      "%ptxprintPt10_pic_addPicture%": "Add picture",
+      "%ptxprintPt10_pic_added%": "Added a picture at the end of the list. Type its Anchor ref, then Save to keep it.",
+      "%ptxprintPt10_pic_anchorMissing%": "Missing: “Anchor ref”. You must provide a Book Ch.Vs reference as an anchor for the picture. For example: GEN 14.19",
+      "%ptxprintPt10_pic_oneLine%": "This can't be saved: keep it on one line, without double quotes (\").",
+      "%ptxprintPt10_pic_missingFile%": "Warning! The picture file could not be found. Try setting the Picture Folder on the Global Options section.",
+      "%ptxprintPt10_pic_unreadable%": "{count} lines of the picture list can't be read by PTXprint; they are kept as they are when you save.",
+      "%ptxprintPt10_pic_noFile%": "This picture has no file name yet.",
+      "%ptxprintPt10_pic_loadingThumb%": "Loading the preview…",
+      "%ptxprintPt10_pic_mirrorLocked%": "Set by “Always mirror” or “Never mirror” on the Checklist.",
+      "%ptxprintPt10_pic_mediaLimited%": "Greyed-out media: the artist does not allow this picture to be used there.",
+      "%ptxprintPt10_pic_noCredit%": "No credit overlay",
+      "%ptxprintPt10_pic_overwriteNeedsAll%": "Only with “Apply to ALL images in this series”.",
+      "%ptxprintPt10_pic_setCredit%": "Set credit",
+      "%ptxprintPt10_pic_creditSet%": "Credit overlay set for this picture. Save to keep it.",
+      "%ptxprintPt10_pic_creditSetAll%": "Credit overlay set for the pictures in this series. Save to keep it.",
+      "%ptxprintPt10_pic_horizSpan%": "Not used for a “Span width” picture.",
+      "%ptxprintPt10_pic_numParagraphs%": "Number of paragraphs",
+      "%ptxprintPt10_pic_linesUnused%": "Only used with “After paragraph” or “Cutout”.",
+      "%ptxprintPt10_pic_stale%": "Another program (such as PTXprint or Send/Receive) changed this layout's saved picture list or checklist after you started changing it, so your picture changes can't be saved.",
+      "%ptxprintPt10_pic_useSaved%": "Use the saved list",
+      "%ptxprintPt10_pic_usedSaved%": "Your picture changes were dropped: this is the saved list. Make your changes again, then Save.",
+      "%ptxprintPt10_styles_reading%": "Reading the styles…",
+      "%ptxprintPt10_styles_readError%": "The styles could not be read: {error}",
+      "%ptxprintPt10_styles_noReply%": "PTXprint did not send the styles.",
+      "%ptxprintPt10_styles_updating%": "Showing your changes…",
+      "%ptxprintPt10_styles_busy%": "Wait until PTXprint has finished.",
+      "%ptxprintPt10_styles_tree%": "Styles",
+      "%ptxprintPt10_styles_expand%": "Show the styles in this group",
+      "%ptxprintPt10_styles_collapse%": "Hide the styles in this group",
+      "%ptxprintPt10_styles_filter%": "Only markers in the books chosen",
+      "%ptxprintPt10_styles_filter_on%": "Showing only the markers the chosen books use.",
+      "%ptxprintPt10_styles_filter_off%": "Showing every style.",
+      "%ptxprintPt10_styles_filter_noBooks%": "Choose books in What to export to use this.",
+      "%ptxprintPt10_styles_noMatch%": "No style matches.",
+      "%ptxprintPt10_styles_chooseStyle%": "Choose a style on the left.",
+      "%ptxprintPt10_styles_notForP%": "Not available for \\p, which always uses the Base Font Size.",
+      "%ptxprintPt10_styles_fontPlaceholder%": "As the body text",
+      "%ptxprintPt10_styles_resetField%": "Reset",
+      "%ptxprintPt10_styles_resetField_tooltip%": "Put back the stylesheet's value",
+      "%ptxprintPt10_styles_resetField_done%": "“{label}” of \\{marker} is back to the stylesheet's value. Save to keep this.",
+      "%ptxprintPt10_styles_add_title%": "New style based on \\{marker}",
+      "%ptxprintPt10_styles_edit_title%": "Edit \\{marker}",
+      "%ptxprintPt10_styles_add_button%": "Add style",
+      "%ptxprintPt10_styles_edit_button%": "Change style",
+      "%ptxprintPt10_styles_add_done%": "Added the style \\{marker}. Save to keep it.",
+      "%ptxprintPt10_styles_edit_done%": "Changed \\{marker}. Save to keep this.",
+      "%ptxprintPt10_styles_add_empty%": "Type the new style's marker.",
+      "%ptxprintPt10_styles_add_exists%": "There is already a style for \\{marker}. Choose another marker, or Cancel.",
+      "%ptxprintPt10_styles_add_spaces%": "A marker can't have spaces.",
+      "%ptxprintPt10_styles_markerFixed%": "The marker can only be set when adding a new style.",
+      "%ptxprintPt10_styles_typeNone%": "(Not set)",
+      "%ptxprintPt10_styles_del_notYours%": "Only styles you have added can be deleted.",
+      "%ptxprintPt10_styles_del_tooltip%": "Click to delete this style (only styles you have added can be deleted).",
+      "%ptxprintPt10_styles_del_done%": "Deleted the style \\{marker}. Save to keep this.",
+      "%ptxprintPt10_styles_reset_notInBase%": "Only styles from the stylesheets can be reset.",
+      "%ptxprintPt10_styles_reset_noChanges%": "This style has no changes to remove.",
+      "%ptxprintPt10_styles_reset_done%": "Removed the changes to \\{marker}. Save to keep this.",
+      "%ptxprintPt10_styles_actualSize%": "Size on the page: {size}",
+      "%ptxprintPt10_styles_notBuilt%": "is not built here yet.",
+      "%ptxprintPt10_act_cancel%": "Cancel",
+      "%ptxprintPt10_act_busy%": "Wait until PTXprint has finished.",
+      "%ptxprintPt10_act_waitFor%": "Wait until {action} has finished.",
+      "%ptxprintPt10_act_stayFor%": "Stay on this tab until {action} has finished.",
+      "%ptxprintPt10_act_noBooks%": "Choose the books in What to export first.",
+      "%ptxprintPt10_act_openFolder%": "Open folder",
+      "%ptxprintPt10_act_openedFolder%": "Opened the folder in File Explorer.",
+      "%ptxprintPt10_act_pub_add%": "Add",
+      "%ptxprintPt10_act_pub_add_tip%": "Add a new publication, filled in from the current configuration: the books chosen in What to export, and the title, subtitle and other publishable \\zvars from the Peripherals tab.",
+      "%ptxprintPt10_act_pub_duplicate%": "Duplicate",
+      "%ptxprintPt10_act_pub_duplicate_tip%": "Make a complete copy of the highlighted publication, named 'Copy of ...' (Click a publication first.)",
+      "%ptxprintPt10_act_pub_delete%": "Delete…",
+      "%ptxprintPt10_act_pub_delete_tip%": "Delete the highlighted publication (you will be asked to confirm). (Click a publication first.)",
+      "%ptxprintPt10_act_pub_expandAll%": "Expand all",
+      "%ptxprintPt10_act_pub_expandAll_tip%": "Show the details of every publication.",
+      "%ptxprintPt10_act_pub_collapseAll%": "Collapse all",
+      "%ptxprintPt10_act_pub_collapseAll_tip%": "Hide the details of every publication.",
+      "%ptxprintPt10_act_pub_print%": "Print selected",
+      "%ptxprintPt10_act_pub_print_tip%": "Create a PDF for each ticked publication, with your unsaved changes. Each PDF goes in Documents\\Paratext exports, named for its publication.",
+      "%ptxprintPt10_act_pub_stop%": "Stop",
+      "%ptxprintPt10_act_pub_none%": "No publications yet. Click 'Add' to create one.",
+      "%ptxprintPt10_act_pub_status%": "{chosen} of {total} publications selected for printing",
+      "%ptxprintPt10_act_pub_invalid%": "({n} with invalid books)",
+      "%ptxprintPt10_act_pub_newName%": "New publication",
+      "%ptxprintPt10_act_pub_copyOf%": "Copy of {name}",
+      "%ptxprintPt10_act_pub_print_col%": "Print",
+      "%ptxprintPt10_act_pub_tickAll%": "Tick or untick all publications",
+      "%ptxprintPt10_act_pub_name%": "Publication ID / field",
+      "%ptxprintPt10_act_pub_books%": "Books / value",
+      "%ptxprintPt10_act_pub_booksOf%": "Books of {name}",
+      "%ptxprintPt10_act_pub_details%": "Show or hide the details of {name}",
+      "%ptxprintPt10_act_pub_deleteAsk%": "Are you sure you want to delete the publication '{name}'?",
+      "%ptxprintPt10_act_pub_deleteConfirm%": "Delete publication",
+      "%ptxprintPt10_act_pub_deleted%": "Deleted the publication '{name}'. Save to keep the change.",
+      "%ptxprintPt10_act_pub_added%": "Added the publication '{name}'. Save to keep it.",
+      "%ptxprintPt10_act_pub_needHighlight%": "Click a publication first.",
+      "%ptxprintPt10_act_pub_needTick%": "Tick at least one publication to print.",
+      "%ptxprintPt10_act_pub_printing%": "Printing '{name}' ({n} of {total})…",
+      "%ptxprintPt10_act_pub_printed%": "Created in Documents\\Paratext exports: {files}.",
+      "%ptxprintPt10_act_pub_failedTitle%": "Some publications failed to print",
+      "%ptxprintPt10_act_pub_failed%": "Failed: {list}.",
+      "%ptxprintPt10_act_pub_skipped%": "Skipped, because their books can't be printed here: {list}.",
+      "%ptxprintPt10_act_pub_stopped%": "Stopped after {n} of {total}.",
+      "%ptxprintPt10_act_pub_skipTitle%": "Some publications have invalid books",
+      "%ptxprintPt10_act_pub_skipAsk%": "{list}. These will be skipped. Print the other publications anyway?",
+      "%ptxprintPt10_act_pub_skipConfirm%": "Print the others",
+      "%ptxprintPt10_act_pub_noneCanPrint%": "None of the selected publications can be printed",
+      "%ptxprintPt10_act_pub_booksEmpty%": "No books specified. Enter a list of books, e.g. 'RUT JON' or 'MAT-JHN'.",
+      "%ptxprintPt10_act_pub_booksModule%": "A module can't be printed here. Enter a list of books, e.g. 'RUT JON' or 'MAT-JHN'.",
+      "%ptxprintPt10_act_pub_booksUnknown%": "Unknown book code: {codes}",
+      "%ptxprintPt10_act_pub_nameEmpty%": "Type a name for the publication.",
+      "%ptxprintPt10_act_pub_nameChars%": "Use up to 100 characters, without brackets.",
+      "%ptxprintPt10_act_pub_nameExists%": "A publication called '{name}' already exists.",
+      "%ptxprintPt10_act_help_link_label%": "PTXprint home page",
+      "%ptxprintPt10_act_help_link%": "Documentation | FAQs | Gallery | Support | Download",
+      "%ptxprintPt10_act_help_link_tip%": "Opens https://software.sil.org/ptxprint/ in your web browser.",
+      "%ptxprintPt10_act_help_opened%": "Opened PTXprint's home page in your web browser.",
+      "%ptxprintPt10_act_help_archive%": "Create archive",
+      "%ptxprintPt10_act_help_archive_tip%": "Create a ZIPped archive of all the files required to replicate this configuration. Useful for long-term archiving; but also helpful when availing technical support. The PDF is made again first, so this may take a while. Keep the size to a minimum by turning off features (pictures?) that don't affect the issue being reported. The archive goes in Documents\\Paratext exports. Email the ZIPped archive file to: ptxprint_support@sil.org",
+      "%ptxprintPt10_act_help_archiving%": "Creating the archive (PTXprint makes the PDF again first)…",
+      "%ptxprintPt10_act_help_archived%": "Created {name} in Documents\\Paratext exports.",
+      "%ptxprintPt10_act_help_stop%": "Stop",
+      "%ptxprintPt10_act_help_archiveStopped%": "Stopped. No archive was made.",
+      "%ptxprintPt10_act_help_archivedNoPdf%": "Created {name} in Documents\\Paratext exports, but the PDF could not be made: {error}",
+      "%ptxprintPt10_act_help_report_label%": "Typesetting report",
+      "%ptxprintPt10_act_help_report%": "Show report",
+      "%ptxprintPt10_act_help_report_tip%": "Show the summary report PTXprint wrote with the last PDF: informational, warning and error messages about fonts, styles, layout and so on.",
+      "%ptxprintPt10_act_help_report_title%": "Typesetting report: {name} ({made})",
+      "%ptxprintPt10_act_help_report_hide%": "Hide report",
+      "%ptxprintPt10_act_help_tidy%": "Tidy up",
+      "%ptxprintPt10_act_help_tidy_tip%": "Delete the temporary work folders of earlier PDFs (of every project and configuration). This will not delete the PDFs in Documents\\Paratext exports, or anything in a project, but will save some space by deleting unneeded files. A folder PTXprint is still using is left.",
+      "%ptxprintPt10_act_help_tidied%": "Tidied up.",
+      "%ptxprintPt10_act_help_projectsDir%": "Base projects folder: not used here, because Paratext 10 chooses the project.",
+      "%ptxprintPt10_act_fonts_refresh%": "Refresh font list",
+      "%ptxprintPt10_act_fonts_refresh_tip%": "Refresh Font List: If you have recently installed a font but it doesn't show in the font list, then try clicking this button to refresh the list. If it still doesn't show up, then try re-installing the font (in Windows, locate the font file, then right-click on it and select \"Install For All Users\"). And remember to Refresh the Font List again.",
+      "%ptxprintPt10_act_fonts_added%": "Refreshed the font list: {n} new ({fonts}).",
+      "%ptxprintPt10_act_fonts_none%": "Refreshed the font list ({n} fonts): nothing new. If a font you installed still doesn't show, re-install it (in Windows, right-click the font file and select Install for all users), then refresh the font list again.",
+      "%ptxprintPt10_act_missing%": "Find missing characters",
+      "%ptxprintPt10_act_missing_tip%": "If the primary font is missing any characters (special punctuation, quotes or glossary markers), then these can be listed here, and handled using the Font specified below. It is recommended that you select as many scripture books as available before using this tool to find missing characters. Note that the following characters are reserved and are ignored by the Fallback font functionality: \\u2018 \\u2019 \\u201c \\u201d * # %",
+      "%ptxprintPt10_act_missing_none%": "FYI: The Regular font already supports all the characters in the text. A fallback font is not required so the 'Use fallback font' option will be disabled.",
+      "%ptxprintPt10_act_missing_found%": "{font} is missing {n} characters used in these books: {chars}. They are now in Missing characters, and Use fallback font is ticked. Save to keep this.",
+      "%ptxprintPt10_act_hyph_create%": "Create list…",
+      "%ptxprintPt10_act_hyph_create_tip%": "Click this button to generate a hyphenation list that can be used by XeTeX to optimize hyphenation. This will read Paratext's HyphenatedWords.txt list and create a TeX hyphen list for this language.",
+      "%ptxprintPt10_act_hyph_when%": "When creating hyphenation list",
+      "%ptxprintPt10_act_hyph_limitBooks%": "Limit hyphenation list to words found in:",
+      "%ptxprintPt10_act_hyph_limitBooks_tip%": "Normally ALL hyphenated words from ALL books are included in PTXprint's hyphenated wordlist. However, if the list of hyphenated words is too long (greater than 63929 words) then you can prioritize which words to include by enabling this option to only use words from the books being printed. Note that if there are too many words in the Paratext hyphenation file, PTXprint will automatically prioritize the list created for XeTeX based on frequency.",
+      "%ptxprintPt10_act_hyph_noBooks%": "(choose the books in What to export)",
+      "%ptxprintPt10_act_hyph_approvedOnly%": "Only use approved hyphenation words",
+      "%ptxprintPt10_act_hyph_approvedOnly_tip%": "The Paratext WordList tool guesses hyphenation points based on syllable structure and patterns in the language. However, it expects the user to (i) check and, if appropriate, (ii) approve the suggested hyphenation points (by clicking the check mark making it appear green). Normally only the approved hyphenated words will be used when creating the hyphenation list for PTXprint/TeX to use. However, if you wish to include ALL words (regardless of their approval status) then disable this option.",
+      "%ptxprintPt10_act_hyph_syllables%": "Add syllable-based hyphenated words",
+      "%ptxprintPt10_act_hyph_syllables_tip%": "This advanced hybrid option is only available if Syllable Line Breaking has been enabled under Additional Script Settings for Complex Scripts. If enabled, it will use Syllable Line Breaking to hyphenate words from the books selected so that a combination of manually-marked hyphenation along with automated hyphenation is possible.",
+      "%ptxprintPt10_act_hyph_advanced%": "Advanced",
+      "%ptxprintPt10_act_hyph_minAffix%": "Minimum affix",
+      "%ptxprintPt10_act_hyph_minAffix_tip%": "Do not add any words to the hyphenation list that include an optional hyphen less than this number of characters at the beginning or end of the word.",
+      "%ptxprintPt10_act_hyph_minWord%": "Minimum length",
+      "%ptxprintPt10_act_hyph_minWord_tip%": "The minimum word length (including optional hyphens) that will be added to the hyphenation list.",
+      "%ptxprintPt10_act_hyph_minBlock%": "Min non-hyphen",
+      "%ptxprintPt10_act_hyph_minBlock_tip%": "Minimum word length for a word to block hyphenation.",
+      "%ptxprintPt10_act_hyph_number%": "Use a whole number from {min} to {max} for {label}.",
+      "%ptxprintPt10_act_hyph_ask%": "PTXprint saves the list in this project's PTXprint settings (shared/ptxprint) straight away: Save is not needed.",
+      "%ptxprintPt10_act_hyph_confirm%": "Create list",
+      "%ptxprintPt10_act_hyph_unchanged%": "The hyphenation list was already up to date.",
+      "%ptxprintPt10_act_hyph_noSyllables%": "Syllable-based hyphenated words were not added: syllable line breaking is not on for this script.",
+      "%ptxprintPt10_act_hyph_syllablesWhy%": "Needs Syllable line breaking, which is on only for some scripts (Fonts+script, Complex scripts).",
+      "%ptxprintPt10_act_magic_spacing%": "Fine tune line spacing",
+      "%ptxprintPt10_act_magic_spacing_tip%": "Fine Tune Line Spacing: Click to accept PTXprint's suggestion to shrink or expand the line spacing slightly to minimise wasted vertical space on the page. If there is more than half a line of 'spare' space on the page then the line-spacing will decrease slightly to fit one more line of text on the page. If there is less than half a line of 'spare' space on the page then the line-spacing will increase slightly to fill the page more evenly (with the same number of lines of text). If you prefer to keep the exact line spacing specified, then do NOT click this option. Instead, use the similar button to adjust either the Top or Bottom Margin.",
+      "%ptxprintPt10_act_magic_top%": "Fine tune top margin",
+      "%ptxprintPt10_act_magic_top_tip%": "Fine Tune Top Margin: Click to accept PTXprint's suggestion to shrink or expand the top margin slightly to minimise wasted vertical space on the page. If there is more than half a line of 'spare' space on the page then the top margin will decrease slightly to fit one more line of text on the page. If there is less than half a line of 'spare' space on the page then the top margin will increase slightly to fill the page more evenly (with the same number of lines of text). If you prefer to keep the exact top margin specified, then do NOT click this option. Instead, use the similar button to adjust either the Line Spacing or Bottom Margin.",
+      "%ptxprintPt10_act_magic_bottom%": "Fine tune bottom margin",
+      "%ptxprintPt10_act_magic_bottom_tip%": "Fine Tune Bottom Margin: Click to accept PTXprint's suggestion to shrink or expand the bottom margin slightly to minimise wasted vertical space on the page. If there is more than half a line of 'spare' space on the page then the bottom margin will decrease slightly to fit one more line of text on the page. If there is less than half a line of 'spare' space on the page then the bottom margin will increase slightly to fill the page more evenly (with the same number of lines of text). If you prefer to keep the exact bottom margin specified, then do NOT click this option. Instead, use the similar button to adjust either the Line Spacing or Top Margin.",
+      "%ptxprintPt10_act_magic_set%": "{label} set to {value}: the page now holds a whole number of lines. Save to keep it.",
+      "%ptxprintPt10_act_magic_alsoSet%": "Lock ratio is on, so {label} is now {value} too.",
+      "%ptxprintPt10_act_magic_none%": "No change needed: the page already holds a whole number of lines ({lines}).",
+      "%ptxprintPt10_act_compare%": "Compare PDFs",
+      "%ptxprintPt10_act_compare_why%": "Not available here: PTXprint compares PDFs with Poppler, which isn't included with PTXprint for Paratext 10.",
+      "%ptxprintPt10_act_imp_open%": "Import settings…",
+      "%ptxprintPt10_act_imp_open_tip%": "Import settings from a PDF PTXprint made (with its settings in it), a PTXprint archive (.zip), a ptxprint.cfg file, or another configuration of this project. They arrive as unsaved changes: Save to keep them.",
+      "%ptxprintPt10_act_imp_title%": "Import settings",
+      "%ptxprintPt10_act_imp_from%": "Import from",
+      "%ptxprintPt10_act_imp_fromFile%": "PDF file (with embedded settings) or ZIP archive file",
+      "%ptxprintPt10_act_imp_fromFile_tip%": "It is possible to import settings from an existing PDF file which was produced earlier by PTXprint. But this only works if the settings are embedded within the PDF. (This is enabled on the Finishing tab). Importing from a PTXprint ZIP archive (created on the Help tab) is also possible, and from a ptxprint.cfg file.",
+      "%ptxprintPt10_act_imp_fromLayout%": "A previously saved configuration",
+      "%ptxprintPt10_act_imp_path%": "Full path of the PDF, ZIP archive or ptxprint.cfg",
+      "%ptxprintPt10_act_imp_layout%": "Configuration",
+      "%ptxprintPt10_act_imp_what%": "What to import",
+      "%ptxprintPt10_act_imp_other%": "Other",
+      "%ptxprintPt10_act_imp_c_impEverything%": "Everything",
+      "%ptxprintPt10_act_imp_c_impEverything_tip%": "Import all settings of the source configuration, whatever the other boxes say. Its styles, pictures and other files are not imported here.",
+      "%ptxprintPt10_act_imp_c_impLayout%": "Layout",
+      "%ptxprintPt10_act_imp_c_impLayout_tip%": "Import page size, margins, columns, line spacing and related settings.",
+      "%ptxprintPt10_act_imp_c_impFontsScript%": "Fonts+script",
+      "%ptxprintPt10_act_imp_c_impFontsScript_tip%": "Import the font and script settings (Fonts+Scripts tab).",
+      "%ptxprintPt10_act_imp_c_oth_Body%": "Body tab settings",
+      "%ptxprintPt10_act_imp_c_oth_Body_tip%": "Import the settings of the Body tab.",
+      "%ptxprintPt10_act_imp_c_oth_NotesRefs%": "Notes+refs settings",
+      "%ptxprintPt10_act_imp_c_oth_NotesRefs_tip%": "Import the settings of the Notes+Refs tab.",
+      "%ptxprintPt10_act_imp_c_oth_HeaderFooter%": "Header+footer settings",
+      "%ptxprintPt10_act_imp_c_oth_HeaderFooter_tip%": "Import the settings of the Header+Footer tab.",
+      "%ptxprintPt10_act_imp_c_oth_ThumbTabs%": "Thumb tabs settings",
+      "%ptxprintPt10_act_imp_c_oth_ThumbTabs_tip%": "Import the thumb tab settings (Tabs+Borders tab).",
+      "%ptxprintPt10_act_imp_c_oth_Advanced%": "Advanced settings",
+      "%ptxprintPt10_act_imp_c_oth_Advanced_tip%": "This includes everything on the Advanced tab with the exception of Custom Script processing and Customized Styles (custom.sty). Its changes and mods files are not imported here.",
+      "%ptxprintPt10_act_imp_c_oth_Decorate%": "Borders + decorations",
+      "%ptxprintPt10_act_imp_c_oth_Decorate_tip%": "This includes the various decorative borders and other ornamental features including section headers, end-of-book and verse number decorators.",
+      "%ptxprintPt10_act_imp_c_oth_Variables%": "Variables + meta data",
+      "%ptxprintPt10_act_imp_c_oth_Variables_tip%": "Import the variables (Peripherals tab) and the publication details: copyright statement, licence, colophon and configuration notes. The book selection and any password are not imported.",
+      "%ptxprintPt10_act_imp_c_oth_Texpert%": "Texpert hacks",
+      "%ptxprintPt10_act_imp_c_oth_Texpert_tip%": "Import the expert TeX (TeXpert) settings.",
+      "%ptxprintPt10_act_imp_c_oth_Finish%": "Finishing settings",
+      "%ptxprintPt10_act_imp_c_oth_Finish_tip%": "This includes everything on the Finishing tab.",
+      "%ptxprintPt10_act_imp_everythingNote%": "Everything is ticked, so all settings are imported, whatever the other boxes say.",
+      "%ptxprintPt10_act_imp_notHere%": "Not offered here yet: Pictures, Styles, Cover settings, Front +back matter and Custom script (they bring in files).",
+      "%ptxprintPt10_act_imp_go%": "Import settings",
+      "%ptxprintPt10_act_imp_needPath%": "Type the full path of the file to import from.",
+      "%ptxprintPt10_act_imp_needLayout%": "Choose the configuration to import from.",
+      "%ptxprintPt10_act_imp_needCat%": "Tick at least one thing to import.",
+      "%ptxprintPt10_act_imp_noOther%": "This project has no other saved configuration.",
+      "%ptxprintPt10_act_imp_done%": "Imported {n} settings from {source}. Save to keep them.",
+      "%ptxprintPt10_act_imp_none%": "{source} has no different settings in what you chose.",
+      "%ptxprintPt10_act_imp_font%": "The font is now {font}.",
+      "%ptxprintPt10_act_imp_locked%": "{n} settings locked in this project's PTXprint settings were left as they are.",
+      "%ptxprintPt10_act_imp_skipped%": "{n} settings were left out: those this dialog doesn't show, those that need a file this import doesn't bring in, and those that can't be used here.",
+      "%ptxprintPt10_noBooks_fix%": "In What to export, at the top, choose a book in Book(s), or choose Several books… and pick books. Then click Create PDF again.",
+      "%ptxprintPt10_noFont%": "One or more fonts have not been set yet.",
+      "%ptxprintPt10_noFont_fix%": "On the Fonts+script tab, click Select font… next to Body text (regular), choose a font, and click Create PDF again.",
+      "%ptxprintPt10_saved_keptChoice%": "It keeps your choice in What to export, as PTXprint does.",
+      "%ptxprintPt10_saved_keptSavedChoice%": "What to export wasn’t changed here, so it keeps its saved book choice.",
+      "%ptxprintPt10_reset_done_fix%": "These are unsaved changes: Save keeps them.",
+      "%ptxprintPt10_delete_confirm_detail%": "This can’t be undone.",
+      "%ptxprintPt10_configList_tooltip%": "Select a previously-saved configuration to retrieve those settings.\n\nNote: changes to the current configuration are not saved automatically when you switch. Save first to keep them.",
+      "%ptxprintPt10_pdf_pages%": "Pages: {count}",
+      "%ptxprintPt10_noPdf_flow%": "Create PDF makes the PDF and shows it here. Then open it, open its folder, save a copy or print it, and close.",
+      "%ptxprintPt10_configuration%": "Configuration",
+      "%ptxprintPt10_dismiss%": "Dismiss",
+      "%ptxprintPt10_moreTabs%": "More tabs",
+      "%ptxprintPt10_tabsLabel%": "PTXprint settings",
+      "%ptxprintPt10_splitLabel%": "Resize settings and PDF",
+      "%ptxprintPt10_search_placeholder%": "Search for settings",
+      "%ptxprintPt10_search_results%": "Matching settings",
+      "%ptxprintPt10_search_empty%": "No settings match “{word}”. Try a shorter word, such as “margin”.",
+      "%ptxprintPt10_search_shownFrom%": "shows from {level}",
+      "%ptxprintPt10_search_switched%": "Switched to View level {level} to show it.",
+      "%ptxprintPt10_quickRun%": "Quick run",
+      "%ptxprintPt10_quickRun_on%": "On: every PDF is a quick draft until you clear this.",
+      "%ptxprintPt10_quickRun_tooltip%": "Enabling this option will give quicker output, but it may be less refined.",
+      "%ptxprintPt10_feedback%": "Give feedback",
+      "%ptxprintPt10_feedback_tooltip%": "Psst! Can we have 5 minutes of your time?\nYou could help us make PTXprint better!\n\nThe developers of PTXprint would love to know how\nthis tool is being used. What is your favorite feature?\nAre there any annoyances? Tell us what you like, or\ndon't like. Tell us what you dream for in the future.\n\nClick this button to fill in the Google form or type\nthis in a browser: tiny.cc/ptxprintfeedback",
+      "%ptxprintPt10_feedback_opened%": "Opened PTXprint’s feedback form in your web browser.",
+      "%ptxprintPt10_progress_processing%": "Processing…",
+      "%ptxprintPt10_progress_layingOut%": "Laying out…",
+      "%ptxprintPt10_progress_makingPdf%": "Making PDF…",
+      "%ptxprintPt10_progress_finishing%": "Finishing…",
+      "%ptxprintPt10_exportPicker_books%": "Book(s)",
+      "%ptxprintPt10_exportPicker_range%": "Range",
+      "%ptxprintPt10_exportPicker_severalBooks%": "Several books…",
+      "%ptxprintPt10_exportPicker_severalLabel%": "Several books",
+      "%ptxprintPt10_exportPicker_rangePlaceholder%": "for example 2-3",
+      "%ptxprintPt10_exportPicker_rangeHelp%": "Leave empty for the whole book. Or type chapters or verses, for example 1-3 or 2:1-12.",
+      "%ptxprintPt10_exportPicker_live%": "Exporting {summary}",
+      "%ptxprintPt10_exportPicker_tooltip%": "Type a book name or its 3-letter code (for example John or JHN).\n\nA list of references can be entered if printing less\nthan an entire book or chapter, or if you need to\ninclude portions from several books. For example:\n  John 2:1-12\n  Mark 1-5\n  Psalms 23; 100; 117\n  Exodus 20:12-17 Matthew 5:3-11\n  Genesis 1:1-2:3 Psalms 23:1-end Luke 15:11-32\n  Genesis 24:1-17; 24:22-30\n  Matthew-Revelation\n\nIf working on several books, choose Several books… in the list.\nThe list is editable, so books can be re-ordered\nif need be (for example, for the Hebrew canon).",
+      "%ptxprintPt10_exportPicker_checking%": "Checking the list…",
+      "%ptxprintPt10_rangeErr_title%": "Invalid book list or reference",
+      "%ptxprintPt10_rangeErr_unknownBook%": "Unknown book: {code}",
+      "%ptxprintPt10_rangeErr_chapters%": "{book} only has {max} chapters",
+      "%ptxprintPt10_rangeErr_backwards%": "The range from {from} to {to} goes backwards. The start of a range must come before its end.",
+      "%ptxprintPt10_rangeErr_parse%": "Cannot parse reference '{token}' ({typed})",
+      "%ptxprintPt10_rangeErr_empty%": "Empty reference: '{text}'",
+      "%ptxprintPt10_rangeErr_notInProject%": "Not in this project: {books}.",
+      "%ptxprintPt10_rangeErr_help%": "Use a book name or its 3-letter code (for example Mark or MRK), optionally followed by chapters and verses (for example Matthew 5:3-7:29).",
+      "%ptxprintPt10_rangeErr_checkFailed%": "PTXprint could not check this list of books and passages just now.",
+      "%ptxprintPt10_rangeErr_fix%": "Change the books and passages in What to export, then click Create PDF again.",
+      "%ptxprintPt10_rangeErr_chapterOnlyFix%": "Choose one book from the list, or include the book name, for example Mark 1-3.",
+      "%ptxprintPt10_rangeErr_close%": "Close",
+      "%ptxprintPt10_booksDialog_title%": "Select books to export to PDF",
+      "%ptxprintPt10_booksDialog_description%": "Choose the books to export, in Bible order.",
+      "%ptxprintPt10_booksDialog_all_tooltip%": "Click to turn ALL books on/off.",
+      "%ptxprintPt10_booksDialog_oldTestament%": "Old Testament",
+      "%ptxprintPt10_booksDialog_oldTestament_tooltip%": "Select only the Old Testament books.",
+      "%ptxprintPt10_booksDialog_newTestament%": "New Testament",
+      "%ptxprintPt10_booksDialog_newTestament_tooltip%": "Select only the New Testament books.",
+      "%ptxprintPt10_booksDialog_deuterocanon%": "Deuterocanon",
+      "%ptxprintPt10_booksDialog_deuterocanon_none%": "This project has no Deuterocanon books.",
+      "%ptxprintPt10_booksDialog_extraMaterial%": "Extra material",
+      "%ptxprintPt10_booksDialog_extraMaterial_none%": "This project has no extra material.",
+      "%ptxprintPt10_booksDialog_toggle%": "Toggle books",
+      "%ptxprintPt10_booksDialog_toggle_tooltip%": "Click to toggle ALL books.\nThose which are selected will be deselected,\nand the unselected ones will be selected.",
+      "%ptxprintPt10_booksDialog_reset%": "Reset all",
+      "%ptxprintPt10_booksDialog_reset_tooltip%": "Click to turn OFF all books.",
+      "%ptxprintPt10_booksDialog_frontMatter%": "Why is the front matter not listed?",
+      "%ptxprintPt10_booksDialog_frontMatter_tooltip%": "The front matter book (FRT) in Paratext contains front matter\nfor a publication. Visit the Peripherals page to\nset up front matter for this publication.",
+      "%ptxprintPt10_booksDialog_frontMatter_level%": "It shows from View level {level}.",
+      "%ptxprintPt10_booksDialog_use%": "Use these books",
+      "%ptxprintPt10_configMore%": "More configuration actions",
+      "%ptxprintPt10_configNote%": "Saved configurations are kept in the project, so other project members get them when you send and receive.",
+      "%ptxprintPt10_configLoaded%": "Loaded “{name}”. Unsaved changes to the previous configuration were not kept.",
+      "%ptxprintPt10_delete_locked%": "Locked: unlock the configuration first.",
+      "%ptxprintPt10_delete_defaultReset%": "The 'Default' config settings have been reset.",
+      "%ptxprintPt10_lock%": "Lock…",
+      "%ptxprintPt10_unlock%": "Unlock…",
+      "%ptxprintPt10_lock_default%": "The Default configuration can’t be locked.",
+      "%ptxprintPt10_lock_notSaved%": "Save the configuration first, then lock it.",
+      "%ptxprintPt10_lock_title%": "PTXprint: Lock/unlock configuration",
+      "%ptxprintPt10_lock_descriptionLock%": "Enter a password to lock this configuration.",
+      "%ptxprintPt10_lock_descriptionUnlock%": "Enter the password to unlock this configuration.",
+      "%ptxprintPt10_lock_label%": "Enter password:",
+      "%ptxprintPt10_lock_tooltip%": "Enter a password of up to 16 characters to lock/unlock this saved configuration.",
+      "%ptxprintPt10_lock_confirm%": "Lock",
+      "%ptxprintPt10_unlock_confirm%": "Unlock",
+      "%ptxprintPt10_lock_done%": "The configuration is now locked.",
+      "%ptxprintPt10_unlock_done%": "Password correct - the configuration is now unlocked.",
+      "%ptxprintPt10_unlock_wrong%": "Incorrect password - the configuration is still locked.",
+      "%ptxprintPt10_unlock_wrongFix%": "To try again, choose Unlock… in the … menu beside the configuration name.",
+      "%ptxprintPt10_lock_needPassword%": "Please enter a password to lock this configuration.",
+      "%ptxprintPt10_lock_needPasswordFix%": "Choose Lock… again and type a password of up to 16 characters.",
+      "%ptxprintPt10_lock_tooLong%": "A password can have up to 16 characters.",
+      "%ptxprintPt10_lock_tooLongFix%": "Choose Lock… again and type a shorter password.",
+      "%ptxprintPt10_lock_failed%": "The configuration was not locked.",
+      "%ptxprintPt10_unlock_failed%": "The configuration was not unlocked.",
+      "%ptxprintPt10_lock_working%": "Locking the configuration…",
+      "%ptxprintPt10_unlock_working%": "Unlocking the configuration…",
+      "%ptxprintPt10_save_locked%": "This configuration is locked. Unlock it to save changes.",
+      "%ptxprintPt10_lock_blocked%": "This configuration is locked. Unlock it to change this.",
+      "%ptxprintPt10_saveAs%": "Save as…",
+      "%ptxprintPt10_saveAs_title%": "PTXprint: Save current configuration as…",
+      "%ptxprintPt10_saveAs_description%": "Save the current settings under a new configuration name.",
+      "%ptxprintPt10_saveAs_name%": "Configuration name:",
+      "%ptxprintPt10_saveAs_note%": "Do not use spaces or special characters",
+      "%ptxprintPt10_saveAs_replace%": "Replace it if it already exists",
+      "%ptxprintPt10_saveAs_replaceTooltip%": "If a configuration with this name already exists, delete it and save the current settings in its place. (Useful for tests and tutorials that make a fresh copy each time they run.)",
+      "%ptxprintPt10_saveAs_needName%": "Enter a name for the configuration.",
+      "%ptxprintPt10_saveAs_rule%": "Use only a-z, A-Z, 0-9, parentheses, underscores and hyphens. Spaces are not permitted.",
+      "%ptxprintPt10_saveAs_exists%": "The configuration {name} already exists, so nothing was saved.",
+      "%ptxprintPt10_saveAs_existsFix%": "Tick Replace it if it already exists, or choose another name.",
+      "%ptxprintPt10_saveAs_default%": "The Default configuration can't be replaced, so nothing was saved.",
+      "%ptxprintPt10_saveAs_defaultFix%": "Choose another name.",
+      "%ptxprintPt10_configLocked%": "This configuration is locked.",
+      "%ptxprintPt10_busy%": "Printing busy",
+      "%ptxprintPt10_busy_fix%": "Wait for the PDF that is being made to finish, then click Create PDF again.",
+      "%ptxprintPt10_failed_title%": "Failed to create: {name}",
+      "%ptxprintPt10_failed_usfm%": "Failed due to an error in the generated USFM file.\nRun the Basic Checks in Paratext and try again.",
+      "%ptxprintPt10_message_close%": "Close",
+      "%ptxprintPt10_callers_title%": "Paratext",
+      "%ptxprintPt10_callers_message%": "The {project} project uses one or more characters in the footnote or cross reference callers that are not supported by Export or print › PDF.\n\nThe following characters are not supported: {characters}\n\nYou will need to change the caller settings on the Other Characters tab in Project > Project settings > Language settings.",
+      "%ptxprintPt10_toolbar_openPdf%": "Open the PDF",
+      "%ptxprintPt10_toolbar_openPdf_tooltip%": "Open the PDF in the system's default PDF viewer (e.g. Evince, Acrobat or SumatraPDF).",
+      "%ptxprintPt10_toolbar_openFolder%": "Open the folder",
+      "%ptxprintPt10_toolbar_openFolder_tooltip%": "Open the folder which contains the PDF file(s) created for this project.",
+      "%ptxprintPt10_toolbar_saveCopy%": "Save a copy of this PDF",
+      "%ptxprintPt10_toolbar_saveCopy_tooltip%": "Save a COPY of this PDF with a new name and/or different folder.",
+      "%ptxprintPt10_toolbar_print%": "Print the PDF on paper",
+      "%ptxprintPt10_toolbar_print_tooltip%": "Print the PDF on paper using a physical printer connected to this device.",
+      "%ptxprintPt10_pdf_contents%": "Contents:",
+      "%ptxprintPt10_pdf_contentsNone%": "This PDF has no contents list.",
+      "%ptxprintPt10_pdf_adjustments%": "Adjustments",
+      "%ptxprintPt10_pdf_paragraphBoxes%": "Paragraph boxes",
+      "%ptxprintPt10_pdf_notInCycle%": "Not in this release: the page-fixing tools come later.",
+      "%ptxprintPt10_setting_quickRun_group%": "Export to PDF (PTXprint)",
+      "%ptxprintPt10_setting_quickRun_label%": "Quick run",
+      "%ptxprintPt10_setting_quickRun_description%": "Enabling this option will give quicker output, but it may be less refined.",
+      "%ptxprintPt10_importSettings%": "Import settings…",
+      "%ptxprintPt10_copyConfig%": "Copy configuration to other projects…",
+      "%ptxprintPt10_copy_default%": "The Default configuration can’t be copied.",
+      "%ptxprintPt10_copy_notSaved%": "Save first: the saved files are copied.",
+      "%ptxprintPt10_importDlg_title%": "PTXprint: Import settings",
+      "%ptxprintPt10_importDlg_description%": "Import PTXprint settings from a PDF, a ZIP archive or another configuration.",
+      "%ptxprintPt10_importDlg_source%": "Source of settings",
+      "%ptxprintPt10_importDlg_src_pdf%": "PDF file (with embedded settings) or ZIP archive file",
+      "%ptxprintPt10_importDlg_src_pdf_tip%": "It is possible to import settings from an existing PDF file which was produced earlier by PTXprint. But this only works if the settings are embedded within the PDF. (This is enabled on the Finishing tab.) Importing from a PTXprint ZIP archive (created on the Help tab) is also possible.",
+      "%ptxprintPt10_importDlg_file%": "PDF or ZIP file",
+      "%ptxprintPt10_importDlg_src_config%": "A previously saved configuration:",
+      "%ptxprintPt10_importDlg_project%": "Project:",
+      "%ptxprintPt10_importDlg_config%": "Configuration:",
+      "%ptxprintPt10_importDlg_target%": "Target",
+      "%ptxprintPt10_importDlg_tgt_folder%": "An external folder of settings",
+      "%ptxprintPt10_importDlg_tgt_folder_tip%": "Settings can be extracted to an external folder. This may be useful when examining settings from a different user, or when there is a need to recover lost settings from a known good PDF or Zip archive.",
+      "%ptxprintPt10_importDlg_folder%": "Folder for the settings",
+      "%ptxprintPt10_importDlg_tgt_prjcfg%": "A new/existing project and/or configuration:",
+      "%ptxprintPt10_importDlg_tgtName_tip%": "Choose a configuration from the selected project into which the settings will be imported. OR Enter a NEW config name which causes a new configuration to be created for the current/new project.",
+      "%ptxprintPt10_importDlg_targetConfigs%": "Configurations in the target project",
+      "%ptxprintPt10_importDlg_importItem%": "Import…",
+      "%ptxprintPt10_importDlg_what%": "What to import",
+      "%ptxprintPt10_importDlg_everything%": "Everything",
+      "%ptxprintPt10_importDlg_everything_tip%": "Import all settings and files of the source configuration, whatever the other boxes say.",
+      "%ptxprintPt10_importDlg_everythingNote%": "This option is automatically enabled when the target configuration does not already exist; or when exporting to an external folder of settings.",
+      "%ptxprintPt10_importDlg_reset%": "Reset",
+      "%ptxprintPt10_importDlg_reset_tip%": "Warning! This will reset ALL the UI settings for the CURRENT configuration to their default values. Note that it will NOT reset the Style settings stored in the .sty files. The reset is not saved until you next save, print, or import with OK.",
+      "%ptxprintPt10_importDlg_import%": "Import",
+      "%ptxprintPt10_importDlg_needFile%": "Type the PDF or ZIP file to import from.",
+      "%ptxprintPt10_importDlg_needConfig%": "Enter a configuration name.",
+      "%ptxprintPt10_importDlg_needCat%": "Tick at least one thing to import.",
+      "%ptxprintPt10_importDlg_noSource%": "This project has no saved configuration to import from.",
+      "%ptxprintPt10_importDlg_self%": "Choose a different source or target: a configuration can’t be imported into itself.",
+      "%ptxprintPt10_importDlg_filesOff%": "Brings in files: choose another configuration or project as the target.",
+      "%ptxprintPt10_importDlg_loading%": "Loading the projects…",
+      "%ptxprintPt10_importDlg_working%": "Importing…",
+      "%ptxprintPt10_importDlg_unsavedNote%": "Importing into the open configuration gives unsaved changes: Save keeps them. Its files (styles, pictures, front matter, custom script) come in only when the target is another configuration.",
+      "%ptxprintPt10_import_done%": "Imported Settings into: {project}::{config}",
+      "%ptxprintPt10_import_done_unsaved%": "These are unsaved changes: Save keeps them.",
+      "%ptxprintPt10_import_done_files%": "Its styles, pictures and other files were not imported: choose another configuration as the target to bring them.",
+      "%ptxprintPt10_import_exported%": "Exported Settings to: {folder}",
+      "%ptxprintPt10_import_noFolder%": "Undefined target folder. Could not export settings!",
+      "%ptxprintPt10_import_noFolderFix%": "Type the folder to export the settings to.",
+      "%ptxprintPt10_import_fileError_title%": "PDF/ZIP import config error",
+      "%ptxprintPt10_import_fileError%": "Cannot find any settings to import from the selected file.\n\nIf importing from a PDF (created with PTXprint version 2.3 or later) check if it was created with 'Include Config Settings Within PDF' option enabled.",
+      "%ptxprintPt10_import_failed%": "Could not import the settings.",
+      "%ptxprintPt10_importConfirm_title%": "Import settings into {project}::{config}?",
+      "%ptxprintPt10_importConfirm_other%": "This writes into the project {project}, which is not the project open here.",
+      "%ptxprintPt10_importConfirm_exists%": "“{config}” is already there: the groups you chose replace what it has for them.",
+      "%ptxprintPt10_importConfirm_new%": "“{config}” is new there: it is made with every setting of the source.",
+      "%ptxprintPt10_importConfirm_nothingElse%": "Nothing else in {project} changes.",
+      "%ptxprintPt10_importConfirm_go%": "Import settings",
+      "%ptxprintPt10_importConfirm_folderTitle%": "Write the settings to a folder?",
+      "%ptxprintPt10_importConfirm_folder%": "The settings files go into {folder}. It must be new or empty, and outside your projects.",
+      "%ptxprintPt10_importConfirm_folderGo%": "Export settings",
+      "%ptxprintPt10_copyDlg_title%": "PTXprint: Copy configuration to…",
+      "%ptxprintPt10_copyDlg_description%": "Select one or more (target) Paratext projects that the current configuration (source) should be copied to:",
+      "%ptxprintPt10_copyDlg_exists%": "If configuration already exists in target project(s):",
+      "%ptxprintPt10_copyDlg_noReplace%": "Do not replace existing config",
+      "%ptxprintPt10_copyDlg_noReplace_tip%": "Selecting this option will prevent any changes overwriting an existing configuration of the same name in the target project(s). This option is usually used when copying a configuration to other projects for the first time.",
+      "%ptxprintPt10_copyDlg_merge%": "Merge configurations from both",
+      "%ptxprintPt10_copyDlg_merge_tip%": "Selecting this option will MERGE the settings from the source configuration with the identically named configuration in the target project. Any changes that were made to the target project's configuration since it was first shared will be kept (i.e. modified target settings are retained if there is a clash of settings).",
+      "%ptxprintPt10_copyDlg_overwrite%": "Overwrite with recent changes",
+      "%ptxprintPt10_copyDlg_overwrite_tip%": "Selecting this option will REPLACE (or overwrite) any settings in the identically named configuration in the target project IF those settings were changed in the source project since the configuration was first shared. (i.e. if both source and target projects modified a setting, then the source project's setting will \"win\").",
+      "%ptxprintPt10_copyDlg_skipVars%": "Keep each project's own language-specific variables",
+      "%ptxprintPt10_copyDlg_skipVars_tip%": "When checked, the variable values (such as the main title, subtitle and language name, and the Strong's index titles) are NOT copied, so each target project keeps its own. A configuration that is new to a target project starts without them, rather than with the source project's values. Uncheck this to copy these values as well.",
+      "%ptxprintPt10_copyDlg_copy%": "Copy",
+      "%ptxprintPt10_copyDlg_needProject%": "Choose at least one project to copy to.",
+      "%ptxprintPt10_copyDlg_loading%": "Loading the projects…",
+      "%ptxprintPt10_copyDlg_none%": "There are no other projects to copy to.",
+      "%ptxprintPt10_copyDlg_working%": "Copying…",
+      "%ptxprintPt10_copy_done%": "Copied “{name}” to {projects}.",
+      "%ptxprintPt10_copy_none%": "Nothing was copied.",
+      "%ptxprintPt10_copy_skipped_exists%": "Not copied to {projects}: “{name}” is already there, and you chose not to replace it.",
+      "%ptxprintPt10_copy_skipped_locked%": "Not copied to {projects}: “{name}” is locked there with a password.",
+      "%ptxprintPt10_copy_failed%": "Could not copy the configuration.",
+      "%ptxprintPt10_copyConfirm_title%": "Copy “{name}” into other projects?",
+      "%ptxprintPt10_copyConfirm_into%": "This writes into {projects}, not into the project open here.",
+      "%ptxprintPt10_copyConfirm_noReplace%": "A configuration of that name that is already there is left as it is.",
+      "%ptxprintPt10_copyConfirm_merge%": "Where it is already there, the settings of both are merged.",
+      "%ptxprintPt10_copyConfirm_overwrite%": "Where it is already there, it is overwritten with recent changes.",
+      "%ptxprintPt10_copyConfirm_unsaved%": "Unsaved changes to {name} are not copied: only its saved settings are. Save first to include them.",
+      "%ptxprintPt10_copyConfirm_nothingElse%": "Nothing else in those projects changes.",
+      "%ptxprintPt10_copyConfirm_go%": "Copy configuration",
+      "%ptxprintPt10_scripture_title%": "PTXprint: Import scripture",
+      "%ptxprintPt10_scripture_description%": "Add a Scripture text to the project list.",
+      "%ptxprintPt10_scripture_bsb%": "Install sample text: Berean Standard Bible",
+      "%ptxprintPt10_scripture_bsb_tip%": "The Berean Standard Bible is a Public Domain English Bible. It is bundled with PTXprint but needs to be installed in your Projects folder. This is a good training project and can also be used in diglots.",
+      "%ptxprintPt10_scripture_installBsb%": "Install BSB",
+      "%ptxprintPt10_scripture_bsbHave%": "The Berean Standard Bible is already installed as the project BSB.",
+      "%ptxprintPt10_scripture_or%": "OR",
+      "%ptxprintPt10_scripture_step1%": "Step 1",
+      "%ptxprintPt10_scripture_step1_text%": "Download a Scripture text bundle from an online repository",
+      "%ptxprintPt10_scripture_dbl%": "Primary DBL site",
+      "%ptxprintPt10_scripture_openBible%": "Open.Bible site",
+      "%ptxprintPt10_scripture_step2%": "Step 2",
+      "%ptxprintPt10_scripture_file%": "Locate file:",
+      "%ptxprintPt10_scripture_file_tip%": "After downloading a scripture text bundle (.zip) file you need to tell PTXprint where the .zip file is located so that it can install it as a special resource project.",
+      "%ptxprintPt10_scripture_step3%": "Step 3",
+      "%ptxprintPt10_scripture_name%": "Assign a name for the project:",
+      "%ptxprintPt10_scripture_name_tip%": "PTXprint will create this project within a subfolder called '_PTXprint'. Use a short name (8 characters or fewer is best) for the new project. Do not use the name of an existing Project.",
+      "%ptxprintPt10_scripture_nameNote%": "Do not use spaces or special characters",
+      "%ptxprintPt10_scripture_import%": "Import",
+      "%ptxprintPt10_scripture_needFile%": "Type where the .zip file is.",
+      "%ptxprintPt10_scripture_needName%": "Assign a name for the project.",
+      "%ptxprintPt10_scripture_badName%": "Use a new name without spaces or special characters.",
+      "%ptxprintPt10_import_scriptNotImported%": "A custom script in that file was not imported: a script from a file someone else made could run programs on your computer.",
+      "%ptxprintPt10_save_notNow%": "The settings could not be saved just now, so nothing was done. Close this window and open it again to try again.",
+      "%ptxprintPt10_scripture_working%": "Importing…",
+      "%ptxprintPt10_scripture_stop%": "Stop import",
+      "%ptxprintPt10_scripture_confirm_title%": "Add the project {name}?",
+      "%ptxprintPt10_scripture_confirm_into%": "This makes a new project called {name} in the _PTXprint folder inside your Paratext projects folder. Paratext does not show it.",
+      "%ptxprintPt10_scripture_confirm_from%": "It is made from: {file}",
+      "%ptxprintPt10_scripture_confirm_nothingElse%": "Nothing that is already there is changed. If the import is stopped or fails, the new folder is removed.",
+      "%ptxprintPt10_scripture_confirm_go%": "Add project",
+      "%ptxprintPt10_scripture_bsbDone%": "Installed the Berean Standard Bible as the project BSB.",
+      "%ptxprintPt10_scripture_done%": "Imported the Scripture bundle as the project {name}.",
+      "%ptxprintPt10_scripture_failed_title%": "Faulty Scripture Text Bundle",
+      "%ptxprintPt10_scripture_failed%": "Check if you have selected a valid scripture text bundle (ZIP) file.",
+      "%ptxprintPt10_scripture_notInList%": "Imported projects are used by PTXprint only: they are not in Paratext's own project list.",
+      "%ptxprintPt10_importDlg_opt_layout%": "Layout",
+      "%ptxprintPt10_importDlg_opt_layout_tip%": "Import page size, margins, columns, line spacing and related settings.",
+      "%ptxprintPt10_importDlg_opt_fonts%": "Fonts+script",
+      "%ptxprintPt10_importDlg_opt_fonts_tip%": "Import the font and script settings (Fonts+Scripts tab), including fonts set within individual styles.",
+      "%ptxprintPt10_importDlg_opt_styles%": "Styles",
+      "%ptxprintPt10_importDlg_opt_styles_tip%": "Import the style settings (Styles tab), merged into the target configuration.",
+      "%ptxprintPt10_importDlg_opt_pictures%": "Pictures",
+      "%ptxprintPt10_importDlg_opt_pictures_tip%": "Import the picture settings and the picture list.",
+      "%ptxprintPt10_importDlg_opt_body%": "Body tab settings",
+      "%ptxprintPt10_importDlg_opt_body_tip%": "Import the settings of the Body tab.",
+      "%ptxprintPt10_importDlg_opt_notes%": "Notes+refs settings",
+      "%ptxprintPt10_importDlg_opt_notes_tip%": "Import the settings of the Notes+Refs tab.",
+      "%ptxprintPt10_importDlg_opt_hf%": "Header+footer settings",
+      "%ptxprintPt10_importDlg_opt_hf_tip%": "Import the settings of the Header+Footer tab.",
+      "%ptxprintPt10_importDlg_opt_thumb%": "Thumb tabs settings",
+      "%ptxprintPt10_importDlg_opt_thumb_tip%": "Import the thumb tab settings (Tabs+Borders tab).",
+      "%ptxprintPt10_importDlg_opt_frt%": "Overwrite front matter",
+      "%ptxprintPt10_importDlg_opt_frt_tip%": "Replace the front matter in the target with the source's, instead of only adding the parts that are missing.",
+      "%ptxprintPt10_importDlg_opt_adv%": "Advanced settings",
+      "%ptxprintPt10_importDlg_opt_adv_tip%": "This includes everything on the Advanced tab with the exception of Custom Script processing and Customized Styles (custom.sty).",
+      "%ptxprintPt10_importDlg_opt_cover%": "Cover settings",
+      "%ptxprintPt10_importDlg_opt_cover_tip%": "Import the cover settings, cover styles and the cover pages of the front matter.",
+      "%ptxprintPt10_importDlg_opt_front%": "Front +back matter",
+      "%ptxprintPt10_importDlg_opt_front_tip%": "This includes most of the settings on the Peripherals tab, but not the Variables and Values. Front Matter and also Section Introductions are included in this.",
+      "%ptxprintPt10_importDlg_opt_script%": "Custom script",
+      "%ptxprintPt10_importDlg_opt_script_tip%": "This includes the Custom Script processing defined on the Advanced tab.",
+      "%ptxprintPt10_importDlg_opt_decor%": "Borders + decorations",
+      "%ptxprintPt10_importDlg_opt_decor_tip%": "This includes the various decorative borders and other ornamental features including section headers, end-of-book and verse number decorators.",
+      "%ptxprintPt10_importDlg_opt_vars%": "Variables + meta data",
+      "%ptxprintPt10_importDlg_opt_vars_tip%": "Import the variables (Peripherals tab) and the publication details: copyright statement, licence, colophon and configuration notes. The book selection and any password are not imported.",
+      "%ptxprintPt10_importDlg_opt_texpert%": "Texpert hacks",
+      "%ptxprintPt10_importDlg_opt_texpert_tip%": "Import the expert TeX (TeXpert) settings.",
+      "%ptxprintPt10_importDlg_opt_finish%": "Finishing settings",
+      "%ptxprintPt10_importDlg_opt_finish_tip%": "This includes everything on the Finishing tab."
+    }
+  }
+}

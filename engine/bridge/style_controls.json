@@ -1,0 +1,355 @@
+{
+ "bl_font_styFontName": {
+  "key": "font",
+  "kind": "font",
+  "label": "Font",
+  "resettable": true
+ },
+ "col_styColor": {
+  "key": "Color",
+  "kind": "colour",
+  "label": "Color",
+  "resettable": true
+ },
+ "s_styFontSize": {
+  "key": "FontSize",
+  "kind": "number",
+  "label": "Font size factor",
+  "min": 0.1,
+  "max": 50.0,
+  "digits": 2,
+  "resettable": true
+ },
+ "c_styFaceBold": {
+  "key": "Bold",
+  "kind": "check",
+  "label": "Bold",
+  "resettable": true
+ },
+ "c_styFaceItalic": {
+  "key": "Italic",
+  "kind": "check",
+  "label": "Italic",
+  "resettable": true
+ },
+ "c_stySmallCap": {
+  "key": "Smallcaps",
+  "kind": "check",
+  "label": "SmallCaps",
+  "resettable": true
+ },
+ "c_styFaceSuperscript": {
+  "key": "Superscript",
+  "kind": "check",
+  "label": "Superscript",
+  "resettable": true
+ },
+ "s_styRaise": {
+  "key": "Raise",
+  "kind": "number",
+  "label": "Raise",
+  "min": -50.0,
+  "max": 50.0,
+  "digits": 2,
+  "resettable": true
+ },
+ "c_styFaceUnderline": {
+  "key": "Underline",
+  "kind": "check",
+  "label": "Underline",
+  "resettable": false
+ },
+ "fcb_styJustification": {
+  "key": "Justification",
+  "kind": "list",
+  "label": "Alignment",
+  "options": [
+   {
+    "value": "Justified",
+    "label": "Justified"
+   },
+   {
+    "value": "Left",
+    "label": "Left"
+   },
+   {
+    "value": "LeftBal",
+    "label": "LeftBal"
+   },
+   {
+    "value": "Center",
+    "label": "Center"
+   },
+   {
+    "value": "Right",
+    "label": "Right"
+   },
+   {
+    "value": "Inner",
+    "label": "Inner"
+   },
+   {
+    "value": "Outer",
+    "label": "Outer"
+   }
+  ],
+  "resettable": true
+ },
+ "s_styFirstLineIndent": {
+  "key": "FirstLineIndent",
+  "kind": "number",
+  "label": "First line indent factor",
+  "min": -50.0,
+  "max": 50.0,
+  "digits": 2,
+  "resettable": true
+ },
+ "s_styLeftMargin": {
+  "key": "LeftMargin",
+  "kind": "number",
+  "label": "Left indent factor",
+  "min": -100.0,
+  "max": 100.0,
+  "digits": 2,
+  "resettable": true
+ },
+ "s_styRightMargin": {
+  "key": "RightMargin",
+  "kind": "number",
+  "label": "Right indent factor",
+  "min": 0.0,
+  "max": 100.0,
+  "digits": 2,
+  "resettable": true
+ },
+ "s_styLineSpacing": {
+  "key": "LineSpacing",
+  "kind": "number",
+  "label": "Line spacing factor",
+  "min": 0.0,
+  "max": 72.0,
+  "digits": 2,
+  "resettable": true
+ },
+ "s_stySpaceBefore": {
+  "key": "SpaceBefore",
+  "kind": "number",
+  "label": "Space before factor",
+  "min": -1.0,
+  "max": 5.0,
+  "digits": 2,
+  "resettable": true
+ },
+ "s_stySpaceAfter": {
+  "key": "SpaceAfter",
+  "kind": "number",
+  "label": "Space after factor",
+  "min": -1.0,
+  "max": 5.0,
+  "digits": 2,
+  "resettable": true
+ },
+ "s_styNonJustifiedFill": {
+  "key": "NonJustifiedFill",
+  "kind": "number",
+  "label": "Maximum ragged space",
+  "min": 0.0,
+  "max": 1.0,
+  "digits": 2,
+  "resettable": true
+ },
+ "t_styCallerStyle": {
+  "key": "CallerStyle",
+  "kind": "text",
+  "label": "Caller style",
+  "resettable": true
+ },
+ "t_styNoteCallerStyle": {
+  "key": "NoteCallerStyle",
+  "kind": "text",
+  "label": "Note caller style",
+  "resettable": true
+ },
+ "t_NoteBlendInto": {
+  "key": "NoteBlendInto",
+  "kind": "text",
+  "label": "Note blend into style",
+  "resettable": true
+ },
+ "s_styCallerRaise": {
+  "key": "CallerRaise",
+  "kind": "number",
+  "label": "Caller raise",
+  "min": -20.0,
+  "max": 20.0,
+  "digits": 1,
+  "resettable": true
+ },
+ "s_styNoteCallerRaise": {
+  "key": "NoteCallerRaise",
+  "kind": "number",
+  "label": "Note caller raise",
+  "min": -20.0,
+  "max": 20.0,
+  "digits": 1,
+  "resettable": true
+ },
+ "t_sbPgPos": {
+  "key": "Position",
+  "kind": "text",
+  "label": "Size and position",
+  "resettable": false
+ },
+ "s_sbWidth": {
+  "key": "Scale",
+  "kind": "number",
+  "label": "Width",
+  "min": 0.25,
+  "max": 2.5,
+  "digits": 2,
+  "resettable": true
+ },
+ "s_sbAlpha": {
+  "key": "Alpha",
+  "kind": "number",
+  "label": "Alpha",
+  "min": 0.0,
+  "max": 1.0,
+  "digits": 2,
+  "resettable": true
+ },
+ "col_sb_backColor": {
+  "key": "BgColor",
+  "kind": "colour",
+  "label": "Color",
+  "resettable": true
+ },
+ "fcb_stytcVpos": {
+  "key": "VerticalAlign",
+  "kind": "list",
+  "label": "Vertical position",
+  "options": [
+   {
+    "value": "t",
+    "label": "Top"
+   },
+   {
+    "value": "c",
+    "label": "Center"
+   },
+   {
+    "value": "b",
+    "label": "Bottom"
+   },
+   {
+    "value": "g",
+    "label": "Gridded Center"
+   }
+  ],
+  "resettable": false
+ },
+ "c_styFontScale": {
+  "key": "_fontsize",
+  "kind": "check",
+  "label": "Scale relative to parent",
+  "resettable": true
+ },
+ "c_styAbsoluteLineSpacing": {
+  "key": "_linespacing",
+  "kind": "check",
+  "label": "Use absolute spacing (in pts)",
+  "resettable": true
+ },
+ "c_styTextProperties": {
+  "key": "_publishable",
+  "kind": "check",
+  "label": "Include contents of marker",
+  "resettable": true
+ },
+ "fcb_styType": {
+  "key": "mrktype",
+  "kind": "label",
+  "options": [
+   {
+    "value": "header",
+    "label": "Header"
+   },
+   {
+    "value": "title",
+    "label": "Title"
+   },
+   {
+    "value": "introduction",
+    "label": "Introduction"
+   },
+   {
+    "value": "introchar",
+    "label": "Introduction Character"
+   },
+   {
+    "value": "sectionpara",
+    "label": "Section Paragraph"
+   },
+   {
+    "value": "versepara",
+    "label": "Verse Paragraph"
+   },
+   {
+    "value": "char",
+    "label": "Character"
+   },
+   {
+    "value": "list",
+    "label": "List"
+   },
+   {
+    "value": "listchar",
+    "label": "List Character"
+   },
+   {
+    "value": "milestone",
+    "label": "Milestone"
+   },
+   {
+    "value": "standalone",
+    "label": "Standalone Milestone"
+   },
+   {
+    "value": "otherpara",
+    "label": "Other Paragraph"
+   },
+   {
+    "value": "crossreference",
+    "label": "Cross Reference"
+   },
+   {
+    "value": "crossreferencechar",
+    "label": "Cross Reference Character"
+   },
+   {
+    "value": "footnote",
+    "label": "Footnote"
+   },
+   {
+    "value": "footnotecharacter",
+    "label": "Footnote Character"
+   },
+   {
+    "value": "cell",
+    "label": "Cell"
+   },
+   {
+    "value": "attrib",
+    "label": "Attribute"
+   },
+   {
+    "value": "ident",
+    "label": "Identification"
+   },
+   {
+    "value": "internal",
+    "label": "Internal"
+   }
+  ]
+ }
+}

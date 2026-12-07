@@ -1,0 +1,12 @@
+{
+  "icon": "",
+  "moreInfoUrl": "https://software.sil.org/ptxprint/",
+  "supportUrl": "https://software.sil.org/ptxprint/",
+  "localizedDisplayInfo": {
+    "en": {
+      "displayName": "PTXprint",
+      "shortSummary": "Typeset Scripture to PDF with PTXprint",
+      "description": "assets/descriptions/description-en.md"
+    }
+  }
+}

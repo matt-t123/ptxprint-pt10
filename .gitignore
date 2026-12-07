@@ -1,0 +1,16 @@
+node_modules/
+dist/
+temp-build/
+engine/python/
+engine/ptxprint/
+engine/xetex/
+engine/macros/
+*.log
+release/
+.eslintcache
+# the test project's short name, set per machine (see test-project.example.json)
+test-project.local.json
+e2e/screenshots/
+e2e/out/
+__pycache__/
+*.pyc

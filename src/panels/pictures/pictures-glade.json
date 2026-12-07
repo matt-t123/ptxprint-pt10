@@ -1,0 +1,675 @@
+{
+ "source": "ptxprint.glade (scripts/extract-pictures.py)",
+ "text": {
+  "btn_plGenerate": {
+   "label": "Generate...",
+   "tip": "This button will (re-)generate the PicList from the USFM \\fig ... \\fig* definitions. If you just want to (re-)generate the PicList for a single book, then select that book on the Basic tab."
+  },
+  "btn_plAdd": {
+   "label": "Add",
+   "tip": "Click to add another picture to the PicList. You will need to fill in all the details in the area below."
+  },
+  "btn_plDel": {
+   "label": "Del",
+   "tip": "Click to immediately delete the currently highlighted picture(s). No confirmation will be asked for!"
+  },
+  "btn_refreshCaptions": {
+   "label": "Refresh list",
+   "tip": "Refresh Captions: If you have edited the picture captions within the Paratext USFM files but those changes are not being reflected here, then click this button to refresh the captions. Note that only the Captions and Verse Refs will be updated. All other size and position settings will remain unchanged."
+  },
+  "btn_addMaps2": {
+   "label": "Add maps...",
+   "tip": "Maps for the end of the publication can be added to one of the XX* books or to the XXM book using this dialog."
+  },
+  "btn_editMaps2": {
+   "label": "Edit maps...",
+   "tip": "Switch to the View+Edit tab to show/edit the Maps module."
+  },
+  "btn_getPictures": {
+   "label": "Show catalogue...",
+   "tip": "Browse the catalogue of commonly used Bible illustrations from a range of different artists."
+  },
+  "btn_requestIllustrations": {
+   "label": "Request access...",
+   "tip": "Request Access to High Quality Illustrations/Maps in the SIL repository. Click this button to fill in the form requesting access to the illustrations used in the current publication. After completing and submitting the online form you should receive an immediate response by email with a link to download the illustrations (if approved)."
+  },
+  "btn_requestPermission": {
+   "label": "Get permission...",
+   "tip": "If you are publishing (i.e. more than 50 copies) any material with illustrations that require prior permission to be obtained before publishing, then click this button to automatically fill in the form requesting permission. Note that any missing information will need to be filled in on the Peripherals tab before the form can be submitted. After filling in any remaining details, you will need to submit the Google form and wait for a response."
+  },
+  "fcb_chklstFilter": {
+   "label": "",
+   "tip": "The list of pictures can be filtered according to the status of the checking values."
+  },
+  "c_picCheckInvFilter": {
+   "label": "Exclude matched",
+   "tip": "Flip the results of the filtered list to exclude any items that match."
+  },
+  "r_image_preview": {
+   "label": "Image",
+   "tip": "Display the picture currently in focus. Note that this is dependent on the image being located in the specified folder(s)."
+  },
+  "r_image_location": {
+   "label": "Position",
+   "tip": "Show the relative position of the picture on the page. When Inner/Outer is used, the position displayed represents the odd/right-hand page of a spread."
+  },
+  "lb_details": {
+   "label": "Details",
+   "tip": "Use this tab to change the position, location, size or orientation of the images. Note: Any changes you make here will NOT be reflected in the Paratext USFM files. So if you are changing an illustration, its caption or frame size (column or span), then it is advisable to do so in Paratext before regenerating the PicList here."
+  },
+  "lb_checklist": {
+   "label": "Checklist",
+   "tip": "This tab encourages you to think through the appropriateness of the pictures used in this publication, as well as other contexts."
+  },
+  "l_plAnchor": {
+   "label": "Anchor ref",
+   "tip": "The anchor specifies what page in a book a picture will appear on. It appears on the same page as its anchor in the text. You can alter the Anchor Ref by a few verses to change the page on which it appears. An Anchor Ref must consist of a book code, perhaps followed by L or R (in the case of a diglot), then a space, then an in-book location which contains a dot (period). In a scripture book, the in-book location is Chap.Verse where the Verse matches the \\v value precisely. In other books, the in-book location can be anything as long as it is unique in that book and contains a dot (period). Anchor Refs for Diglots use the L or R suffix on the 3-letter book code to indicate whether the picture is to be associated with the Primary (L) text or the Secondary (R) text. In the glossary book (GLO) there is special support for \\k Keywords\\k* where in-book location of k.keyword(s) will anchor a picture to the corresponding term. The in-book location must match the value of the \\k Keyword or phrase\\k* with its spaces removed. For example, GLO k.Altar - would link it to \\k Altar\\k* GLO k.JohntheBaptist - would link a picture to a glossary entry \\k John the Baptist\\k* You can copy-and-paste a glossary word or phrase after typing GLO k. and PTXprint will automatically strip the spaces for you. Where there are no intervening anchors, you can anchor to the Nth paragraph of e.g. poetry or a keyterm definition, by specifying the paragraph number after an = sign. For example, GLO k.Harp=2 or PSA 23.4=3. This can avoid the need to insert an explicit milestone to anchor a cutout if there is a page or column break after the start of the verse."
+  },
+  "t_plAnchor": {
+   "label": "",
+   "tip": "The anchor specifies what page in a book a picture will appear on. It appears on the same page as its anchor in the text. You can alter the Anchor Ref by a few verses to change the page on which it appears. An Anchor Ref must consist of a book code, perhaps followed by L or R (in the case of a diglot), then a space, then an in-book location which contains a dot (period). In a scripture book, the in-book location is Chap.Verse where the Verse matches the \\v value precisely. In other books, the in-book location can be anything as long as it is unique in that book and contains a dot (period). Anchor Refs for Diglots use the L or R suffix on the 3-letter book code to indicate whether the picture is to be associated with the Primary (L) text or the Secondary (R) text. In the glossary book (GLO) there is special support for \\k Keywords\\k* where in-book location of k.keyword(s) will anchor a picture to the corresponding term. The in-book location must match the value of the \\k Keyword or phrase\\k* with its spaces removed. For example, GLO k.Altar - would link it to \\k Altar\\k* GLO k.JohntheBaptist - would link a picture to a glossary entry \\k John the Baptist\\k* You can copy-and-paste a glossary word or phrase after typing GLO k. and PTXprint will automatically strip the spaces for you. Where there are no intervening anchors, you can anchor to the Nth paragraph of e.g. poetry or a keyterm definition, by specifying the paragraph number after an = sign. For example, GLO k.Harp=2 or PSA 23.4=3. This can avoid the need to insert an explicit milestone to anchor a cutout if there is a page or column break after the start of the verse."
+  },
+  "l_plCaption": {
+   "label": "Caption",
+   "tip": "By default the caption will appear below the picture. To show it above the picture, tick 'Show Caption Before Image' on the Advanced tab (Other sub-tab, Pictures, Figures, Images, Sidebars)."
+  },
+  "t_plCaption": {
+   "label": "",
+   "tip": "By default the caption will appear below the picture. To show it above the picture, tick 'Show Caption Before Image' on the Advanced tab (Other sub-tab, Pictures, Figures, Images, Sidebars). Note that captions are NOT processed by any changes specified in the PrintDraftChanges.txt file."
+  },
+  "l_plRef": {
+   "label": "Caption ref",
+   "tip": "By default, the caption will be followed by a Ch:Vs reference in parentheses ( ). To put the Caption Ref BEFORE the caption text, tick 'Ref Before Caption' on the Advanced tab (Other sub-tab, Pictures, Figures, Images, Sidebars). To prevent Caption Refs from appearing globally, use the Pictures > Global Options tab option: 'Omit References (ch:vs)'"
+  },
+  "t_plRef": {
+   "label": "",
+   "tip": "The reference in the caption can be a single Ch:Vs or a range of verses 6:17-29. This Caption Ref is different from and independent of the Anchor Ref setting."
+  },
+  "l_plAltText": {
+   "label": "Description: (alt text)",
+   "tip": ""
+  },
+  "l_plFilename": {
+   "label": "Filename",
+   "tip": ""
+  },
+  "t_plFilename": {
+   "label": "",
+   "tip": "Note that any changes you make to the filename here will NOT automatically be updated in the Paratext USFM files. Please edit/fit the figure information manually in Paratext if you change things here in PTXprint."
+  },
+  "l_plCopyright": {
+   "label": "Copyright attribution",
+   "tip": "For commonly used series of illustrations, PTXprint can automatically generate the appropriate copyright attribution statement(s) as part of the colophon text. For other less-known artists' you may enter the appropriate copyright information which is usually in the format of: by Artist Name © Year, Entity Name and License Type."
+  },
+  "t_plCopyright": {
+   "label": "",
+   "tip": "There are several shortcuts you can use: (c) --> © the copyright sign (r) --> ® to denote registered trademarks (tm) --> ™ to denote trademarks in general"
+  },
+  "l_autoCopyAttrib": {
+   "label": "Automatic",
+   "tip": "If the image is from the recognized set of pictures commonly used in Scripture publications, then there is no need to fill in the Copyright Attribution field, as this will be generated automatically for you."
+  },
+  "s_plScale": {
+   "label": "",
+   "tip": "An image (illustration) can be scaled to the given size. This is particularly useful for cutout images, and can prevent them from taking up too much space within the text."
+  },
+  "l_plScale": {
+   "label": "Scale",
+   "tip": ""
+  },
+  "fcb_plPgPos": {
+   "label": "",
+   "tip": "Several options here are extensions to the normal USFM markup standard for illustrations and are not expected to work in other software. But PTXprint allows a greater level of control in placing pictures. Top: Above everything except the header line Bottom: Below all verse text (and footnotes in diglot) Below Notes: Below the footnotes (Span Width only) Before Verse: 'Here' where defined or before its Anchor Ref After Paragraph: After this paragraph Cutout: A notch/corner cut out of the text, starting at current line The above options may have other positioning parameters such as: Left, Right, Center, no. of lines (up or down)."
+  },
+  "fcb_plSize": {
+   "label": "",
+   "tip": "The frame size determines the boundaries of where the picture will appear on the page. Span Width only allows a Top or Bottom vertical placement. Column Width allows several other more precise placement options: Before Verse, After Paragraph, or Cutout; and these can have Left/Inner or Right/Outer Horizontal positioning set. Page (in Margins) is intended for pictures that will cover an entire page (i.e. preventing any scripture text from being on that page), but will still show the header. Page (to Edge) is intended for pictures (or more commonly for maps) to fill the entire page, with no margins at all. Captions should not be used with 'Page (to Edge)' images."
+  },
+  "l_plHoriz": {
+   "label": "Horizontal position",
+   "tip": "The options available here change based on the Frame Size and Vertical Position settings. So if you can't find an option you are looking for, then check those settings first."
+  },
+  "fcb_plHoriz": {
+   "label": "",
+   "tip": "The options available here change based on the Frame Size and Vertical Position settings. So if you can't find an option you are looking for, then check those settings first."
+  },
+  "fcb_plMirror": {
+   "label": "",
+   "tip": "Never = The image will never be mirrored Odd = Mirrored only if image ends up on an odd page Even = Mirrored only if image ends up on an even page Always = Always mirrored (regardless of where it ends up) Note that if this option is grayed out, it is because you have already restricted the mirroring options on the Checklist tab."
+  },
+  "l_plOffsetNum": {
+   "label": "Number of lines",
+   "tip": "Some vertical position options allow a picture to be moved up or down by a number of lines or paragraphs. -Negative (minus) values specify to move UP. +Positive (plus) values specify to move DOWN. Negative counts for cutouts raise the image, but the cutout will not affect earlier paragraphs. Note that negative and fractional paragraph counts are invalid."
+  },
+  "s_plLines": {
+   "label": "",
+   "tip": "Some vertical position options allow a picture to be moved up or down by a number of lines or paragraphs. -Negative (minus) values specify to move UP. +Positive (plus) values specify to move DOWN. Negative counts for cutouts raise the image, but the cutout will not affect earlier paragraphs. Note that negative and fractional paragraph counts are invalid."
+  },
+  "l_plMedia": {
+   "label": "Media",
+   "tip": ""
+  },
+  "c_plMediaP": {
+   "label": "Print",
+   "tip": "Can be used in Print/PDF publications."
+  },
+  "c_plMediaA": {
+   "label": "App",
+   "tip": "Can be used in mobile phone Apps."
+  },
+  "c_plMediaW": {
+   "label": "Web",
+   "tip": "Can be used on websites."
+  },
+  "btn_overlayCredit": {
+   "label": "© ...",
+   "tip": "Credit Overlays... Some artists (e.g. David C Cook) require that each image has a copyright message printed on the image itself. The text and location can be set here."
+  },
+  "t_piccreditbox": {
+   "label": "",
+   "tip": "Credit overlay position and style"
+  },
+  "t_picXetex": {
+   "label": "",
+   "tip": "One or more optional (x-xetex) attributes can be applied for rotation and/or PDF page selection. For example: rotated 90 - anti-clockwise rotate=edge - top to outside edge rotate=binding - top to binding edge page=2 - select page 2 of multi-page PDF Multiple parameters should be space-separated: rotate=binding page=2"
+  },
+  "l_pic_clear": {
+   "label": "Is it clear what is happening in this image?",
+   "tip": "Is there anything confusing or misleading in this image that the reader might misunderstand if they look at this picture apart from the text? Yes and no are both appropriate answers as some images may need to be seen alongside text in order to be understood."
+  },
+  "fcb_picaccept": {
+   "label": "",
+   "tip": "Select the level to which this illustration is acceptable in the receptor culture."
+  },
+  "r_picreverse_OK": {
+   "label": "OK to mirror",
+   "tip": "It is fine to mirror the image if needed. It would not change the impact or response of the readers."
+  },
+  "r_picreverse_never": {
+   "label": "Never mirror",
+   "tip": "Ensure that this image is always shown as currently depicted in the preview. Do NOT allow it to be mirrored (reversed)."
+  },
+  "r_picreverse_always": {
+   "label": "Always mirror",
+   "tip": "Ensure that this image is always mirrored from what is currently shown in the preview. Therefore actions being done with the left hand will show as being done with the right hand, and vice versa."
+  },
+  "fcb_pubusage": {
+   "label": "",
+   "tip": "Select the reason for including the illustration in this particular publication."
+  },
+  "fcb_pubaccept": {
+   "label": "",
+   "tip": "Select the appropriateness of the illustration within this publication."
+  },
+  "t_pubApprDate": {
+   "label": "",
+   "tip": "The most recent date that the consultant approval updated."
+  },
+  "c_pubApproved": {
+   "label": "Approved to be used in",
+   "tip": ""
+  },
+  "r_pubapprove_scopeAny": {
+   "label": "any publication",
+   "tip": ""
+  },
+  "r_pubapprove_scopeThis": {
+   "label": "this publication",
+   "tip": ""
+  },
+  "r_picclear_yes": {
+   "label": "Yes",
+   "tip": ""
+  },
+  "r_picclear_no": {
+   "label": "No",
+   "tip": ""
+  },
+  "r_picclear_unknown": {
+   "label": "Unknown",
+   "tip": ""
+  },
+  "r_pubclear_yes": {
+   "label": "Yes",
+   "tip": ""
+  },
+  "r_pubclear_no": {
+   "label": "No",
+   "tip": ""
+  },
+  "r_pubclear_unchecked": {
+   "label": "Unchecked",
+   "tip": ""
+  },
+  "r_pubnoise_yes": {
+   "label": "Yes",
+   "tip": ""
+  },
+  "r_pubnoise_no": {
+   "label": "No",
+   "tip": ""
+  },
+  "r_pubnoise_unchecked": {
+   "label": "Unchecked",
+   "tip": ""
+  },
+  "dlg_generatePL": {
+   "label": "PTXprint: generate PicList",
+   "tip": ""
+  },
+  "r_generate_selected": {
+   "label": "Append pictures to PicList from these books",
+   "tip": "This option will ADD to any existing entries in the PicList and/or replace entries for the book(s) listed below."
+  },
+  "r_generate_all": {
+   "label": "Include pictures from ALL books",
+   "tip": "This option will REPLACE ALL entries in the existing PicList. Do you really want to do this? If in doubt, then click Cancel."
+  },
+  "c_randomPicPosn": {
+   "label": "Randomly position pictures on page",
+   "tip": "By default all illustrations are placed in the top-left corner of a page (when double columns are used) and at the top in single column mode. Checking this option will randomly position the illustrations on the page (using top-left, top-right, bottom-left and bottom-right). You can change the location of pictures later if needed."
+  },
+  "c_protectPicList": {
+   "label": "Protect existing PicList settings",
+   "tip": "When synchronizing the pictures from the Paratext files with PTXprint's PicList, don't change any of the (layout and size) settings and don't delete any pictures no longer found in the Paratext USFM text."
+  },
+  "l_picListWarn1": {
+   "label": "Warning!",
+   "tip": ""
+  },
+  "l_picListWarn2": {
+   "label": "This operation can overwrite carefully crafted settings. So choose carefully... If in doubt, click Cancel.",
+   "tip": ""
+  },
+  "dlg_overlayCredit": {
+   "label": "Illustration credit overlay",
+   "tip": ""
+  },
+  "fcb_plCreditRotate": {
+   "label": "",
+   "tip": "Sometimes the credit text needs to be rotated."
+  },
+  "ecb_plCreditBoxStyle": {
+   "label": "",
+   "tip": "Specify the kind of box (Light/Dark background) or enter the name of a style which should be applied. By selecting a (custom) style, you can change multiple parameters at once: font, size and color."
+  },
+  "t_plCreditText": {
+   "label": "",
+   "tip": "Type the text for the Credit to be overlaid on the image. Note that there are shortcuts: (c) --> © dcc --> © David C Cook or --> © DCC (if Sensitive Project is set)"
+  },
+  "c_plCreditApply2all": {
+   "label": "Apply to ALL images in this series",
+   "tip": "The same Credit Overlay text can be applied to all images that match this illustration's filename (e.g. CN01234.tif, CN05654.tif, etc.) You can then adjust the position, background and rotation for specific illustrations later. Setting this option will not affect illustrations which already have Credit Overlay settings."
+  },
+  "c_plCreditOverwrite": {
+   "label": "Overwrite any existing settings",
+   "tip": "WARNING: If this option is checked, it will disregard any previous settings, and overwrite them with the new overlay information, position and other parameters."
+  },
+  "col_anchor": {
+   "label": "Anchor ref",
+   "tip": ""
+  },
+  "col_caption": {
+   "label": "Caption",
+   "tip": ""
+  },
+  "col_file": {
+   "label": "File",
+   "tip": ""
+  },
+  "col_frame": {
+   "label": "Frame",
+   "tip": ""
+  },
+  "col_scale": {
+   "label": "Scale",
+   "tip": ""
+  },
+  "col_posn": {
+   "label": "Posn",
+   "tip": ""
+  },
+  "col_ref": {
+   "label": "Ref",
+   "tip": ""
+  },
+  "col_desc": {
+   "label": "Description",
+   "tip": ""
+  },
+  "col_copy": {
+   "label": "Copyright",
+   "tip": ""
+  },
+  "col_mirror": {
+   "label": "Mirror",
+   "tip": ""
+  },
+  "col_media": {
+   "label": "Media",
+   "tip": ""
+  },
+  "l_chklstFilter": {
+   "label": "Filter checklist",
+   "tip": ""
+  },
+  "l_plSize": {
+   "label": "Frame size",
+   "tip": "The frame size determines how large the picture will appear on the page. Span Width only allows a Top or Bottom vertical placement. Column Width allows several other more precise placement options: Before Verse, After Paragraph, or Cutout; and these can have Left/Inner or Right/Outer Horizontal positioning set. When using single column layout, there is no difference between Column Width and Span Width."
+  },
+  "l_plPgPos": {
+   "label": "Vertical position",
+   "tip": "Several options here are extensions to the normal USFM markup standard for illustrations and are not expected to work in other software. But PTXprint allows a greater level of control in placing pictures. Top: Above everything except the header line Bottom: Below all verse text (and footnotes in diglot) Before Verse: 'Here' where defined or before its Anchor Ref After Paragraph: After this paragraph Cutout: A notch/corner cut out of the text, starting at current line The above options may have other positioning parameters such as: Left, Right, Center, no. of lines (up or down)."
+  },
+  "l_plMirror": {
+   "label": "Mirror",
+   "tip": "It is good typesetting practice to make people look outwards from the gutter, so you can set whether the image is to be mirrored just on odd pages or even pages. Some artists' pictures do not take into account the \"dirty left-hand\" culture. For example, it would be \"awkward\" to use a picture where Jesus is healing a person using his LEFT hand! What an insult! So this option allows the image to be mirrored (on both pages) in order to make the left become right. But you should check carefully to see what other unwanted side effects this mirroring may cause. Note: This option will be grayed out if the picture has the \"Never Mirror\" setting checked on the Checklist tab."
+  },
+  "l_picXetex": {
+   "label": "Extra",
+   "tip": "One or more optional (x-xetex) attributes can be applied for rotation and/or PDF page selection. For example: rotated 90 - anti-clockwise rotate=edge - top to outside edge rotate=binding - top to binding edge page=2 - select page 2 of multi-page PDF Multiple parameters should be space-separated: rotate=binding page=2"
+  },
+  "l_acrossPubs": {
+   "label": "Across various publications",
+   "tip": "First consider whether this picture is appropriate and culturally acceptable in any publications for this project."
+  },
+  "l_picaccept": {
+   "label": "Is this image acceptable in your culture?",
+   "tip": "Be sure that there is nothing offensive or inappropriate in this image. This could be the way people are clothed, what actions they are doing, how they are depicted, etc. “Culturally Appropriate” means this image is in a style from this culture or a related one, “Acceptable” means this picture might be from a different culture or in a different style, but there are no issues using it. “Inappropriate” means there are issues that should prevent this image from being used. Answering “Inappropriate” will help avoid this image being used in other publications."
+  },
+  "l_picreverse": {
+   "label": "Would the image be culturally acceptable if the image was mirrored (left becomes right)?",
+   "tip": "Sometimes mirroring (reversing) an image makes it acceptable since a left hand becomes a right hand, etc. Some artists' pictures do not take into account the \"dirty left-hand\" culture. For example, it would be \"awkward\" to use a picture where Jesus is healing a person using his left hand!"
+  },
+  "l_inThisPub": {
+   "label": "In this publication",
+   "tip": "Now consider whether there are any issues with using this picture in this particular publication (config-specific)."
+  },
+  "l_pubusage": {
+   "label": "Is this picture intended for: clarification, story enhancement, filler, unknown?",
+   "tip": "Consider how this image is used alongside the text and what function it serves. Maybe it depicts a building or item from a biblical culture, or a scene from a story."
+  },
+  "l_pubclear": {
+   "label": "In the context of this passage, is it clear what is happening in this image?",
+   "tip": "Does the image support what the text is saying? As they read the passage does the image help in their understanding?"
+  },
+  "l_pubnoise": {
+   "label": "Does the image communicate something that it should not in this particular context?",
+   "tip": "For example, do the colors have the same meaning in the local culture? Is there anything in the background that is distracting from the story? Are there any objects, gestures, or other things that imply something unintended or that isn’t in the passage? Are there any anachronisms in the picture (a minaret in Bethlehem)?"
+  },
+  "l_pubaccept": {
+   "label": "Is the image appropriate for the publication?",
+   "tip": "Do the images and their style fit with the type of publication, i.e. Scripture, children’s materials, lectionary, etc.? Are people and actions depicted in acceptable ways?"
+  },
+  "l_consultant": {
+   "label": "Consultant approval",
+   "tip": "Now consider whether there are any issues with using this picture in this particular publication (config-specific)."
+  },
+  "l_pubInits": {
+   "label": "By",
+   "tip": ""
+  },
+  "l_picNotes": {
+   "label": "Notes about this picture",
+   "tip": "Use the notes area below to record anything about this picture, or to dialog with the consultant. The notes entered here are saved with this configuration only (other configurations have their own)."
+  },
+  "l_questions": {
+   "label": "Questions to consider",
+   "tip": "Pictures are best used in situations where: 1. The physical situation is not understood, or not common in the target culture. 2. Where the physical situation is important to understanding the meaning of the passage (e.g., the type of clothing is often not important, but in some passages it might be). 3. Where they help the reader to understand the passage. 4. Where it entices the reader to read the passage."
+  },
+  "l_whenGenerating": {
+   "label": "When generating PicList",
+   "tip": ""
+  },
+  "l_plCreditVpos": {
+   "label": "Vertical position",
+   "tip": ""
+  },
+  "l_plCreditHpos": {
+   "label": "Horizontal position",
+   "tip": ""
+  },
+  "l_plCreditBox": {
+   "label": "Background box",
+   "tip": ""
+  },
+  "l_plCreditRotate": {
+   "label": "Rotation",
+   "tip": ""
+  },
+  "l_plCreditText": {
+   "label": "Image credit text",
+   "tip": "Type the text for the Credit to be overlaid on the image. Note that there are shortcuts: (c) --> © dcc --> © David C Cook or --> © DCC (if Sensitive Project is set)"
+  }
+ },
+ "choices": {
+  "fcb_plSize": [
+   {
+    "value": "col",
+    "label": "Column width"
+   },
+   {
+    "value": "span",
+    "label": "Span width"
+   },
+   {
+    "value": "page",
+    "label": "Page (in margins)"
+   },
+   {
+    "value": "full",
+    "label": "Page (to edge)"
+   }
+  ],
+  "fcb_plPgPos": [
+   {
+    "value": "t",
+    "label": "Top"
+   },
+   {
+    "value": "b",
+    "label": "Bottom"
+   },
+   {
+    "value": "B",
+    "label": "Below notes"
+   },
+   {
+    "value": "h",
+    "label": "Before verse"
+   },
+   {
+    "value": "p",
+    "label": "After paragraph"
+   },
+   {
+    "value": "c",
+    "label": "Cutout"
+   }
+  ],
+  "fcb_plHoriz": [
+   {
+    "value": "l",
+    "label": "Left"
+   },
+   {
+    "value": "c",
+    "label": "Center"
+   },
+   {
+    "value": "r",
+    "label": "Right"
+   },
+   {
+    "value": "i",
+    "label": "Inner"
+   },
+   {
+    "value": "o",
+    "label": "Outer"
+   },
+   {
+    "value": "-",
+    "label": "-"
+   }
+  ],
+  "fcb_plMirror": [
+   {
+    "value": "None",
+    "label": "Never"
+   },
+   {
+    "value": "odd",
+    "label": "Odd"
+   },
+   {
+    "value": "even",
+    "label": "Even"
+   },
+   {
+    "value": "both",
+    "label": "Always"
+   }
+  ],
+  "fcb_picaccept": [
+   {
+    "value": "Unknown",
+    "label": "Unknown"
+   },
+   {
+    "value": "Culturally Appropriate",
+    "label": "Culturally appropriate"
+   },
+   {
+    "value": "Alien but Acceptable",
+    "label": "Alien but acceptable"
+   },
+   {
+    "value": "Inappropriate",
+    "label": "Inappropriate"
+   }
+  ],
+  "fcb_pubusage": [
+   {
+    "value": "Unknown",
+    "label": "Unknown"
+   },
+   {
+    "value": "Clarification",
+    "label": "Clarification"
+   },
+   {
+    "value": "Story Enhancement",
+    "label": "Story enhancement"
+   },
+   {
+    "value": "Space Filler",
+    "label": "Space filler"
+   }
+  ],
+  "fcb_pubaccept": [
+   {
+    "value": "Unknown",
+    "label": "Unknown"
+   },
+   {
+    "value": "Culturally Appropriate",
+    "label": "Culturally appropriate"
+   },
+   {
+    "value": "Alien but Acceptable",
+    "label": "Alien but acceptable"
+   },
+   {
+    "value": "Inappropriate",
+    "label": "Inappropriate"
+   }
+  ],
+  "fcb_chklstFilter": [
+   {
+    "value": "All",
+    "label": "All"
+   },
+   {
+    "value": "All Unknown / Unchecked",
+    "label": "All unknown / unchecked"
+   },
+   {
+    "value": "Any Unknown / Unchecked",
+    "label": "Any unknown / unchecked"
+   },
+   {
+    "value": "Approved",
+    "label": "Approved"
+   }
+  ],
+  "fcb_plCreditVpos": [
+   {
+    "value": "t",
+    "label": "Top"
+   },
+   {
+    "value": "c",
+    "label": "Center"
+   },
+   {
+    "value": "b",
+    "label": "Bottom"
+   },
+   {
+    "value": "f",
+    "label": "Fill"
+   }
+  ],
+  "fcb_plCreditHpos": [
+   {
+    "value": "l",
+    "label": "Left"
+   },
+   {
+    "value": "c",
+    "label": "Center"
+   },
+   {
+    "value": "r",
+    "label": "Right"
+   },
+   {
+    "value": "i",
+    "label": "Inner"
+   },
+   {
+    "value": "o",
+    "label": "Outer"
+   }
+  ],
+  "fcb_plCreditRotate": [
+   {
+    "value": "0",
+    "label": "None"
+   },
+   {
+    "value": "90",
+    "label": "Anti-clockwise"
+   },
+   {
+    "value": "-90",
+    "label": "Clockwise"
+   }
+  ],
+  "ecb_plCreditBoxStyle": [
+   {
+    "value": "None",
+    "label": "None"
+   },
+   {
+    "value": "Light",
+    "label": "Light"
+   },
+   {
+    "value": "Dark",
+    "label": "Dark"
+   }
+  ]
+ }
+}

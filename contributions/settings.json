@@ -1,0 +1,12 @@
+[
+  {
+    "label": "%ptxprintPt10_setting_quickRun_group%",
+    "properties": {
+      "ptxprintPt10.quickRun": {
+        "label": "%ptxprintPt10_setting_quickRun_label%",
+        "description": "%ptxprintPt10_setting_quickRun_description%",
+        "default": false
+      }
+    }
+  }
+]

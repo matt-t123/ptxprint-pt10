@@ -1,0 +1,1740 @@
+{
+ "source": "src/ptxprint-views.json (scripts/extract-views.py)",
+ "settings": {
+  "config/autosave": "Autosave",
+  "config/displayfontsize": "Book in focus",
+  "config/filterpics": "Show active books",
+  "config/lockui4layout": "Lock UI layout settings",
+  "config/lockxetexlayout": "Lock XeTeX layout level",
+  "config/notes": "Notes",
+  "cover/makecoverpage": "Create cover page",
+  "cover/makeseparatePDF": "Create cover as a separate PDF",
+  "cover/rtlbookbinding": "RTL book binding",
+  "document/bookintro": "Book introductions",
+  "document/ch1pagebreak": "Start 1st chapter on a new page",
+  "document/chapfrom": "From chapter",
+  "document/chapto": "To",
+  "document/clabel": "Chapter label",
+  "document/clabelbooks": "Use special features for these books",
+  "document/cloptimizepoetry": "Optimize layout for poetry books",
+  "document/colgutterfactor": "Gutter width (mm)",
+  "document/columnshift": "Col width (pts)",
+  "document/customfigfolder": "Select the folder which contains pictures",
+  "document/customfiglocn": "Use other location",
+  "document/diffcolayout": "Use one/two column layout for these books",
+  "document/diffcolayoutbooks": "Use one/two column layout for these books",
+  "document/diffignoresides": "Side margins",
+  "document/diffignoretopbottom": "Headers + footers",
+  "document/diffoffset": "Start page offset",
+  "document/diffpages": "Show max diff pages",
+  "document/diffpdf": "Compare with a previous PDF",
+  "document/diffsmart": "Smart check",
+  "document/diglotadjcenter": "Adjust center header based on column widths",
+  "document/diglotheaders": "Use default header settings for diglot",
+  "document/diglotjoinvrule": "Join with rule above",
+  "document/diglotlayout": "Layout",
+  "document/diglotmergemode": "Merging mode",
+  "document/diglotnotesrule": "Vertical rule in notes area",
+  "document/diglotsepnotes": "Separate notes in two columns",
+  "document/diglotserialbooks": "Use serial layout for these books",
+  "document/elipsizemptyvs": "Show '…'",
+  "document/exclusivefolder": "Exclude subfolders",
+  "document/filterglossary": "Filter glossary to only include entries used in the text",
+  "document/firstparaindent": "Indent first paragraph",
+  "document/fontbold": "Bold",
+  "document/fontbolditalic": "Bold italic",
+  "document/fontextraregular": "Font to display any missing characters",
+  "document/fontitalic": "Italic",
+  "document/fontregular": "Body text (regular)",
+  "document/glossarymarkupstyle": "Glossary word appearance",
+  "document/glueredupwords": "Keep repeated words together",
+  "document/hangpoetry": "Hanging poetry verse numbers",
+  "document/headinginmargin": "In margin",
+  "document/hidemptyverses": "Hide empty verses",
+  "document/ifchaplabels": "Use special features for these books",
+  "document/ifcolorfonts": "Enable colored text (as specified in stylesheet)",
+  "document/iffigcrop": "Remove image borders",
+  "document/iffigexclwebapp": "Omit pictures only meant for web or app",
+  "document/iffighiderefs": "Omit references (ch:vs)",
+  "document/iffigplaceholders": "Use place-holders (smallest PDF file)",
+  "document/iffigshowcaptions": "Omit captions",
+  "document/iffigskipmissing": "Omit missing pictures",
+  "document/ifinclfigs": "Include pictures (illustrations)",
+  "document/ifletter": "Between letters",
+  "document/iflinebreakon": "Specify line break locale",
+  "document/ifmainbodytext": "Include Scripture text",
+  "document/ifomitverseone": "Hide first verse number",
+  "document/ifrtl": "Text flow direction",
+  "document/ifshow1chbooknum": "Single chapter books",
+  "document/ifshowchapternums": "Chapter numbers",
+  "document/ifshowversenums": "Verse numbers",
+  "document/ifspacing": "Between words",
+  "document/imagetypepref": "Image types",
+  "document/indentunit": "Base indent",
+  "document/introoutline": "Introductory outlines",
+  "document/keepversions": "Number of previous PDFs to be kept",
+  "document/lettershrink": "Between letters",
+  "document/letterstretch": "Between letters",
+  "document/linebreaklocale": "Specify line break locale",
+  "document/marginalposn": "Position on page",
+  "document/marginalverses": "Marginal verses",
+  "document/marginnotesinner": "Margin notes on left/inner",
+  "document/ndiffcolor": "New text",
+  "document/noblankpage": "Suppress blank page before Scripture text",
+  "document/nogrid": "Align text to baseline",
+  "document/odiffcolor": "Old text",
+  "document/onlyshowdiffs": "Only show pages with differences",
+  "document/pagebreakallchs": "Start all other chapters on a new page",
+  "document/parallelrefs": "Parallel passage refs",
+  "document/picresolution": "Include pictures (illustrations)",
+  "document/preventorphans": "Prevent orphan words",
+  "document/preventwidows": "Prevent verse widow words",
+  "document/printarchive": "Archive (PDF/A-4)",
+  "document/rulethickness": "Thickness of rule (pt)",
+  "document/script": "Text script",
+  "document/sectionheads": "Headings",
+  "document/sensitive": "Sensitive project",
+  "document/settingsinpdf": "Include config settings within PDF",
+  "document/showxtrachapnums": "Non-Scripture books",
+  "document/spaceshrink": "Min/shrink",
+  "document/spacestretch": "Max/stretch",
+  "document/startpagenum": "Starting page number (for Scripture books)",
+  "document/toc": "Table of contents title",
+  "document/tocleaders": "Leaders",
+  "document/toctitle": "Table of contents title",
+  "document/usetoc1": "Table of contents: use \\toc1",
+  "document/usetoc2": "Table of contents: use \\toc2",
+  "document/usetoc3": "Table of contents: use \\toc3",
+  "document/varlinespacing": "Fill columns",
+  "fancy/booktitleborder": "Book title borders",
+  "fancy/enableornaments": "Ornamental decorations",
+  "fancy/endayah": "Move ayah",
+  "fancy/endofbook": "End of book decoration",
+  "fancy/endofbookpdf": "Select end of book decoration",
+  "fancy/pageborderfullpage": "Full page",
+  "fancy/pageborderpdf": "Select decorative borders",
+  "fancy/pageborders": "Border",
+  "fancy/pagebordertype": "Border",
+  "fancy/sectionborder": "Section headings",
+  "fancy/sectionheader": "Section headings",
+  "fancy/sectionheaderpdf": "Select decorative section headings",
+  "fancy/sectionheaderscale": "Scale",
+  "fancy/sectionheadershift": "Shift",
+  "fancy/versedecorator": "Verse number decorator",
+  "fancy/versedecoratorpdf": "Select verse border graphic",
+  "fancy/versedecoratorscale": "Scale",
+  "fancy/versedecoratorshift": "Shift",
+  "fancy/versedecoratortype": "Verse number decorator",
+  "finishing/extractinserts": "Extract color inserts",
+  "finishing/extraxdvproc": "Extra XDV processing",
+  "finishing/foldcutmargin": "Fold cut margin (mm)",
+  "finishing/foldfirst": "Fold first",
+  "finishing/pgsperspread": "Pages per spread",
+  "finishing/scaletofit": "Scale to fit",
+  "finishing/sheetsinsigntr": "Sheets per signature",
+  "finishing/sheetsize": "Physical paper size",
+  "finishing/spotcolor": "Color hue",
+  "finishing/spottolerance": "Tolerance (%)",
+  "footer/ftrcenter": "Center footer",
+  "footer/ftrcenterside": "Center footer",
+  "footer/ifftrtitlepagenum": "Print page number at bottom of intro page(s)",
+  "footer/ifprintconfigname": "Print name of saved config on intro page(s)",
+  "footer/noinkinmargin": "Place footer text above the bottom margin",
+  "header/chvseparator": "Header",
+  "header/hdrcenter": "Center",
+  "header/hdrleft": "Inner (left)",
+  "header/hdrright": "Outer (right)",
+  "header/ifrhrule": "Horizontal rule",
+  "header/ifshowbook": "Book",
+  "header/ifshowchapter": "Chapter",
+  "header/ifshowverse": "Verse",
+  "header/mirrorlayout": "Mirror pages",
+  "notes/abovenotespace": "Space above rule (pt)",
+  "notes/abovestudyspace": "Space above rule (pt)",
+  "notes/abovexrefspace": "Space above rule (pt)",
+  "notes/addcolon": "Add a colon ':' after \\fq and \\xq",
+  "notes/belownoterulespace": "Space below rule (pt)",
+  "notes/belowstudyrulespace": "Space below rule (pt)",
+  "notes/belowxrefrulespace": "Space below rule (pt)",
+  "notes/fncallers": "Footnote caller sequence",
+  "notes/fneachnewline": "Start each footnote on a new line",
+  "notes/fnomitcaller": "Show callers in notes area",
+  "notes/fnoverride": "Override hidden/automatic footnote caller settings",
+  "notes/fnpos": "Footnotes",
+  "notes/fnresetcallers": "Reset callers on page",
+  "notes/fnruleindent": "Rule positioning and parameters",
+  "notes/fnrulelength": "Rule positioning and parameters",
+  "notes/fnruleposn": "Rule positioning and parameters",
+  "notes/fnrulethick": "Rule positioning and parameters",
+  "notes/frverseonly": "Only show verse numbers from \\fr",
+  "notes/glossaryfootnotes": "Show all glossary entries as footnotes",
+  "notes/horiznotespacemax": "Horizontal space separating notes",
+  "notes/horiznotespacemin": "Horizontal space separating notes",
+  "notes/iffnautocallers": "Show callers in the text",
+  "notes/iffootnoterule": "Show footnote rule",
+  "notes/ifstudynoterule": "Show study note rule",
+  "notes/ifxrautocallers": "Show callers in the text",
+  "notes/ifxrefrule": "Show cross-reference rule",
+  "notes/ifxrexternalist": "Use external list of cross-references",
+  "notes/includefootnotes": "Include footnotes",
+  "notes/includexrefs": "Include cross-references (from project text)",
+  "notes/internotespace": "Vertical space between footnotes and xRefs (pt)",
+  "notes/keepbookwithrefs": "Keep book names and refs together",
+  "notes/showextxrefs": "Show extended cross-references",
+  "notes/snruleindent": "Rule positioning and parameters",
+  "notes/snrulelength": "Rule positioning and parameters",
+  "notes/snruleposn": "Rule positioning and parameters",
+  "notes/snrulethick": "Rule positioning and parameters",
+  "notes/xrcallers": "Cross-reference caller sequence",
+  "notes/xrcentrecolwidth": "Column width (pts)",
+  "notes/xrcolalign": "Side align notes",
+  "notes/xrcolbottom": "Fill upward from bottom of column",
+  "notes/xrcolrule": "Vertical rule(s) between columns",
+  "notes/xrcolside": "Side of page",
+  "notes/xreachnewline": "Start each cross-reference on a new line",
+  "notes/xrfilterbooks": "Include refs for books in",
+  "notes/xrguttermargin": "Gutter width (pts)",
+  "notes/xrlistsource": "External refs",
+  "notes/xromitcaller": "Show callers in notes area",
+  "notes/xroverride": "Override hidden/automatic cross-reference caller settings",
+  "notes/xrpos": "Cross-references",
+  "notes/xrresetcallers": "Reset callers on page",
+  "notes/xrruleindent": "Rule positioning and parameters",
+  "notes/xrrulelength": "Rule positioning and parameters",
+  "notes/xrruleposn": "Rule positioning and parameters",
+  "notes/xrrulethick": "Rule positioning and parameters",
+  "notes/xrverseonly": "Only show verse numbers from \\xo",
+  "paper/allowunbalanced": "Allow unbalanced columns",
+  "paper/bottommargin": "Bottom of text to end of page (mm)",
+  "paper/colgutteroffset": "Adjust top (pt)",
+  "paper/columns": "Two column layout",
+  "paper/cropmarks": "Crop marks",
+  "paper/fontfactor": "Base font size (pt)",
+  "paper/footerpos": "Bottom of text to top of footer (pt)",
+  "paper/gutter": "Binding gutter (mm)",
+  "paper/headerpos": "Bottom of header to top of text (pt)",
+  "paper/ifaddgutter": "Binding gutter (mm)",
+  "paper/ifmarginnotes": "Margin notes col width (mm)",
+  "paper/ifoutergutter": "Outer gutter",
+  "paper/ifverticalrule": "Vertical rule in gutter",
+  "paper/ifwatermark": "Apply watermark PDF",
+  "paper/lockfont2baseline": "Lock ratio",
+  "paper/majornlcolor": "Notelines",
+  "paper/marginnoteswidth": "Margin notes col width (mm)",
+  "paper/margins": "Side margin width (mm)",
+  "paper/notelines": "Notelines",
+  "paper/pagesize": "Page size",
+  "paper/rulegap": "Space between rule and top of text (pt)",
+  "paper/topmargin": "Start of page to top of text (mm)",
+  "paper/watermarkpdf": "Select watermark to apply",
+  "paragraph/ifhyphenate": "Hyphenate",
+  "paragraph/ifjustify": "Justify paragraphs",
+  "paragraph/ifnbhyphens": "Make hyphens non-breaking",
+  "paragraph/ifomithyphen": "Omit '-'hyphen",
+  "paragraph/ifusefallback": "Use fallback font",
+  "paragraph/linespacing": "Base line spacing (pt)",
+  "paragraph/missingchars": "Missing characters",
+  "project/autotaghebgrk": "Auto-tag Hebrew and Greek words",
+  "project/backincludes": "Select back matter PDF(s) to import",
+  "project/bookscope": "What to print",
+  "project/canonicalise": "Auto-correct USFM",
+  "project/colophontext": "Colophon text",
+  "project/copyright": "Copyright text",
+  "project/frontincludes": "Select front matter PDF(s) to import",
+  "project/ifcolophon": "Colophon at end of publication",
+  "project/iffrontmatter": "Local front matter",
+  "project/ifinclbackpdf": "Back matter PDF(s)",
+  "project/ifinclfrontpdf": "Front matter PDF(s)",
+  "project/ifusecustomsty": "Apply customized styles (custom.sty)",
+  "project/ifusemodssty": "Apply stylesheet overrides (ptxprint-mods.sty)",
+  "project/ifusemodstex": "Apply customized settings (ptxprint-mods.tex)",
+  "project/ifusepremodstex": "Apply initial settings (ptxprint-premods.tex)",
+  "project/inclmaps": "Include maps",
+  "project/interlang": "Interlinear & code",
+  "project/interlinear": "Interlinear & code",
+  "project/interpunc": "Use interlinear punctuation",
+  "project/license": "License",
+  "project/periphpagebreak": "Force page break at each periph",
+  "project/pgbreakcolophon": "Force page break before colophon",
+  "project/plugins": "Plugins",
+  "project/ruby": "Ruby text above",
+  "project/sectintros": "Use peripheral introductory sections",
+  "project/selectxrfile": "Select a custom cross-reference list",
+  "project/usechangesfile": "Apply modifications to USFM text (changes.txt)",
+  "scripts/arab/lrcolon": "First verse on left",
+  "scripts/cjk/grid": "Enabling horizontal gridding",
+  "scripts/cjk/halfpunc": "Automatic halfwidth punctuation pairs",
+  "scripts/indic/showhyphen": "Show hyphen",
+  "scripts/indic/syllables": "Syllable line breaking",
+  "scripts/mymr/syllables": "Syllable line breaking",
+  "snippets/diglot": "Diglot (or polyglot)",
+  "snippets/fancyintro": "Right-align \\ior with tabbed leaders",
+  "snippets/pdfoutput": "PDF output format",
+  "strongsndx/showall": "Show all occurrences",
+  "strongsndx/showintext": "Show numbers in the text",
+  "strongsndx/shownums": "Show numbers in cross-references",
+  "studynotes/colgutterfactor": "Gutter width (mm)",
+  "studynotes/colgutteroffset": "Adjust top (pt)",
+  "studynotes/filtercats": "Filter categories",
+  "studynotes/ifverticalrule": "Vertical rule in gutter",
+  "studynotes/includesidebar": "Sidebars (\\esb ... \\esbe)",
+  "studynotes/includextfn": "Extended footnotes (\\ef)",
+  "studynotes/internote": "Vertical space between notes",
+  "studynotes/showcallers": "Show note callers",
+  "studynotes/txlinclquestions": "Include Transcelerator questions",
+  "studynotes/txllangtag": "Language code",
+  "studynotes/txlnumbered": "Number the questions",
+  "studynotes/txloverview": "Show overview questions",
+  "studynotes/txlshowrefs": "Include chapter:verse references",
+  "texpert/actions": "Allow active links in PDF",
+  "texpert/afterchapterspace": "After chapter space factor",
+  "texpert/afterheadindent": "Allow indent para after heading",
+  "texpert/afterversespace": "After verse space factor",
+  "texpert/allpicredits": "Show comprehensive illustration credits",
+  "texpert/artbleed": "Hard cover art bleed (mm)",
+  "texpert/badsppen": "Bad space penalty",
+  "texpert/bedskip": "End decoration skip",
+  "texpert/bleed": "Cover bleed (mm)",
+  "texpert/bookresetcallers": "Reset callers at each book",
+  "texpert/bookstartpage": "Where to start a new book",
+  "texpert/bottomrag": "Unbalanced lines (max)",
+  "texpert/calcchapsize": "Auto calc optimum chapter size",
+  "texpert/captfirst": "Show caption before image",
+  "texpert/captionadj": "Space between picture & caption",
+  "texpert/captreffirst": "Ref before caption",
+  "texpert/chapindent": "Allow indent para with cutouts",
+  "texpert/cutouterpadding": "Space (pt) beside cutout/sidebar",
+  "texpert/diglotbalnotes": "Balance diglot/polyglot notes",
+  "texpert/diglotcolourpad": "Diglot shading padding",
+  "texpert/doublehyphendemerits": "Double hyphenation penalty",
+  "texpert/doublesided": "Double sided layout",
+  "texpert/figleft": "Default figures top left",
+  "texpert/fnotesdown": "Final page notes down",
+  "texpert/fnxugm": "Use glyph height not font height in footnotes",
+  "texpert/footnotemulc": "Footnote factor-centre column",
+  "texpert/footnotemuld": "Footnote factor-diglot",
+  "texpert/footnotemuls": "Footnote factor-single column",
+  "texpert/footnotemulstd": "Study note factor-diglot",
+  "texpert/footnotemulsts": "Study note factor-single column",
+  "texpert/footnotemulstt": "Study note factor-two column",
+  "texpert/footnotemult": "Footnote factor-two column",
+  "texpert/gotolinkborderstyle": "Box style for GOTO links",
+  "texpert/growunprintable": "Unprintable page recovery.",
+  "texpert/hangva": "Alternate verse numbers also hang",
+  "texpert/hreflink": "Use href-link attrib on jmp to make a link",
+  "texpert/hyphenpenalty": "Penalty for inserting hyphen",
+  "texpert/interlineshrink": "Variable line spacing maximum shrink",
+  "texpert/interlinestretch": "Variable line spacing maximum stretch",
+  "texpert/intropagealign": "Where to start a new intro page",
+  "texpert/lastnoeject": "Suppress pagebreak after bookend-final",
+  "texpert/lastnoteclubp": "Last note: clubpenalty",
+  "texpert/lastnoteinterlinep": "Last note: interlinepenalty",
+  "texpert/lastnoteparp": "Last note: penalty at par",
+  "texpert/lastnotewidowp": "Last note: widowpenalty",
+  "texpert/linespacebase": "Legacy 1/14 LineSpacing",
+  "texpert/logfontusage": "Log font creation",
+  "texpert/marginnotesgap": "Distance of margin notes from text",
+  "texpert/maxfilltime": "Maximum filling time (mins)",
+  "texpert/maxorphanlength": "Maximum orphan word length",
+  "texpert/mergednotesrtl": "Diglot/polyglot merged paragraphed notes are RTL",
+  "texpert/midnotes": "Mid-page footnotes",
+  "texpert/mktrigpts": "Mark trigger points",
+  "texpert/mverseismargin": "Gutter space reduction for marginal verses",
+  "texpert/neachbook": "Endnotes at each book",
+  "texpert/newparnotes": "Enhanced paragraphed footnotes",
+  "texpert/noactions": "No PDF bookmarks",
+  "texpert/nohangvone": "Don't hang verse one beside a chapter (in poetry)",
+  "texpert/notelinemajor": "Noteline width (major)",
+  "texpert/notelinemargin": "Noteline margin (mm)",
+  "texpert/notelineoffset": "Noteline offset (mm)",
+  "texpert/notelinetype": "Noteline type",
+  "texpert/noteliney": "Noteline spacing (mm)",
+  "texpert/notransparent": "Disable transparency in PDF",
+  "texpert/nshavemin": "Split notes: min lines to move.",
+  "texpert/nshaveshort": "Split notes: shortest note to shave",
+  "texpert/nshavestay": "Split notes: note lines to stay",
+  "texpert/optbkpen": "Optional break penalty",
+  "texpert/pagefullfactor": "Page full factor",
+  "texpert/pagefulltest": "Page-full test.",
+  "texpert/parntkilldepth": "Remove depth after paragraphed notes",
+  "texpert/parntkillpd": "Remove depth above paragraphed notes",
+  "texpert/parntmidtopskip": "Use grid not font/glyph height between notes",
+  "texpert/parntruletopskip": "Use grid not font/glyph height at rule",
+  "texpert/pbbacktrack": "Earlier pages to retry",
+  "texpert/pbcontrast": "Keep neighbouring paragraphs alike",
+  "texpert/pbexpbad": "Keep paragraphs close to normal width",
+  "texpert/pbexpcost": "Penalise shrink or stretch",
+  "texpert/pbmaxr": "Paragraphs to adjust on each page",
+  "texpert/pbpolybudget": "Most tries to fill a polyglot page",
+  "texpert/pbpolyfillslices": "Fill polyglot slices regardless of 1 line gaps",
+  "texpert/pbpolyimbalance": "The cost of imbalance in a polyglot slice",
+  "texpert/pbspacingtol": "Widest word space allowed (× text size)",
+  "texpert/pbtimeout": "Time limit for the whole job (minutes)",
+  "texpert/pretolerance": "Hyphenation threshold",
+  "texpert/ptxversion": "Maximum layout version",
+  "texpert/refbkmks": "Use book codes in PDF bookmarks",
+  "texpert/removextreflinks": "Remove \\ref ... \\ref* links",
+  "texpert/reversify": "Adjust versification of projects",
+  "texpert/showadjpoints": "Show adjust points",
+  "texpert/showhboxerrorbars": "Show error bars for overfull lines",
+  "texpert/showusfmcodes": "Show USFM codes",
+  "texpert/showvpchap": "Show old chapter numbers if changed (in \\vp)",
+  "texpert/showvpvrse": "Keep existing verse numbers (as \\vp)",
+  "texpert/spbeside": "Default space beside picture",
+  "texpert/spineoverlapback": "Spine overlap onto back cover (mm)",
+  "texpert/spineoverlapfront": "Spine overlap onto front cover (mm)",
+  "texpert/squashgrid": "No top space",
+  "texpert/textbordermode": "How does text-border behave in diglots?",
+  "texpert/thumbvvadj": "Thumbtab rotated adjustment",
+  "texpert/tildenbsp": "Tilde is no break space",
+  "texpert/tocthreetab": "Use \\toc3 for tab text",
+  "texpert/underlineposition": "Underline vertical position (em)",
+  "texpert/underlinethickness": "Underline thickness (em)",
+  "texpert/underlnsp": "Underline spaces",
+  "texpert/urllinkborderstyle": "Box style for URL links",
+  "texpert/useglyphmetrics": "Use glyph metrics",
+  "texpert/userefloc": "Use loc attrib on ref to make a link",
+  "texpert/usesysfonts": "Use system fonts",
+  "texpert/vhyphenmode": "Position of marginal verse hyphen if any",
+  "texpert/vistrace": "Show diglot trace marks",
+  "texpert/vistracex": "Extra trace mark info",
+  "thumbtabs/background": "Tab color",
+  "thumbtabs/groups": "Grouped tabs",
+  "thumbtabs/height": "Height",
+  "thumbtabs/ifthumbtabs": "Thumb tabs",
+  "thumbtabs/length": "Length",
+  "thumbtabs/numtabs": "Number of tab positions",
+  "thumbtabs/restart": "Restart tabs at MAT",
+  "thumbtabs/rotate": "Rotate tabs",
+  "thumbtabs/rotatetype": "Rotate tabs",
+  "thumbtabs/tabsoddonly": "Only show on odd pages",
+  "thumbtabs/thumbtextmkr": "Thumb tabs"
+ },
+ "checks": {
+  "config/autosave": {
+   "kind": "check"
+  },
+  "config/displayfontsize": {
+   "kind": "number",
+   "min": 8.0,
+   "max": 20.0
+  },
+  "config/filterpics": {
+   "kind": "check"
+  },
+  "config/lockui4layout": {
+   "kind": "check"
+  },
+  "config/lockxetexlayout": {
+   "kind": "check"
+  },
+  "cover/makecoverpage": {
+   "kind": "check"
+  },
+  "cover/makeseparatePDF": {
+   "kind": "check"
+  },
+  "cover/rtlbookbinding": {
+   "kind": "check"
+  },
+  "document/bookintro": {
+   "kind": "check"
+  },
+  "document/ch1pagebreak": {
+   "kind": "check"
+  },
+  "document/cloptimizepoetry": {
+   "kind": "check"
+  },
+  "document/colgutterfactor": {
+   "kind": "number",
+   "min": 1.0,
+   "max": 40.0
+  },
+  "document/columnshift": {
+   "kind": "number",
+   "max": 50.0
+  },
+  "document/customfigfolder": {
+   "kind": "path",
+   "pathKind": "folder"
+  },
+  "document/customfiglocn": {
+   "kind": "check"
+  },
+  "document/diffcolayout": {
+   "kind": "check"
+  },
+  "document/diffignoresides": {
+   "kind": "check"
+  },
+  "document/diffignoretopbottom": {
+   "kind": "check"
+  },
+  "document/diffoffset": {
+   "kind": "number",
+   "min": -999.0,
+   "max": 999.0
+  },
+  "document/diffpages": {
+   "kind": "number",
+   "min": 1.0,
+   "max": 999.0
+  },
+  "document/diffpdf": {
+   "kind": "path",
+   "pathKind": "pdf"
+  },
+  "document/diffsmart": {
+   "kind": "check"
+  },
+  "document/diglotadjcenter": {
+   "kind": "check"
+  },
+  "document/diglotheaders": {
+   "kind": "check"
+  },
+  "document/diglotjoinvrule": {
+   "kind": "check"
+  },
+  "document/diglotnotesrule": {
+   "kind": "check"
+  },
+  "document/diglotsepnotes": {
+   "kind": "check"
+  },
+  "document/elipsizemptyvs": {
+   "kind": "check"
+  },
+  "document/exclusivefolder": {
+   "kind": "check"
+  },
+  "document/filterglossary": {
+   "kind": "check"
+  },
+  "document/firstparaindent": {
+   "kind": "check"
+  },
+  "document/glueredupwords": {
+   "kind": "check"
+  },
+  "document/hangpoetry": {
+   "kind": "check"
+  },
+  "document/headinginmargin": {
+   "kind": "check"
+  },
+  "document/hidemptyverses": {
+   "kind": "check"
+  },
+  "document/ifchaplabels": {
+   "kind": "check"
+  },
+  "document/ifcolorfonts": {
+   "kind": "check"
+  },
+  "document/iffigcrop": {
+   "kind": "check"
+  },
+  "document/iffigexclwebapp": {
+   "kind": "check"
+  },
+  "document/iffighiderefs": {
+   "kind": "check"
+  },
+  "document/iffigplaceholders": {
+   "kind": "check"
+  },
+  "document/iffigshowcaptions": {
+   "kind": "check"
+  },
+  "document/iffigskipmissing": {
+   "kind": "check"
+  },
+  "document/ifinclfigs": {
+   "kind": "check"
+  },
+  "document/ifletter": {
+   "kind": "check"
+  },
+  "document/iflinebreakon": {
+   "kind": "check"
+  },
+  "document/ifmainbodytext": {
+   "kind": "check"
+  },
+  "document/ifomitverseone": {
+   "kind": "check"
+  },
+  "document/ifshow1chbooknum": {
+   "kind": "check"
+  },
+  "document/ifshowchapternums": {
+   "kind": "check"
+  },
+  "document/ifshowversenums": {
+   "kind": "check"
+  },
+  "document/ifspacing": {
+   "kind": "check"
+  },
+  "document/indentunit": {
+   "kind": "number",
+   "max": 4.0
+  },
+  "document/introoutline": {
+   "kind": "check"
+  },
+  "document/keepversions": {
+   "kind": "number",
+   "max": 20.0
+  },
+  "document/lettershrink": {
+   "kind": "number",
+   "max": 15.0
+  },
+  "document/letterstretch": {
+   "kind": "number",
+   "max": 15.0
+  },
+  "document/marginalverses": {
+   "kind": "check"
+  },
+  "document/marginnotesinner": {
+   "kind": "check"
+  },
+  "document/ndiffcolor": {
+   "kind": "colour"
+  },
+  "document/noblankpage": {
+   "kind": "check"
+  },
+  "document/nogrid": {
+   "kind": "switch"
+  },
+  "document/odiffcolor": {
+   "kind": "colour"
+  },
+  "document/onlyshowdiffs": {
+   "kind": "check"
+  },
+  "document/pagebreakallchs": {
+   "kind": "check"
+  },
+  "document/parallelrefs": {
+   "kind": "check"
+  },
+  "document/preventorphans": {
+   "kind": "check"
+  },
+  "document/preventwidows": {
+   "kind": "check"
+  },
+  "document/printarchive": {
+   "kind": "check"
+  },
+  "document/rulethickness": {
+   "kind": "number",
+   "min": 0.01,
+   "max": 1.0
+  },
+  "document/sectionheads": {
+   "kind": "check"
+  },
+  "document/sensitive": {
+   "kind": "check"
+  },
+  "document/settingsinpdf": {
+   "kind": "check"
+  },
+  "document/showxtrachapnums": {
+   "kind": "check"
+  },
+  "document/spaceshrink": {
+   "kind": "number",
+   "min": 10.0,
+   "max": 200.0
+  },
+  "document/spacestretch": {
+   "kind": "number",
+   "min": 50.0,
+   "max": 999.0
+  },
+  "document/startpagenum": {
+   "kind": "number",
+   "min": 1.0,
+   "max": 9999.0
+  },
+  "document/toc": {
+   "kind": "check"
+  },
+  "document/usetoc1": {
+   "kind": "check"
+  },
+  "document/usetoc2": {
+   "kind": "check"
+  },
+  "document/usetoc3": {
+   "kind": "check"
+  },
+  "document/varlinespacing": {
+   "kind": "check"
+  },
+  "fancy/booktitleborder": {
+   "kind": "check"
+  },
+  "fancy/enableornaments": {
+   "kind": "check"
+  },
+  "fancy/endayah": {
+   "kind": "check"
+  },
+  "fancy/endofbook": {
+   "kind": "check"
+  },
+  "fancy/endofbookpdf": {
+   "kind": "path",
+   "pathKind": "pdf"
+  },
+  "fancy/pageborderfullpage": {
+   "kind": "check"
+  },
+  "fancy/pageborderpdf": {
+   "kind": "path",
+   "pathKind": "pdf"
+  },
+  "fancy/pageborders": {
+   "kind": "check"
+  },
+  "fancy/sectionheader": {
+   "kind": "check"
+  },
+  "fancy/sectionheaderpdf": {
+   "kind": "path",
+   "pathKind": "pdf"
+  },
+  "fancy/sectionheaderscale": {
+   "kind": "number",
+   "max": 10.0
+  },
+  "fancy/sectionheadershift": {
+   "kind": "number",
+   "min": -50.0,
+   "max": 50.0
+  },
+  "fancy/versedecorator": {
+   "kind": "check"
+  },
+  "fancy/versedecoratorpdf": {
+   "kind": "path",
+   "pathKind": "pdf"
+  },
+  "fancy/versedecoratorscale": {
+   "kind": "number",
+   "max": 10.0
+  },
+  "fancy/versedecoratorshift": {
+   "kind": "number",
+   "min": -20.0,
+   "max": 20.0
+  },
+  "finishing/extractinserts": {
+   "kind": "check"
+  },
+  "finishing/extraxdvproc": {
+   "kind": "check"
+  },
+  "finishing/foldcutmargin": {
+   "kind": "number",
+   "max": 12.0
+  },
+  "finishing/foldfirst": {
+   "kind": "check"
+  },
+  "finishing/scaletofit": {
+   "kind": "check"
+  },
+  "finishing/sheetsinsigntr": {
+   "kind": "number",
+   "max": 30.0
+  },
+  "finishing/spotcolor": {
+   "kind": "colour"
+  },
+  "finishing/spottolerance": {
+   "kind": "number",
+   "max": 20.0
+  },
+  "footer/ifftrtitlepagenum": {
+   "kind": "check"
+  },
+  "footer/ifprintconfigname": {
+   "kind": "check"
+  },
+  "footer/noinkinmargin": {
+   "kind": "check"
+  },
+  "header/ifrhrule": {
+   "kind": "check"
+  },
+  "header/ifshowbook": {
+   "kind": "check"
+  },
+  "header/ifshowchapter": {
+   "kind": "check"
+  },
+  "header/ifshowverse": {
+   "kind": "check"
+  },
+  "header/mirrorlayout": {
+   "kind": "check"
+  },
+  "notes/abovenotespace": {
+   "kind": "number",
+   "min": -50.0,
+   "max": 50.0
+  },
+  "notes/abovestudyspace": {
+   "kind": "number",
+   "min": -50.0,
+   "max": 50.0
+  },
+  "notes/abovexrefspace": {
+   "kind": "number",
+   "min": -50.0,
+   "max": 50.0
+  },
+  "notes/addcolon": {
+   "kind": "check"
+  },
+  "notes/belownoterulespace": {
+   "kind": "number",
+   "min": -50.0,
+   "max": 50.0
+  },
+  "notes/belowstudyrulespace": {
+   "kind": "number",
+   "min": -50.0,
+   "max": 50.0
+  },
+  "notes/belowxrefrulespace": {
+   "kind": "number",
+   "min": -50.0,
+   "max": 50.0
+  },
+  "notes/fneachnewline": {
+   "kind": "check"
+  },
+  "notes/fnomitcaller": {
+   "kind": "check"
+  },
+  "notes/fnoverride": {
+   "kind": "check"
+  },
+  "notes/fnresetcallers": {
+   "kind": "check"
+  },
+  "notes/fnruleindent": {
+   "kind": "number",
+   "max": 500.0
+  },
+  "notes/fnrulelength": {
+   "kind": "number",
+   "min": 20.0,
+   "max": 100.0
+  },
+  "notes/fnrulethick": {
+   "kind": "number",
+   "min": 0.1,
+   "max": 2.0
+  },
+  "notes/frverseonly": {
+   "kind": "check"
+  },
+  "notes/glossaryfootnotes": {
+   "kind": "check"
+  },
+  "notes/horiznotespacemax": {
+   "kind": "number",
+   "min": 5.0,
+   "max": 40.0
+  },
+  "notes/horiznotespacemin": {
+   "kind": "number",
+   "min": 2.0,
+   "max": 20.0
+  },
+  "notes/iffnautocallers": {
+   "kind": "check"
+  },
+  "notes/iffootnoterule": {
+   "kind": "check"
+  },
+  "notes/ifstudynoterule": {
+   "kind": "check"
+  },
+  "notes/ifxrautocallers": {
+   "kind": "check"
+  },
+  "notes/ifxrefrule": {
+   "kind": "check"
+  },
+  "notes/ifxrexternalist": {
+   "kind": "check"
+  },
+  "notes/includefootnotes": {
+   "kind": "check"
+  },
+  "notes/includexrefs": {
+   "kind": "check"
+  },
+  "notes/internotespace": {
+   "kind": "number",
+   "max": 100.0
+  },
+  "notes/keepbookwithrefs": {
+   "kind": "check"
+  },
+  "notes/showextxrefs": {
+   "kind": "check"
+  },
+  "notes/snruleindent": {
+   "kind": "number",
+   "max": 500.0
+  },
+  "notes/snrulelength": {
+   "kind": "number",
+   "min": 20.0,
+   "max": 100.0
+  },
+  "notes/snrulethick": {
+   "kind": "number",
+   "min": 0.1,
+   "max": 2.0
+  },
+  "notes/xrcentrecolwidth": {
+   "kind": "number",
+   "min": 30.0,
+   "max": 150.0
+  },
+  "notes/xrcolalign": {
+   "kind": "check"
+  },
+  "notes/xrcolbottom": {
+   "kind": "check"
+  },
+  "notes/xrcolrule": {
+   "kind": "check"
+  },
+  "notes/xreachnewline": {
+   "kind": "check"
+  },
+  "notes/xrguttermargin": {
+   "kind": "number",
+   "min": 0.1,
+   "max": 20.0
+  },
+  "notes/xromitcaller": {
+   "kind": "check"
+  },
+  "notes/xroverride": {
+   "kind": "check"
+  },
+  "notes/xrresetcallers": {
+   "kind": "check"
+  },
+  "notes/xrruleindent": {
+   "kind": "number",
+   "max": 500.0
+  },
+  "notes/xrrulelength": {
+   "kind": "number",
+   "min": 20.0,
+   "max": 100.0
+  },
+  "notes/xrrulethick": {
+   "kind": "number",
+   "min": 0.1,
+   "max": 2.0
+  },
+  "notes/xrverseonly": {
+   "kind": "check"
+  },
+  "paper/allowunbalanced": {
+   "kind": "check"
+  },
+  "paper/bottommargin": {
+   "kind": "number",
+   "min": 0.5,
+   "max": 99.0
+  },
+  "paper/colgutteroffset": {
+   "kind": "number",
+   "min": -50.0,
+   "max": 50.0
+  },
+  "paper/columns": {
+   "kind": "check"
+  },
+  "paper/cropmarks": {
+   "kind": "check"
+  },
+  "paper/fontfactor": {
+   "kind": "number",
+   "min": 2.0,
+   "max": 36.0
+  },
+  "paper/footerpos": {
+   "kind": "number",
+   "max": 99.0
+  },
+  "paper/gutter": {
+   "kind": "number",
+   "min": -200.0,
+   "max": 200.0
+  },
+  "paper/headerpos": {
+   "kind": "number",
+   "min": -20.0,
+   "max": 99.0
+  },
+  "paper/ifaddgutter": {
+   "kind": "check"
+  },
+  "paper/ifmarginnotes": {
+   "kind": "check"
+  },
+  "paper/ifoutergutter": {
+   "kind": "check"
+  },
+  "paper/ifverticalrule": {
+   "kind": "check"
+  },
+  "paper/ifwatermark": {
+   "kind": "check"
+  },
+  "paper/lockfont2baseline": {
+   "kind": "check"
+  },
+  "paper/majornlcolor": {
+   "kind": "colour"
+  },
+  "paper/marginnoteswidth": {
+   "kind": "number",
+   "max": 100.0
+  },
+  "paper/margins": {
+   "kind": "number",
+   "min": 0.5,
+   "max": 200.0
+  },
+  "paper/notelines": {
+   "kind": "check"
+  },
+  "paper/rulegap": {
+   "kind": "number",
+   "min": -100.0,
+   "max": 100.0
+  },
+  "paper/topmargin": {
+   "kind": "number",
+   "min": 0.5,
+   "max": 200.0
+  },
+  "paper/watermarkpdf": {
+   "kind": "path",
+   "pathKind": "pdf"
+  },
+  "paragraph/ifhyphenate": {
+   "kind": "check"
+  },
+  "paragraph/ifjustify": {
+   "kind": "check"
+  },
+  "paragraph/ifnbhyphens": {
+   "kind": "check"
+  },
+  "paragraph/ifomithyphen": {
+   "kind": "check"
+  },
+  "paragraph/ifusefallback": {
+   "kind": "check"
+  },
+  "paragraph/linespacing": {
+   "kind": "number",
+   "min": 4.0,
+   "max": 100.0
+  },
+  "project/autotaghebgrk": {
+   "kind": "check"
+  },
+  "project/backincludes": {
+   "kind": "path",
+   "pathKind": "pdfs"
+  },
+  "project/canonicalise": {
+   "kind": "check"
+  },
+  "project/colophontext": {
+   "kind": "multiline"
+  },
+  "project/copyright": {
+   "kind": "multiline"
+  },
+  "project/frontincludes": {
+   "kind": "path",
+   "pathKind": "pdfs"
+  },
+  "project/ifcolophon": {
+   "kind": "check"
+  },
+  "project/iffrontmatter": {
+   "kind": "check"
+  },
+  "project/ifinclbackpdf": {
+   "kind": "check"
+  },
+  "project/ifinclfrontpdf": {
+   "kind": "check"
+  },
+  "project/ifusecustomsty": {
+   "kind": "check"
+  },
+  "project/ifusemodssty": {
+   "kind": "check"
+  },
+  "project/ifusemodstex": {
+   "kind": "check"
+  },
+  "project/ifusepremodstex": {
+   "kind": "check"
+  },
+  "project/inclmaps": {
+   "kind": "check"
+  },
+  "project/interlinear": {
+   "kind": "check"
+  },
+  "project/interpunc": {
+   "kind": "check"
+  },
+  "project/periphpagebreak": {
+   "kind": "check"
+  },
+  "project/pgbreakcolophon": {
+   "kind": "check"
+  },
+  "project/ruby": {
+   "kind": "check"
+  },
+  "project/sectintros": {
+   "kind": "check"
+  },
+  "project/selectxrfile": {
+   "kind": "path",
+   "pathKind": "xrf"
+  },
+  "project/usechangesfile": {
+   "kind": "check"
+  },
+  "scripts/arab/lrcolon": {
+   "kind": "check"
+  },
+  "scripts/cjk/grid": {
+   "kind": "check"
+  },
+  "scripts/cjk/halfpunc": {
+   "kind": "check"
+  },
+  "scripts/indic/showhyphen": {
+   "kind": "check"
+  },
+  "scripts/indic/syllables": {
+   "kind": "check"
+  },
+  "scripts/mymr/syllables": {
+   "kind": "check"
+  },
+  "snippets/diglot": {
+   "kind": "check"
+  },
+  "snippets/fancyintro": {
+   "kind": "check"
+  },
+  "strongsndx/showall": {
+   "kind": "check"
+  },
+  "strongsndx/showintext": {
+   "kind": "check"
+  },
+  "strongsndx/shownums": {
+   "kind": "check"
+  },
+  "studynotes/colgutterfactor": {
+   "kind": "number",
+   "min": 1.0,
+   "max": 40.0
+  },
+  "studynotes/colgutteroffset": {
+   "kind": "number",
+   "min": -50.0,
+   "max": 50.0
+  },
+  "studynotes/filtercats": {
+   "kind": "check"
+  },
+  "studynotes/ifverticalrule": {
+   "kind": "check"
+  },
+  "studynotes/includesidebar": {
+   "kind": "check"
+  },
+  "studynotes/includextfn": {
+   "kind": "check"
+  },
+  "studynotes/internote": {
+   "kind": "number",
+   "min": -20.0,
+   "max": 20.0
+  },
+  "studynotes/showcallers": {
+   "kind": "check"
+  },
+  "studynotes/txlinclquestions": {
+   "kind": "check"
+  },
+  "studynotes/txlnumbered": {
+   "kind": "check"
+  },
+  "studynotes/txloverview": {
+   "kind": "check"
+  },
+  "studynotes/txlshowrefs": {
+   "kind": "check"
+  },
+  "texpert/actions": {
+   "kind": "check"
+  },
+  "texpert/afterchapterspace": {
+   "kind": "number",
+   "min": -0.2,
+   "max": 1.0
+  },
+  "texpert/afterheadindent": {
+   "kind": "check"
+  },
+  "texpert/afterversespace": {
+   "kind": "number",
+   "min": -0.2,
+   "max": 1.0
+  },
+  "texpert/allpicredits": {
+   "kind": "check"
+  },
+  "texpert/artbleed": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 25.0
+  },
+  "texpert/badsppen": {
+   "kind": "number",
+   "min": -10000.0,
+   "max": 10000.0
+  },
+  "texpert/bedskip": {
+   "kind": "number",
+   "min": -100.0,
+   "max": 100.0
+  },
+  "texpert/bleed": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 25.0
+  },
+  "texpert/bookresetcallers": {
+   "kind": "check"
+  },
+  "texpert/bookstartpage": {
+   "kind": "choice",
+   "values": [
+    "page",
+    "multi",
+    "odd"
+   ]
+  },
+  "texpert/bottomrag": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 10.0
+  },
+  "texpert/calcchapsize": {
+   "kind": "check"
+  },
+  "texpert/captfirst": {
+   "kind": "check"
+  },
+  "texpert/captionadj": {
+   "kind": "number",
+   "min": -10.0,
+   "max": 20.0
+  },
+  "texpert/captreffirst": {
+   "kind": "check"
+  },
+  "texpert/chapindent": {
+   "kind": "check"
+  },
+  "texpert/cutouterpadding": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 50.0
+  },
+  "texpert/diglotbalnotes": {
+   "kind": "check"
+  },
+  "texpert/diglotcolourpad": {
+   "kind": "number",
+   "min": -20.0,
+   "max": 20.0
+  },
+  "texpert/doublehyphendemerits": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 1000000.0
+  },
+  "texpert/doublesided": {
+   "kind": "check"
+  },
+  "texpert/figleft": {
+   "kind": "check"
+  },
+  "texpert/fnotesdown": {
+   "kind": "check"
+  },
+  "texpert/fnxugm": {
+   "kind": "check"
+  },
+  "texpert/footnotemulc": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 2100.0
+  },
+  "texpert/footnotemuld": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 2100.0
+  },
+  "texpert/footnotemuls": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 2100.0
+  },
+  "texpert/footnotemulstd": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 2100.0
+  },
+  "texpert/footnotemulsts": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 2100.0
+  },
+  "texpert/footnotemulstt": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 2100.0
+  },
+  "texpert/footnotemult": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 2100.0
+  },
+  "texpert/gotolinkborderstyle": {
+   "kind": "choice",
+   "values": [
+    "underline",
+    "none",
+    "solid",
+    "dots",
+    "dashed",
+    "unspecified"
+   ]
+  },
+  "texpert/growunprintable": {
+   "kind": "number",
+   "min": -1.0,
+   "max": 10.0
+  },
+  "texpert/hangva": {
+   "kind": "check"
+  },
+  "texpert/hreflink": {
+   "kind": "check"
+  },
+  "texpert/hyphenpenalty": {
+   "kind": "number",
+   "min": -9999.0,
+   "max": 10000.0
+  },
+  "texpert/interlineshrink": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 3.0
+  },
+  "texpert/interlinestretch": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 10.0
+  },
+  "texpert/intropagealign": {
+   "kind": "choice",
+   "values": [
+    "page",
+    "multi",
+    "odd",
+    "group"
+   ]
+  },
+  "texpert/lastnoeject": {
+   "kind": "check"
+  },
+  "texpert/lastnoteclubp": {
+   "kind": "number",
+   "min": -9999.0,
+   "max": 10000.0
+  },
+  "texpert/lastnoteinterlinep": {
+   "kind": "number",
+   "min": -9999.0,
+   "max": 10000.0
+  },
+  "texpert/lastnoteparp": {
+   "kind": "number",
+   "min": -9999.0,
+   "max": 10000.0
+  },
+  "texpert/lastnotewidowp": {
+   "kind": "number",
+   "min": -9999.0,
+   "max": 10000.0
+  },
+  "texpert/linespacebase": {
+   "kind": "check"
+  },
+  "texpert/logfontusage": {
+   "kind": "check"
+  },
+  "texpert/marginnotesgap": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 100.0
+  },
+  "texpert/maxfilltime": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 100.0
+  },
+  "texpert/maxorphanlength": {
+   "kind": "number",
+   "min": 1.0,
+   "max": 20.0
+  },
+  "texpert/mergednotesrtl": {
+   "kind": "check"
+  },
+  "texpert/midnotes": {
+   "kind": "check"
+  },
+  "texpert/mktrigpts": {
+   "kind": "check"
+  },
+  "texpert/mverseismargin": {
+   "kind": "check"
+  },
+  "texpert/neachbook": {
+   "kind": "check"
+  },
+  "texpert/newparnotes": {
+   "kind": "check"
+  },
+  "texpert/noactions": {
+   "kind": "check"
+  },
+  "texpert/nohangvone": {
+   "kind": "check"
+  },
+  "texpert/notelinemajor": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 10.0
+  },
+  "texpert/notelinemargin": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 100.0
+  },
+  "texpert/notelineoffset": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 100.0
+  },
+  "texpert/notelinetype": {
+   "kind": "choice",
+   "values": [
+    "rule",
+    "dots"
+   ]
+  },
+  "texpert/noteliney": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 25.0
+  },
+  "texpert/notransparent": {
+   "kind": "check"
+  },
+  "texpert/nshavemin": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 100.0
+  },
+  "texpert/nshaveshort": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 100.0
+  },
+  "texpert/nshavestay": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 100.0
+  },
+  "texpert/optbkpen": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 10000.0
+  },
+  "texpert/pagefullfactor": {
+   "kind": "number",
+   "min": 0.3,
+   "max": 0.9
+  },
+  "texpert/pagefulltest": {
+   "kind": "choice",
+   "values": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ]
+  },
+  "texpert/parntkilldepth": {
+   "kind": "check"
+  },
+  "texpert/parntkillpd": {
+   "kind": "check"
+  },
+  "texpert/parntmidtopskip": {
+   "kind": "check"
+  },
+  "texpert/parntruletopskip": {
+   "kind": "check"
+  },
+  "texpert/pbbacktrack": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 10.0
+  },
+  "texpert/pbcontrast": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 20.0
+  },
+  "texpert/pbexpbad": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 10.0
+  },
+  "texpert/pbexpcost": {
+   "kind": "number",
+   "min": -5.0,
+   "max": 5.0
+  },
+  "texpert/pbmaxr": {
+   "kind": "number",
+   "min": 1.0,
+   "max": 10.0
+  },
+  "texpert/pbpolybudget": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 500.0
+  },
+  "texpert/pbpolyfillslices": {
+   "kind": "check"
+  },
+  "texpert/pbpolyimbalance": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 10.0
+  },
+  "texpert/pbspacingtol": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 10.0
+  },
+  "texpert/pbtimeout": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 1000.0
+  },
+  "texpert/pretolerance": {
+   "kind": "number",
+   "min": -1.0,
+   "max": 10000.0
+  },
+  "texpert/ptxversion": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 10.0
+  },
+  "texpert/refbkmks": {
+   "kind": "check"
+  },
+  "texpert/removextreflinks": {
+   "kind": "check"
+  },
+  "texpert/reversify": {
+   "kind": "check"
+  },
+  "texpert/showadjpoints": {
+   "kind": "check"
+  },
+  "texpert/showhboxerrorbars": {
+   "kind": "check"
+  },
+  "texpert/showusfmcodes": {
+   "kind": "check"
+  },
+  "texpert/showvpchap": {
+   "kind": "check"
+  },
+  "texpert/showvpvrse": {
+   "kind": "check"
+  },
+  "texpert/spbeside": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 100.0
+  },
+  "texpert/spineoverlapback": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 50.0
+  },
+  "texpert/spineoverlapfront": {
+   "kind": "number",
+   "min": 0.0,
+   "max": 50.0
+  },
+  "texpert/squashgrid": {
+   "kind": "check"
+  },
+  "texpert/textbordermode": {
+   "kind": "choice",
+   "values": [
+    "1",
+    "0",
+    "2"
+   ]
+  },
+  "texpert/thumbvvadj": {
+   "kind": "number",
+   "min": -10.0,
+   "max": 50.0
+  },
+  "texpert/tildenbsp": {
+   "kind": "check"
+  },
+  "texpert/tocthreetab": {
+   "kind": "check"
+  },
+  "texpert/underlineposition": {
+   "kind": "number",
+   "min": -1.0,
+   "max": 1.0
+  },
+  "texpert/underlinethickness": {
+   "kind": "number",
+   "min": 0.01,
+   "max": 0.5
+  },
+  "texpert/underlnsp": {
+   "kind": "check"
+  },
+  "texpert/urllinkborderstyle": {
+   "kind": "choice",
+   "values": [
+    "underline",
+    "none",
+    "solid",
+    "dots",
+    "dashed",
+    "unspecified"
+   ]
+  },
+  "texpert/useglyphmetrics": {
+   "kind": "check"
+  },
+  "texpert/userefloc": {
+   "kind": "check"
+  },
+  "texpert/usesysfonts": {
+   "kind": "check"
+  },
+  "texpert/vhyphenmode": {
+   "kind": "choice",
+   "values": [
+    "bottom",
+    "top",
+    "left",
+    "right",
+    "none"
+   ]
+  },
+  "texpert/vistrace": {
+   "kind": "check"
+  },
+  "texpert/vistracex": {
+   "kind": "check"
+  },
+  "thumbtabs/background": {
+   "kind": "colour"
+  },
+  "thumbtabs/height": {
+   "kind": "number",
+   "min": 3.0,
+   "max": 20.0
+  },
+  "thumbtabs/ifthumbtabs": {
+   "kind": "check"
+  },
+  "thumbtabs/length": {
+   "kind": "number",
+   "min": 3.0,
+   "max": 40.0
+  },
+  "thumbtabs/numtabs": {
+   "kind": "number",
+   "max": 100.0
+  },
+  "thumbtabs/restart": {
+   "kind": "check"
+  },
+  "thumbtabs/rotate": {
+   "kind": "check"
+  },
+  "thumbtabs/tabsoddonly": {
+   "kind": "check"
+  }
+ }
+}
