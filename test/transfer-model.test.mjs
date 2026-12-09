@@ -1,4 +1,4 @@
-// Unit tests for Import settings, Copy configuration and Import scripture (src/engine/transfer-model.ts).
+// Unit tests for Import settings and Copy configuration (src/engine/transfer-model.ts).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -15,7 +15,6 @@ import {
   isUnreadableSource,
   mergeProjects,
   optionOff,
-  scriptureReason,
   skippedNames,
   toCopyResult,
 } from '../src/engine/transfer-model.ts';
@@ -37,16 +36,11 @@ test('the project list: Paratext\u2019s with a name, PTXprint\u2019s own, sorted
       { id: 'd', name: 'Hidden', unsupportedReason: '%x%' },
       { id: 'e', name: 'Pub', isEditable: false },
     ],
-    ptxprintOnly: [
-      { name: 'BSB', fullName: 'Berean' },
-      { name: 'SEP' },
-    ],
   });
   assert.deepEqual(
     list.map((p) => p.name),
-    ['BSB', 'Pub', 'SEP', 'smp2'],
+    ['Pub', 'SEP', 'smp2'],
   );
-  assert.equal(list[0].ptxprintOnly, true);
   assert.equal(list.find((p) => p.name === 'Pub').editable, false);
   assert.equal(list.find((p) => p.name === 'SEP').id, 'b');
 });
@@ -57,12 +51,11 @@ test('a test run\u2019s short list leaves out every other project', () => {
       { id: '1', name: 'TestProj' },
       { id: '2', name: 'Other' },
     ],
-    ptxprintOnly: [{ name: 'E2EScratch' }, { name: 'BSB' }],
-    allowed: ['testproj', 'E2EScratch'],
+    allowed: ['testproj'],
   });
   assert.deepEqual(
     list.map((p) => p.name),
-    ['E2EScratch', 'TestProj'],
+    ['TestProj'],
   );
 });
 
@@ -73,7 +66,6 @@ test('Copy lists the other editable projects only', () => {
       { id: '2', name: 'SMP2' },
       { id: '3', name: 'Res', isEditable: false },
     ],
-    ptxprintOnly: [],
   });
   assert.deepEqual(
     copyTargets(all, 'sep').map((p) => p.name),
@@ -103,7 +95,11 @@ test('Import\u2019s button waits with a reason until the choices make sense', ()
   assert.equal(reason({ srcConfig: 'Workshop' }), 'importDlg_self');
   assert.equal(reason({ everything: false }), 'importDlg_needCat');
   assert.equal(reason({ everything: false, on: { layout: true } }), undefined);
-  assert.equal(reason({ tgt: 'folder', folder: '' }), undefined, 'an empty folder is answered with PTXprint\u2019s message');
+  assert.equal(
+    reason({ tgt: 'folder', folder: '' }),
+    undefined,
+    'an empty folder is answered with PTXprint\u2019s message',
+  );
 });
 
 test('a new target configuration or a folder forces Everything', () => {
@@ -113,7 +109,9 @@ test('a new target configuration or a folder forces Everything', () => {
   assert.equal(fresh.forcedEverything, true);
   assert.equal(fresh.everything, true);
   assert.equal(fresh.replacesExisting, false);
-  assert.deepEqual(importCategoryList({ ...form, tgtConfig: 'Brand-new' }, fresh), ['c_impEverything']);
+  assert.deepEqual(importCategoryList({ ...form, tgtConfig: 'Brand-new' }, fresh), [
+    'c_impEverything',
+  ]);
   const folder = importPlan({ ...form, tgt: 'folder', folder: 'C:\\out' }, ctx);
   assert.equal(folder.mode, 'folder');
   assert.equal(folder.everything, true);
@@ -138,11 +136,19 @@ test('the user is asked first before writing into another project, over a config
 });
 
 test('groups that bring in files are off for the open configuration, and not sent', () => {
-  const form = { ...start(), everything: false, on: { layout: true, styles: true, pictures: true, vars: true } };
+  const form = {
+    ...start(),
+    everything: false,
+    on: { layout: true, styles: true, pictures: true, vars: true },
+  };
   const plan = importPlan(form, ctx);
   const off = IMPORT_OPTIONS.filter((o) => optionOff(o, plan)).map((o) => o.id);
   assert.deepEqual(off, ['styles', 'pictures', 'frt', 'cover', 'front', 'script']);
-  assert.deepEqual(importCategoryList(form, plan), ['c_impLayout', 'c_impOther', 'c_oth_Variables']);
+  assert.deepEqual(importCategoryList(form, plan), [
+    'c_impLayout',
+    'c_impOther',
+    'c_oth_Variables',
+  ]);
   const written = importPlan({ ...form, tgtConfig: 'Default' }, ctx);
   assert.deepEqual(importCategoryList({ ...form, tgtConfig: 'Default' }, written), [
     'c_impLayout',
@@ -153,9 +159,11 @@ test('groups that bring in files are off for the open configuration, and not sen
   ]);
 });
 
-test('the 17 groups are PTXprint\u2019s, with the sketch\u2019s labels and tooltips', () => {
+test('the 17 groups are PTXprint\u2019s, with the design2019s labels and tooltips', () => {
   assert.equal(IMPORT_OPTIONS.length, 17);
-  const strings = JSON.parse(readFileSync(new URL('../contributions/localizedStrings.json', import.meta.url))).localizedStrings.en;
+  const strings = JSON.parse(
+    readFileSync(new URL('../contributions/localizedStrings.json', import.meta.url)),
+  ).localizedStrings.en;
   const labels = IMPORT_OPTIONS.map((o) => strings[`%ptxprintPt10_importDlg_opt_${o.id}%`]);
   assert.deepEqual(labels, [
     'Layout',
@@ -176,7 +184,9 @@ test('the 17 groups are PTXprint\u2019s, with the sketch\u2019s labels and toolt
     'Texpert hacks',
     'Finishing settings',
   ]);
-  IMPORT_OPTIONS.forEach((o) => assert.ok(strings[`%ptxprintPt10_importDlg_opt_${o.id}_tip%`], o.id));
+  IMPORT_OPTIONS.forEach((o) =>
+    assert.ok(strings[`%ptxprintPt10_importDlg_opt_${o.id}_tip%`], o.id),
+  );
 });
 
 test('the source as the bridge takes it', () => {
@@ -211,28 +221,17 @@ test('Copy waits until a project is ticked; its three modes and results', () => 
   assert.deepEqual(toCopyResult({}), { copied: [], skipped: [] });
 });
 
-test('Import scripture\u2019s reasons are the sketch\u2019s, in its order', () => {
-  const have = ['SEP', 'BSB'];
-  assert.equal(scriptureReason('', 'X', have), 'scripture_needFile');
-  assert.equal(scriptureReason('C:\\b.zip', ' ', have), 'scripture_needName');
-  assert.equal(scriptureReason('C:\\b.zip', 'Has Space', have), 'scripture_badName');
-  assert.equal(scriptureReason('C:\\b.zip', 'bsb', have), 'scripture_badName');
-  assert.equal(scriptureReason('C:\\b.zip', 'New_1(a)-b', have), undefined);
-});
-
-test('the strings the three dialogs show are the sketch\u2019s', () => {
-  const s = JSON.parse(readFileSync(new URL('../contributions/localizedStrings.json', import.meta.url))).localizedStrings.en;
+test('the strings the two dialogs show are the design2019s', () => {
+  const s = JSON.parse(
+    readFileSync(new URL('../contributions/localizedStrings.json', import.meta.url)),
+  ).localizedStrings.en;
   const get = (k) => s[`%ptxprintPt10_${k}%`];
   assert.equal(get('importDlg_title'), 'PTXprint: Import settings');
   assert.equal(get('copyDlg_title'), 'PTXprint: Copy configuration to…');
-  assert.equal(get('scripture_title'), 'PTXprint: Import scripture');
   assert.equal(get('import_done'), 'Imported Settings into: {project}::{config}');
   assert.equal(get('import_exported'), 'Exported Settings to: {folder}');
   assert.equal(get('import_noFolder'), 'Undefined target folder. Could not export settings!');
   assert.equal(get('copy_default'), 'The Default configuration can\u2019t be copied.');
   assert.equal(get('copy_notSaved'), 'Save first: the saved files are copied.');
-  assert.equal(get('scripture_bsbDone'), 'Installed the Berean Standard Bible as the project BSB.');
-  assert.equal(get('scripture_done'), 'Imported the Scripture bundle as the project {name}.');
   assert.equal(get('importDlg_needFile'), 'Type the PDF or ZIP file to import from.');
-  assert.equal(get('scripture_needFile'), 'Type where the .zip file is.');
 });

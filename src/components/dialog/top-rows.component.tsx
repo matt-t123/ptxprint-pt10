@@ -25,6 +25,7 @@ export function TopRows({
   onLevel,
   levelDisabled,
   levelReasonId,
+  search,
 }: {
   whatToExport: ReactNode;
   configurationLabel: string;
@@ -37,6 +38,8 @@ export function TopRows({
   onLevel: (level: number) => void;
   levelDisabled?: boolean;
   levelReasonId?: string;
+  /** Search for settings, at the right end of the row */
+  search?: ReactNode;
 }) {
   return (
     <div id="ptx-top-rows" className="tw:flex tw:shrink-0 tw:flex-col">
@@ -51,31 +54,34 @@ export function TopRows({
           {configurationLabel}
         </Label>
         <div className="tw:flex tw:min-w-0 tw:flex-1 tw:flex-col tw:gap-1">{configuration}</div>
-        <div className="tw:ms-auto tw:flex tw:items-center tw:gap-2">
-          <Label id="ptx-view-level-label" className="tw:font-medium">
-            {viewLevelLabel}
-          </Label>
-          <Select
-            value={String(level)}
-            onValueChange={(value) => onLevel(Number(value))}
-            disabled={levelDisabled}
-          >
-            <SelectTrigger
-              id="ptx-view-level"
-              className="tw:w-32"
-              aria-labelledby="ptx-view-level-label"
-              aria-describedby={levelReasonId}
+        <div className="tw:ms-auto tw:flex tw:flex-wrap tw:items-center tw:justify-end tw:gap-x-4 tw:gap-y-2">
+          <div className="tw:flex tw:items-center tw:gap-2">
+            <Label id="ptx-view-level-label" className="tw:font-medium">
+              {viewLevelLabel}
+            </Label>
+            <Select
+              value={String(level)}
+              onValueChange={(value) => onLevel(Number(value))}
+              disabled={levelDisabled}
             >
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {levels.map((l) => (
-                <SelectItem key={l.level} value={String(l.level)}>
-                  {l.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+              <SelectTrigger
+                id="ptx-view-level"
+                className="tw:w-32"
+                aria-labelledby="ptx-view-level-label"
+                aria-describedby={levelReasonId}
+              >
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {levels.map((l) => (
+                  <SelectItem key={l.level} value={String(l.level)}>
+                    {l.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          {search}
         </div>
         <p id="ptx-config-note" className="tw:basis-full tw:text-xs tw:text-muted-foreground">
           {configurationNote}

@@ -1,6 +1,6 @@
 # Engine bridge contract (extension ⇄ bundled PTXprint)
 
-> **Version 0.2.0.** Commands added since the first contract: `checkRange`, `checkCallers`, `lockConfig`, `unlockConfig` and `importSettings` (now with `sourceProject`), `importSettingsInto`, `exportSettingsFolder`, `listProjectConfigs`, `listPtxprintProjects`, `copyConfig` and `importScripture`. Every command that writes into a project needs `confirmed: true`, set only after the dialog named where it writes. `typeset` takes `bookList`, `quickRun`; failures carry a `kind` (`input`, `font`, `usfm`, `typesetting`, `engine`). Engine checks: `py -3.14 -I scripts\test-engine.py --design` (g1 to g18).
+> **Version 0.2.0.** Commands added since the first contract: `checkRange`, `checkCallers`, `lockConfig`, `unlockConfig`, and `importSettings` (now with `sourceProject`), `importSettingsInto`, `exportSettingsFolder`, `listProjectConfigs`, `listAllowedProjects` and `copyConfig`. (`importScripture` and `listPtxprintProjects` were removed: Import scripture is not part of this version.) Every command that writes into a project needs `confirmed: true`, set only after the dialog named where it writes. `typeset` takes `bookList`, `quickRun`; failures carry a `kind` (`input`, `font`, `usfm`, `typesetting`, `engine`). Engine checks: `py -3.14 -I scripts\test-engine.py --design` (g1 to g18).
 
 The extension spawns `engine/python/python.exe -I -X utf8 engine/bridge/ptx_bridge.py <command>` (paths relative to the extension root; `createProcess.spawn` sets cwd to the extension root). It writes one JSON request to stdin and reads progress + one result from stdout, one JSON object per line.
 
@@ -481,12 +481,11 @@ the export folder.
   `Advanced`, `Decorate`, `Variables`, `Texpert`, `Finish`; Pictures, Styles, Cover, Front + back matter
   and Custom script (they bring in files) are refused. A result's `scriptNotImported` is true when the
   source was a PDF or ZIP and the import asked for a custom script (see below).
-- `importSettings` also takes `sourceProject` (a short name beside this project, or in `_PTXprint`) for a
+- `importSettings` also takes `sourceProject` (a short name beside this project) for a
   `source.config`. Still writes nothing.
 - `listProjectConfigs {project?}` → `{project, configs: [{name, locked}]}`: the saved configurations (those
-  with a `ptxprint.cfg`) of this project or a named other one; reads only. `listPtxprintProjects` →
-  `{projects: [{name, fullName}], allowed}`: the projects only PTXprint uses (`<projects>\_PTXprint\`),
-  and a test run's short list (`allowed`, else null).
+  with a `ptxprint.cfg`) of this project or a named other one; reads only. `listAllowedProjects` →
+  `{projects: [], allowed}`: a test run's short list (`allowed`, else null).
 - `importSettingsInto {source, sourceProject?, categories[], target: {project?, config}, confirmed}` →
   `{project, config, created, files, everything, source, scriptNotImported}`: PTXprint's `importConfig` into a
   configuration other than the dialog's open one, on a private copy of the target project (the
@@ -495,7 +494,7 @@ the export folder.
   `c_oth_Cover`, `c_oth_FrontMatter`, `c_oth_customScript`, `c_oth_OverwriteFrtMatter` bring in files).
   A configuration that doesn't exist is made with `c_impEverything`. Refused: no `confirmed: true`, a
   locked (password) target, importing a configuration into itself, an unknown project, a bad
-  configuration name. `target.project` is a short name beside the project, or in `_PTXprint`.
+  configuration name. `target.project` is a short name beside the project.
 - `exportSettingsFolder {source, sourceProject?, folder, confirmed}` → `{folder, files, source}`: PTXprint's
   "An external folder of settings": a saved configuration's files, or an archive's or a PDF's settings,
   extracted into `folder`. It must be a full drive path, new or empty, outside every Paratext project, the
@@ -507,19 +506,8 @@ the export folder.
   copies of the source and the targets, then each target's configuration folder (with its `base/`
   files for a later merge) is copied back, one project at a time. Refused: no `confirmed`, Default
   ("The Default configuration can’t be copied."), a configuration not saved, no targets, the same
-  project, an unknown project, a resource project (Settings.xml `<Editable>F</Editable>`; PTXprint's own
-  `_PTXprint` projects are fine). A failure after some projects names those already copied, and the
+  project, an unknown project, a resource project (Settings.xml `<Editable>F</Editable>`). A failure after some projects names those already copied, and the
   failure result carries `copied` and `failed` (lists of project names).
-- `importScripture {mode: bsb | bundle, file?, name?, confirmed}` → `{project, path, fullName, installedBsb}`:
-  PTXprint's `UnpackBundle` into `<projects>\_PTXprint\<name>` (ReadMe.txt as PTXprint makes it); BSB
-  comes from `engine\ptxprint\resources\bsb.zip`. A name must be new (letters, digits, `( ) _ -`); a
-  faulty bundle leaves no folder; a bundle without Settings.xml gets a minimal one so the project can be
-  used here. Safe by construction: the bundle is checked before anything is written (at most 5000 files
-  and 600 MB once unpacked by the sizes it declares; a name that is absolute, has a drive or `..`, or a
-  symbolic link refuses the whole bundle), unpacked by PTXprint's `UnpackBundle` in a child process with
-  a 5-minute limit into a hidden `.import-<hex>` staging folder, and renamed into place only when
-  complete, so the project appears whole or not at all; staging folders of stopped runs are swept after
-  an hour. The command is cancellable (Stop, closing the dialog) and has an 8-minute limit in the backend.
 - Test runs: only when the environment variable `PTXPRINT_PT10_E2E_PROJECTS` (comma-separated short names)
   is set, which only the e2e process does for the Paratext 10 it launches, `resolve_project` and every
   project name above refuse any project not on it. No file is read, so a crashed run cannot leave the

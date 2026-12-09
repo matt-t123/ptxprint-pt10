@@ -3509,6 +3509,19 @@ def design_checks(check, pb):
           f"good={good.get('summary')!r} {good.get('books')} {p0} {p1}; errors {[(k, v.get('error')) for k, v in errs.items()]}; "
           f"odd {[r.get('error') for r in odd]}")
 
+    # g1b: the extension turns what the user types, in the project's separators, into PTXprint's ":" and "-"
+    # before the engine sees it (src/engine/range-model.ts, tested in test/range-model.test.mjs); the engine
+    # reads only PTXprint's own form reliably (it happens to take "." too), so the extension never relies on that.
+    dot_form = cr("MRK 1.3-5")
+    ptx_form = cr("MRK 1:3-5")
+    dash_form = cr("MAT 5:3-7:29")
+    check("g1b", "PTXprint's own form (MRK 1:3-5, MAT 5:3-7:29) is read as chapter and verse; so the extension "
+                 "writes exactly that form to project/booklist whatever separators the project types and shows",
+          ptx_form.get("ok") and ptx_form["passages"][0].get("verseFrom") == 3
+          and dash_form.get("ok") and dash_form["passages"][0].get("chapterTo") == 7
+          and dash_form["passages"][0].get("verseTo") == 29,
+          f"ptx={ptx_form.get('summary')!r}, dot form (not relied on) {dot_form.get('summary') or dot_form.get('error')!r}")
+
     # g2: export file names for passages (book code kept: SEP_MRK_..., chapters RUT2-3, verses MRK1.3-5)
     texts = ["RUT 2-3", "RUT 2", "MRK 1:3-5", "MRK 1:3", "MAT 5:3-7:29", "RUT 2-3; MRK 3", "RUT; MRK 3", "MAT-JHN",
              "RUT JON", "; ".join(f"MRK {n}:1-2" for n in range(1, 9)),
@@ -3792,12 +3805,9 @@ def design_checks(check, pb):
     transfer_checks(check, pb)
 
 
-PTX_FOLDER_NAME = "_PTXprint"
-
-
 def transfer_checks(check, pb):
-    """Chunks 10 to 12: Import settings into another configuration or project and out to a folder, Copy
-    configuration to other projects, Import scripture (bundle and Install BSB). Scratch copies of FIXTURE
+    """Import settings into another configuration or project and out to a folder, Copy
+    configuration to other projects. Scratch copies of FIXTURE
     only, in a folder outside every Paratext folder."""
     import zipfile
     t = os.path.join(WORK, "transfer")
@@ -3824,7 +3834,7 @@ def transfer_checks(check, pb):
     # g12: listings, the test run's project list, names refused
     mine = bridge({"command": "listProjectConfigs", **base})
     theirs = bridge({"command": "listProjectConfigs", **base, "project": "TGTA"})
-    ptx0 = bridge({"command": "listPtxprintProjects", **base})
+    ptx0 = bridge({"command": "listAllowedProjects", **base})
     bad = [bridge({"command": "listProjectConfigs", **base, "project": n}) for n in ("..", "A/B", "NoSuchProject")]
     old = os.environ.get("LOCALAPPDATA")
     fake = os.path.join(t, "localappdata")
@@ -3843,7 +3853,7 @@ def transfer_checks(check, pb):
     finally:
         del os.environ[pb.TEST_PROJECTS_ENV]
     check("g12", "listProjectConfigs names this project's saved configurations (and a named other project's, with "
-                 "its lock state); listPtxprintProjects is empty with no _PTXprint folder; unusable project names "
+                 "its lock state); listAllowedProjects lists no project and no allow-list outside a test run; unusable project names "
                  "are refused; a test run's allow-list (the environment variable only, never a file) refuses any project not on it",
           mk.get("ok") and mine.get("ok") and [c["name"] for c in mine["configs"]] == ["Booklet", "Default"]
           and theirs.get("ok") and theirs["project"] == "TGTA" and [c["name"] for c in theirs["configs"]] == ["Default"]
@@ -3932,7 +3942,7 @@ def transfer_checks(check, pb):
     ex1 = bridge(ex_req)
     ex2 = bridge(ex_req)            # now not empty
     inside = [bridge(dict(ex_req, folder=f)) for f in (os.path.join(root, "NewFolder"), os.path.join(src, "x"),
-                                                        os.path.join(root, PTX_FOLDER_NAME, "y"))]
+                                                        os.path.join(root, "Extra", "y"))]
     relative = bridge(dict(ex_req, folder="relative\\folder"))
     nofolder = bridge(dict(ex_req, folder="  "))
     zpath = os.path.join(t, "settings.zip")
@@ -3994,112 +4004,6 @@ def transfer_checks(check, pb):
           f"c1 {c1.get('error') or c1.get('copied')}; c2 {c2.get('skipped')}; c3 {c3.get('error') or after_over}; "
           f"c4 {c4.get('error') or [c['project'] for c in c4.get('copied', [])]}; refused "
           f"{[r.get('error') for r in refuse]}; locked {c5.get('skipped')}")
-
-    # g16: Import scripture
-    sroot = os.path.join(t, "scripture", "projects")
-    sproj = scratch_copy(os.path.join(sroot, PROJECT))
-    ptxdir = os.path.join(sroot, PTX_FOLDER_NAME)
-    s_req = {"command": "importScripture", "projectDir": sproj, "confirmed": True}
-    bundle = os.path.join(t, "bundle.zip")
-    with zipfile.ZipFile(bundle, "w") as z:
-        z.writestr("Settings.xml", '<?xml version="1.0" encoding="utf-8"?><ScriptureText><Name>Inv</Name>'
-                   '<FullName>Invented sample</FullName><Encoding>65001</Encoding><Guid>0123456789abcdef0123456789abcdef'
-                   '</Guid><Naming PrePart="" PostPart="Inv.SFM" BookNameForm="41MAT" /></ScriptureText>')
-        z.writestr("57PHMInv.SFM", "\\id PHM Invented\n\\h Invented\n\\mt Invented sample\n\\c 1\n\\p\n\\v 1 Invented words.\n")
-    plain = os.path.join(t, "plain.zip")
-    with zipfile.ZipFile(plain, "w") as z:
-        z.writestr("PHM.usfm", "\\id PHM Invented\n\\h Invented\n\\c 1\n\\p\n\\v 1 Invented plain words.\n")
-    notzip = os.path.join(t, "not.zip")
-    with open(notzip, "w", encoding="utf-8") as f:
-        f.write("this is not a zip")
-    s0 = bridge(dict(s_req, confirmed=False, mode="bundle", file=bundle, name="Inv"))
-    s1 = bridge(dict(s_req, mode="bundle", file=bundle, name="Inv"))
-    s2 = bridge(dict(s_req, mode="bundle", file=bundle, name="Inv"))        # name taken
-    s3 = bridge(dict(s_req, mode="bundle", file=plain, name="Plain"))
-    s4 = bridge(dict(s_req, mode="bundle", file=notzip, name="Bad"))
-    s5 = bridge(dict(s_req, mode="bundle", file=bundle, name="Has Space"))
-    s6 = bridge(dict(s_req, mode="bundle", file=bundle, name=PROJECT))      # a project that exists
-    s7 = bridge(dict(s_req, mode="bundle", file=bundle, name=""))
-    s8 = bridge(dict(s_req, mode="bundle", file=os.path.join(t, "missing.zip"), name="Gone"))
-    s9 = bridge(dict(s_req, mode="bsb"))
-    s10 = bridge(dict(s_req, mode="bsb"))
-    listed = bridge({"command": "listPtxprintProjects", "projectDir": sproj})
-    cfgl = bridge({"command": "listProjectConfigs", "projectDir": sproj, "project": "Inv"})
-    check("g16", "importScripture: needs the confirmation; an invented bundle (with a Settings.xml) becomes the "
-                 "project in _PTXprint, with PTXprint's ReadMe; a plain USFM zip gets a Settings.xml; Install BSB "
-                 "adds the Berean Standard Bible (and a second one says it is there); a taken name, a name with "
-                 "a space, an existing project's name, a blank, a missing file and a file that is not a zip are "
-                 "refused and leave no folder; the new projects are listed and usable",
-          s0.get("ok") is False and "confirmation" in s0.get("error", "")
-          and s1.get("ok") and os.path.isfile(os.path.join(ptxdir, "Inv", "Settings.xml"))
-          and os.path.isfile(os.path.join(ptxdir, "ReadMe.txt"))
-          and s2.get("ok") is False and "already a project" in s2.get("error", "")
-          and s3.get("ok") and os.path.isfile(os.path.join(ptxdir, "Plain", "Settings.xml"))
-          and s4.get("ok") is False and "Faulty" in s4.get("error", "") and not os.path.exists(os.path.join(ptxdir, "Bad"))
-          and all(r.get("ok") is False for r in (s5, s6, s7, s8))
-          and s9.get("ok") and s9["installedBsb"] and os.path.isfile(os.path.join(ptxdir, "BSB", "Settings.xml"))
-          and s10.get("ok") is False and "already a project" in s10.get("error", "")
-          and {p["name"] for p in listed.get("projects", [])} == {"Inv", "Plain", "BSB"}
-          and cfgl.get("ok") and cfgl["configs"] == [],
-          f"s1 {s1.get('error') or s1.get('project')}; s2 {s2.get('error')!r}; s3 {s3.get('error') or 'ok'}; "
-          f"s4 {s4.get('error')!r}; refused {[r.get('error') for r in (s5, s6, s7, s8)]}; bsb {s9.get('error') or 'ok'}/"
-          f"{s10.get('error')!r}; listed {listed.get('projects')}")
-
-    # g16b: Import scripture refuses a hostile or oversized bundle (invented small archives made here) and
-    # leaves nothing behind: no project folder, no staging folder
-    import cmd_transfer as ct
-    sample = '<ScriptureText><Name>X</Name><Guid>0123456789abcdef0123456789abcdef</Guid></ScriptureText>'
-    book = "\\id PHM Invented\n\\h Invented\n\\c 1\n\\p\n\\v 1 Invented.\n"
-
-    def crafted(name, entries, symlink=None):
-        path = os.path.join(t, name)
-        with zipfile.ZipFile(path, "w") as z:
-            for entry, text in entries:
-                z.writestr(entry, text)
-            if symlink:
-                info = zipfile.ZipInfo(symlink)
-                info.external_attr = (0o120777 << 16)
-                z.writestr(info, "Settings.xml")
-        return path
-
-    slip = crafted("slip.zip", [("Settings.xml", sample), ("57PHMX.SFM", book), ("../../evil.txt", "x")])
-    absn = crafted("abs.zip", [("Settings.xml", sample), ("57PHMX.SFM", book), ("C:/evil.txt", "x")])
-    back = crafted("back.zip", [("Settings.xml", sample), ("57PHMX.SFM", book), ("a\\..\\..\\evil.txt", "x")])
-    link = crafted("link.zip", [("Settings.xml", sample), ("57PHMX.SFM", book)], symlink="shortcut.SFM")
-    many = crafted("many.zip", [("Settings.xml", sample), ("57PHMX.SFM", book)] + [(f"f{i}.txt", "x") for i in range(8)])
-    big = crafted("big.zip", [("Settings.xml", sample), ("57PHMX.SFM", book), ("pad.txt", "0" * 5000)])
-    fine = crafted("fine.zip", [("Settings.xml", sample), ("57PHMX.SFM", book)])
-    hostile = [bridge(dict(s_req, mode="bundle", file=f, name=n))
-               for f, n in ((slip, "Slip"), (absn, "Abs"), (back, "Back"), (link, "Link"))]
-    old_limits = (ct.MAX_BUNDLE_ENTRIES, ct.MAX_BUNDLE_EXPANDED, ct.UNPACK_TIMEOUT)
-    try:
-        ct.MAX_BUNDLE_ENTRIES, ct.MAX_BUNDLE_EXPANDED = 6, 3000
-        too_many = bridge_error(ct.check_bundle, many)
-        too_big = bridge_error(ct.check_bundle, big)
-        ct.MAX_BUNDLE_ENTRIES, ct.MAX_BUNDLE_EXPANDED = old_limits[:2]
-        ct.UNPACK_TIMEOUT = 0.05
-        slow = bridge_error(ct.cmd_import_scripture, dict(s_req, mode="bundle", file=fine, name="Slow", workDir=WORK))
-    finally:
-        ct.MAX_BUNDLE_ENTRIES, ct.MAX_BUNDLE_EXPANDED, ct.UNPACK_TIMEOUT = old_limits
-    ok_fine = bridge(dict(s_req, mode="bundle", file=fine, name="Fine"))
-    stale = os.path.join(ptxdir, ct.STAGING_PREFIX + "deadbeef")
-    os.makedirs(os.path.join(stale, "X"))
-    os.utime(stale, (time.time() - 7200, time.time() - 7200))
-    ok_again = bridge(dict(s_req, mode="bundle", file=fine, name="Fine2"))
-    left_over = sorted(d for d in os.listdir(ptxdir)
-                       if d.startswith(ct.STAGING_PREFIX) or d in ("Slip", "Abs", "Back", "Link", "Slow"))
-    check("g16b", "importScripture: a bundle with a name that climbs out (..), an absolute or drive name or a "
-                  "symbolic link, one with too many files or too big once unpacked, and one that takes too long "
-                  "are refused with a plain reason; nothing is left (no project, no staging folder); a good one "
-                  "still imports and an old staging folder is swept",
-          all(r.get("ok") is False for r in hostile)
-          and all("outside the project folder" in hostile[i].get("error", "") for i in range(3))
-          and "symbolic link" in hostile[3].get("error", "")
-          and too_many and "too many files" in too_many and too_big and "too large" in too_big
-          and slow and "took too long" in slow
-          and ok_fine.get("ok") and ok_again.get("ok") and not os.path.exists(stale) and not left_over,
-          f"hostile {[r.get('error') for r in hostile]}; many {too_many!r}; big {too_big!r}; slow {slow!r}; "
-          f"fine {ok_fine.get('error') or 'ok'}; left {left_over}")
 
     # g16c: writes refuse a resource project; an odd folder name is refused plainly and a failed export
     # leaves an empty folder empty; "." and ".." are not configuration names; a copy that fails part way says

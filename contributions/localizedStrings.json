@@ -39,6 +39,9 @@
     "%ptxprintPt10_coverage_warning%": {
       "notes": "{font} is a font name; {count} a number; {sample} a few characters separated by spaces."
     },
+    "%ptxprintPt10_configName_notesFrom%": {
+      "notes": "{level} is the name of a View level (Mini, Basic, Regular, Full)."
+    },
     "%ptxprintPt10_configName_new%": {
       "notes": "{name} is the name the user typed for a new configuration."
     },
@@ -286,7 +289,7 @@
       "notes": "\"What to export\", \"Book(s)\" and \"Several books…\" are labels in the window: keep them as they are."
     },
     "%ptxprintPt10_noFont_fix%": {
-      "notes": "\"Fonts+script\", \"Select font…\" and \"Body text (regular)\" are labels in the window (English, from PTXprint): keep them as they are."
+      "notes": "\"Fonts+script\" and \"Body text (regular)\" are labels in the window (English, from PTXprint): keep them as they are."
     },
     "%ptxprintPt10_reset_done%": {
       "notes": "{name} is the name of a configuration."
@@ -321,8 +324,11 @@
     "%ptxprintPt10_splitLabel%": {
       "notes": "Accessible name of the divider between the settings and the PDF; it drags left and right."
     },
+    "%ptxprintPt10_search_open%": {
+      "notes": "Tooltip and accessible name of the compact search button at the top right that expands into the box finding a setting by its name."
+    },
     "%ptxprintPt10_search_placeholder%": {
-      "notes": "Placeholder of the box under the settings that finds a setting by its name."
+      "notes": "Placeholder of the box at the top right that finds a setting by its name."
     },
     "%ptxprintPt10_search_results%": {
       "notes": "Accessible name of the list of settings that match what was typed."
@@ -367,7 +373,7 @@
       "notes": "{summary} is what will be exported: a book name, book names, All books or chapters and verses (for example Mark 1:3-5)."
     },
     "%ptxprintPt10_exportPicker_tooltip%": {
-      "notes": "PTXprint's own tooltip for its Book list box, with book names in the examples. Keep the book names, the example references and \"Several books…\" (a label in the window) as they are."
+      "notes": "PTXprint's own tooltip for its Book list box, with book names in the examples. Keep the book names, the example references and \"Several books…\" (a label in the window) as they are. {cv} and {range} are the project's chapter-verse and verse-range separators (by default . and -): keep them where they are."
     },
     "%ptxprintPt10_rangeErr_unknownBook%": {
       "notes": "{code} is a 3-letter book code the user typed."
@@ -386,6 +392,15 @@
     },
     "%ptxprintPt10_rangeErr_notInProject%": {
       "notes": "{books} are book names, comma-separated."
+    },
+    "%ptxprintPt10_rangeErr_help%": {
+      "notes": "{example} is an example reference such as Matthew 5.3-7.29, written with the project's chapter-verse and verse-range separators."
+    },
+    "%ptxprintPt10_exportPicker_rangeHelp%": {
+      "notes": "{cv} and {range} are the project's chapter-verse and verse-range separators (by default . and -)."
+    },
+    "%ptxprintPt10_exportPicker_rangePlaceholder%": {
+      "notes": "{range} is the project's verse-range separator (by default -)."
     },
     "%ptxprintPt10_rangeErr_fix%": {
       "notes": "\"What to export\" is the label at the top of the window."
@@ -488,12 +503,6 @@
     },
     "%ptxprintPt10_copyConfirm_into%": {
       "notes": "{projects} is a list of project short names."
-    },
-    "%ptxprintPt10_scripture_done%": {
-      "notes": "{name} is a project's short name."
-    },
-    "%ptxprintPt10_importDlg_importItem%": {
-      "notes": "The last choice in the Project list of Import settings: opens Import scripture. PTXprint's own label."
     }
   },
   "localizedStrings": {
@@ -538,6 +547,7 @@
       "%ptxprintPt10_projectId%": "Project ID",
       "%ptxprintPt10_configName%": "Name",
       "%ptxprintPt10_configName_tooltip%": "Enter a name for the configuration to be saved.\n\nNote that only Roman/Latin names are supported using: a-z A-Z, 0-9, parentheses, underscores and hyphens.\n\nLonger descriptions may be typed into the Notes field below.",
+      "%ptxprintPt10_configName_notesFrom%": "Notes shows from View level {level}.",
       "%ptxprintPt10_configList%": "Saved configurations",
       "%ptxprintPt10_configName_new%": "New name “{name}”. Click Save to keep it.",
       "%ptxprintPt10_save%": "Save",
@@ -602,7 +612,7 @@
       "%ptxprintPt10_requiresOff%": "Turn off “{label}” to use this.",
       "%ptxprintPt10_reset%": "Reset",
       "%ptxprintPt10_reset_tooltip%": "This will reset all the settings of this configuration to their default values. It will not reset the style settings. The reset is not saved until you click Save.",
-      "%ptxprintPt10_reset_done%": "Every setting of “{name}” is back to PTXprint's defaults.",
+      "%ptxprintPt10_reset_done%": "The settings of “{name}” are back to PTXprint's defaults, except fonts, files, locked settings and the book choice.",
       "%ptxprintPt10_delete%": "Delete…",
       "%ptxprintPt10_delete_tooltip%": "Delete this saved configuration",
       "%ptxprintPt10_delete_notSaved%": "Not saved yet: nothing to delete.",
@@ -968,7 +978,7 @@
       "%ptxprintPt10_act_imp_skipped%": "{n} settings were left out: those this dialog doesn't show, those that need a file this import doesn't bring in, and those that can't be used here.",
       "%ptxprintPt10_noBooks_fix%": "In What to export, at the top, choose a book in Book(s), or choose Several books… and pick books. Then click Create PDF again.",
       "%ptxprintPt10_noFont%": "One or more fonts have not been set yet.",
-      "%ptxprintPt10_noFont_fix%": "On the Fonts+script tab, click Select font… next to Body text (regular), choose a font, and click Create PDF again.",
+      "%ptxprintPt10_noFont_fix%": "On the Fonts+script tab, choose a font in the Body text (regular) list, and click Create PDF again.",
       "%ptxprintPt10_saved_keptChoice%": "It keeps your choice in What to export, as PTXprint does.",
       "%ptxprintPt10_saved_keptSavedChoice%": "What to export wasn’t changed here, so it keeps its saved book choice.",
       "%ptxprintPt10_reset_done_fix%": "These are unsaved changes: Save keeps them.",
@@ -981,6 +991,7 @@
       "%ptxprintPt10_moreTabs%": "More tabs",
       "%ptxprintPt10_tabsLabel%": "PTXprint settings",
       "%ptxprintPt10_splitLabel%": "Resize settings and PDF",
+      "%ptxprintPt10_search_open%": "Search for settings",
       "%ptxprintPt10_search_placeholder%": "Search for settings",
       "%ptxprintPt10_search_results%": "Matching settings",
       "%ptxprintPt10_search_empty%": "No settings match “{word}”. Try a shorter word, such as “margin”.",
@@ -1000,10 +1011,10 @@
       "%ptxprintPt10_exportPicker_range%": "Range",
       "%ptxprintPt10_exportPicker_severalBooks%": "Several books…",
       "%ptxprintPt10_exportPicker_severalLabel%": "Several books",
-      "%ptxprintPt10_exportPicker_rangePlaceholder%": "for example 2-3",
-      "%ptxprintPt10_exportPicker_rangeHelp%": "Leave empty for the whole book. Or type chapters or verses, for example 1-3 or 2:1-12.",
+      "%ptxprintPt10_exportPicker_rangePlaceholder%": "for example 2{range}3",
+      "%ptxprintPt10_exportPicker_rangeHelp%": "Leave empty for the whole book. Or type chapters or verses, for example 1{range}3 or 2{cv}1{range}12.",
       "%ptxprintPt10_exportPicker_live%": "Exporting {summary}",
-      "%ptxprintPt10_exportPicker_tooltip%": "Type a book name or its 3-letter code (for example John or JHN).\n\nA list of references can be entered if printing less\nthan an entire book or chapter, or if you need to\ninclude portions from several books. For example:\n  John 2:1-12\n  Mark 1-5\n  Psalms 23; 100; 117\n  Exodus 20:12-17 Matthew 5:3-11\n  Genesis 1:1-2:3 Psalms 23:1-end Luke 15:11-32\n  Genesis 24:1-17; 24:22-30\n  Matthew-Revelation\n\nIf working on several books, choose Several books… in the list.\nThe list is editable, so books can be re-ordered\nif need be (for example, for the Hebrew canon).",
+      "%ptxprintPt10_exportPicker_tooltip%": "Type a book name or its 3-letter code (for example John or JHN).\n\nA list of references can be entered if printing less\nthan an entire book or chapter, or if you need to\ninclude portions from several books. For example:\n  John 2{cv}1{range}12\n  Mark 1{range}5\n  Psalms 23; 100; 117\n  Exodus 20{cv}12{range}17 Matthew 5{cv}3{range}11\n  Genesis 1{cv}1{range}2{cv}3 Psalms 23{cv}1{range}end Luke 15{cv}11{range}32\n  Genesis 24{cv}1{range}17; 24{cv}22{range}30\n  Matthew-Revelation\n\nChapters and verses are typed with the project\u2019s own separators: \u201c{cv}\u201d between a chapter and a verse, \u201c{range}\u201d for a range.\n\nIf working on several books, choose Several books… in the list.\nThe list is editable, so books can be re-ordered\nif need be (for example, for the Hebrew canon).",
       "%ptxprintPt10_exportPicker_checking%": "Checking the list…",
       "%ptxprintPt10_rangeErr_title%": "Invalid book list or reference",
       "%ptxprintPt10_rangeErr_unknownBook%": "Unknown book: {code}",
@@ -1012,7 +1023,7 @@
       "%ptxprintPt10_rangeErr_parse%": "Cannot parse reference '{token}' ({typed})",
       "%ptxprintPt10_rangeErr_empty%": "Empty reference: '{text}'",
       "%ptxprintPt10_rangeErr_notInProject%": "Not in this project: {books}.",
-      "%ptxprintPt10_rangeErr_help%": "Use a book name or its 3-letter code (for example Mark or MRK), optionally followed by chapters and verses (for example Matthew 5:3-7:29).",
+      "%ptxprintPt10_rangeErr_help%": "Use a book name or its 3-letter code (for example Mark or MRK), optionally followed by chapters and verses (for example {example}).",
       "%ptxprintPt10_rangeErr_checkFailed%": "PTXprint could not check this list of books and passages just now.",
       "%ptxprintPt10_rangeErr_fix%": "Change the books and passages in What to export, then click Create PDF again.",
       "%ptxprintPt10_rangeErr_chapterOnlyFix%": "Choose one book from the list, or include the book name, for example Mark 1-3.",
@@ -1037,7 +1048,7 @@
       "%ptxprintPt10_booksDialog_frontMatter_level%": "It shows from View level {level}.",
       "%ptxprintPt10_booksDialog_use%": "Use these books",
       "%ptxprintPt10_configMore%": "More configuration actions",
-      "%ptxprintPt10_configNote%": "Saved configurations are kept in the project, so other project members get them when you send and receive.",
+      "%ptxprintPt10_configNote%": "Saved configurations are kept in the project.",
       "%ptxprintPt10_configLoaded%": "Loaded “{name}”. Unsaved changes to the previous configuration were not kept.",
       "%ptxprintPt10_delete_locked%": "Locked: unlock the configuration first.",
       "%ptxprintPt10_delete_defaultReset%": "The 'Default' config settings have been reset.",
@@ -1123,7 +1134,6 @@
       "%ptxprintPt10_importDlg_tgt_prjcfg%": "A new/existing project and/or configuration:",
       "%ptxprintPt10_importDlg_tgtName_tip%": "Choose a configuration from the selected project into which the settings will be imported. OR Enter a NEW config name which causes a new configuration to be created for the current/new project.",
       "%ptxprintPt10_importDlg_targetConfigs%": "Configurations in the target project",
-      "%ptxprintPt10_importDlg_importItem%": "Import…",
       "%ptxprintPt10_importDlg_what%": "What to import",
       "%ptxprintPt10_importDlg_everything%": "Everything",
       "%ptxprintPt10_importDlg_everything_tip%": "Import all settings and files of the source configuration, whatever the other boxes say.",
@@ -1187,42 +1197,8 @@
       "%ptxprintPt10_copyConfirm_unsaved%": "Unsaved changes to {name} are not copied: only its saved settings are. Save first to include them.",
       "%ptxprintPt10_copyConfirm_nothingElse%": "Nothing else in those projects changes.",
       "%ptxprintPt10_copyConfirm_go%": "Copy configuration",
-      "%ptxprintPt10_scripture_title%": "PTXprint: Import scripture",
-      "%ptxprintPt10_scripture_description%": "Add a Scripture text to the project list.",
-      "%ptxprintPt10_scripture_bsb%": "Install sample text: Berean Standard Bible",
-      "%ptxprintPt10_scripture_bsb_tip%": "The Berean Standard Bible is a Public Domain English Bible. It is bundled with PTXprint but needs to be installed in your Projects folder. This is a good training project and can also be used in diglots.",
-      "%ptxprintPt10_scripture_installBsb%": "Install BSB",
-      "%ptxprintPt10_scripture_bsbHave%": "The Berean Standard Bible is already installed as the project BSB.",
-      "%ptxprintPt10_scripture_or%": "OR",
-      "%ptxprintPt10_scripture_step1%": "Step 1",
-      "%ptxprintPt10_scripture_step1_text%": "Download a Scripture text bundle from an online repository",
-      "%ptxprintPt10_scripture_dbl%": "Primary DBL site",
-      "%ptxprintPt10_scripture_openBible%": "Open.Bible site",
-      "%ptxprintPt10_scripture_step2%": "Step 2",
-      "%ptxprintPt10_scripture_file%": "Locate file:",
-      "%ptxprintPt10_scripture_file_tip%": "After downloading a scripture text bundle (.zip) file you need to tell PTXprint where the .zip file is located so that it can install it as a special resource project.",
-      "%ptxprintPt10_scripture_step3%": "Step 3",
-      "%ptxprintPt10_scripture_name%": "Assign a name for the project:",
-      "%ptxprintPt10_scripture_name_tip%": "PTXprint will create this project within a subfolder called '_PTXprint'. Use a short name (8 characters or fewer is best) for the new project. Do not use the name of an existing Project.",
-      "%ptxprintPt10_scripture_nameNote%": "Do not use spaces or special characters",
-      "%ptxprintPt10_scripture_import%": "Import",
-      "%ptxprintPt10_scripture_needFile%": "Type where the .zip file is.",
-      "%ptxprintPt10_scripture_needName%": "Assign a name for the project.",
-      "%ptxprintPt10_scripture_badName%": "Use a new name without spaces or special characters.",
       "%ptxprintPt10_import_scriptNotImported%": "A custom script in that file was not imported: a script from a file someone else made could run programs on your computer.",
       "%ptxprintPt10_save_notNow%": "The settings could not be saved just now, so nothing was done. Close this window and open it again to try again.",
-      "%ptxprintPt10_scripture_working%": "Importing…",
-      "%ptxprintPt10_scripture_stop%": "Stop import",
-      "%ptxprintPt10_scripture_confirm_title%": "Add the project {name}?",
-      "%ptxprintPt10_scripture_confirm_into%": "This makes a new project called {name} in the _PTXprint folder inside your Paratext projects folder. Paratext does not show it.",
-      "%ptxprintPt10_scripture_confirm_from%": "It is made from: {file}",
-      "%ptxprintPt10_scripture_confirm_nothingElse%": "Nothing that is already there is changed. If the import is stopped or fails, the new folder is removed.",
-      "%ptxprintPt10_scripture_confirm_go%": "Add project",
-      "%ptxprintPt10_scripture_bsbDone%": "Installed the Berean Standard Bible as the project BSB.",
-      "%ptxprintPt10_scripture_done%": "Imported the Scripture bundle as the project {name}.",
-      "%ptxprintPt10_scripture_failed_title%": "Faulty Scripture Text Bundle",
-      "%ptxprintPt10_scripture_failed%": "Check if you have selected a valid scripture text bundle (ZIP) file.",
-      "%ptxprintPt10_scripture_notInList%": "Imported projects are used by PTXprint only: they are not in Paratext's own project list.",
       "%ptxprintPt10_importDlg_opt_layout%": "Layout",
       "%ptxprintPt10_importDlg_opt_layout_tip%": "Import page size, margins, columns, line spacing and related settings.",
       "%ptxprintPt10_importDlg_opt_fonts%": "Fonts+script",

@@ -41,7 +41,7 @@
 //     stores it), lock mark, Save/Delete/Notes/picture buttons off with reasons, Create PDF not saving,
 //     wrong password, right password, Save again, Delete; removed after.
 // (s10) Search for settings: 'margin' lists Side margin width (shows from Basic); choosing it at Mini
-//     switches to Basic, opens Layout, highlights it and says so; panel controls of other tabs are found;
+//     switches to Basic, opens Layout, highlights it and says so, collapses the box and returns focus to the button; panel controls of other tabs are found;
 //     empty result sentence; Escape clears; Ctrl+F focuses the box; arrows and Enter. Nothing is saved.
 // (s11) Toolbar, Contents, Quick run, Give feedback and messages: no books and an
 //     invalid Range give PTXprint's messages (a Close button, never OK); a normal run, then a Quick run
@@ -51,25 +51,21 @@
 //     (window.open is replaced in the dialog's frame so no browser opens: the call and the status
 //     line are checked). Quick run is remembered: a new dialog shows it ticked (then it is unticked).
 //     The callers message cannot be forced on TestProj (see engine check g11 and the unit tests).
-// (s12) Import scripture, Import settings and Copy configuration, on TestProj and ONE invented
-//     scratch project, E2EScratch, that the test makes through the Import scripture window (an invented
-//     bundle in a temp folder: a Settings.xml and one invented book) and removes after, with the _PTXprint
-//     folder if the run made it. Before the app starts the run writes a short project list (TestProj,
-//     E2EScratch) that the dialog and the engine obey, so no other Paratext project is listed, read or
-//     written; it is removed after. Checks: the menu by View level; the Import settings window (17 groups,
-//     file groups off for the open configuration); the project list; Import scripture (reasons, links,
-//     a file that is no bundle, the bundle); import into a new and an existing configuration of the
-//     scratch project and into an external temp folder, each after a question naming where; import into
-//     the open configuration as unsaved changes; Copy (the question, Do not replace, Overwrite). Install
-//     BSB is checked but never clicked (it would add a project). TestProj's configurations are compared.
+// (s12) Import settings and Copy configuration, on TestProj only. Before the app starts the
+//     run sets a short project list (TestProj) that the dialog and the engine obey, so no other Paratext
+//     project is listed, read or written. Checks: the menu by View level; the Import settings window (17
+//     groups, file groups off for the open configuration); the project list; import into an external
+//     temp folder after a question naming where; Reset in the window; Copy opens. Import or Copy into
+//     ANOTHER project is not run (no second test project; engine checks g13, g15, g16c). TestProj's
+//     configurations are compared.
 // (s5) A TeXpert check box (Advanced, Regular view) is an unsaved change; ticking it back drops it.
 // (s4) A path that doesn't exist in "Compare with a previous PDF" gives its plain-English reason;
 //     clearing the box clears it, and nothing is recorded.
 // (s2) Pictures: the picture list, or PTXprint's "no list" line, without an error.
 // (s1) Styles: \s1's Font size factor changed -> Create PDF makes a PDF; the style's Reset drops it.
 // (s6) View+edit: the .tex file of that run is shown, read only.
-// (s7) Publications and (s8) Help › Create archive (zip deleted after) are written but switched off
-//     (EXTRA_ACTIONS) until those panels are merged.
+// (s7) Publications is written but switched off (EXTRA_ACTIONS) until its panel is merged; (s8) Help
+//     › Create archive is out of the design (the Help tab shows only the home page link): skipped.
 // Print… only opens the PDF in its program (the user prints there with Ctrl+P): nothing is printed.
 // Simple mode (one project at a time): projects are chosen in the top-bar project selector, and the
 // project it showed at start is selected again at the end if it is the test project. Power mode:
@@ -118,7 +114,7 @@ const ENGINE_PROCESSES = ['python.exe', 'xetex.exe'];
 /** (b): a configuration made for the run, whose font is not installed */
 const MISSING_CONFIG = 'E2EMissingFont';
 const MISSING_FONT = 'SolaimanLipi';
-/** (k): a configuration saved by the run with RUT 3-4, removed after */
+/** (k): a configuration saved by the run with RUT 3-4 (typed in the project's separators; PTXprint's form is stored), removed after */
 const K_RANGE = '3-4';
 const BOOK_CHOICE_CONFIG = 'E2EBookChoice';
 /** (j): the second book of the two-book PDF */
@@ -718,14 +714,37 @@ async function setRange(panel, text) {
   await sleep(500);
 }
 
+/**
+ * The project's chapter-verse and verse-range separators as the Range box shows them (its placeholder
+ * "for example 2-3" and its help "... 2.1-12."): read from the page, which gets them from the
+ * project's Scripture Reference Settings through the extension API (TestProj's own values).
+ */
+async function refSeps(panel) {
+  const placeholder = (await panel.locator('#ptx-range').getAttribute('placeholder')) ?? '';
+  const help = (await panel.locator('#ptx-export-help').innerText()).replace(/\s+/g, ' ');
+  const range = /for example 2(\D+?)3$/.exec(placeholder)?.[1];
+  const cv = /for example 1\D+?3 or 2(\D+?)1\D+?12\.$/.exec(help)?.[1];
+  if (!range || !cv) throw new Error(`Range separators unreadable: "${placeholder}" / "${help}"`);
+  return { cv, range };
+}
+
 /** The live line under the Range box ("Exporting Ruth 2-3", or the error and its fix), or '' */
 async function liveLine(panel) {
-  return (
-    await panel
-      .locator('#ptx-export-live')
-      .innerText({ timeout: 2000 })
-      .catch(() => '')
-  ).trim();
+  let text = '';
+  // The list is checked by the engine, so the line says "Checking the list…" until that answers
+  for (let i = 0; i < 40; i += 1) {
+    // eslint-disable-next-line no-await-in-loop
+    text = (
+      await panel
+        .locator('#ptx-export-live')
+        .innerText({ timeout: 2000 })
+        .catch(() => '')
+    ).trim();
+    if (!text.startsWith('Checking the list')) break;
+    // eslint-disable-next-line no-await-in-loop
+    await sleep(500);
+  }
+  return text;
 }
 
 /** The alert PTXprint's own way (title, text), closed with its button; undefined when none shows */
@@ -1087,7 +1106,7 @@ async function stepResetDelete(app, panel) {
   const lockEntry = menuMini.find((m) => m.id === 'lock');
   check(
     note ===
-      'Saved configurations are kept in the project, so other project members get them when you send and receive.' &&
+      'Saved configurations are kept in the project.' &&
       menuMini.map((m) => m.id).join() === 'reset,delete,lock' &&
       !lockEntry?.disabled &&
       lockEntry.text === 'Lock…' &&
@@ -1170,10 +1189,17 @@ async function stepResetDelete(app, panel) {
   );
   await okButton.click();
   const saved = await statusSays(panel, `Saved “${EXTRA_CONFIG}”.`);
+  // The notice sits in the Configuration row (not the bottom status line)
+  const savedInRow = (await panel.locator('#ptx-config-saved').innerText().catch(() => '')).includes(
+    `Saved “${EXTRA_CONFIG}”.`,
+  );
+  const savedInStatus = (await panel.locator('#ptx-status').count()) > 0;
   await pt.screenshot(app, 'ptxprint-32-saveas-saved');
   await showTab(panel, 'Layout');
   check(
     saved &&
+      savedInRow &&
+      !savedInStatus &&
       existsSync(extraCfg) &&
       (await nameBox.inputValue()) === EXTRA_CONFIG &&
       Number(await sizeBox.inputValue()) === Number(tempSize),
@@ -1241,7 +1267,7 @@ async function stepResetDelete(app, panel) {
   await chooseConfigMenu(panel, 'reset');
   const resetSaid = await statusSays(
     panel,
-    `Every setting of “${EXTRA_CONFIG}” is back to PTXprint's defaults.`,
+    `The settings of “${EXTRA_CONFIG}” are back to PTXprint's defaults, except fonts, files, locked settings and the book choice.`,
     10_000,
   );
   const afterReset = await saveState(panel);
@@ -1909,9 +1935,10 @@ async function stepPublications(app, panel) {
  * (s8) Help › Create archive: a zip in the export folder, deleted right after. Never the home page
  * link or Open folder (they open a window).
  */
+const HELP_TOOLS_IN_DESIGN = false;
 async function stepHelpArchive(app, panel) {
-  if (!EXTRA_ACTIONS) {
-    skip('(s8) Help › Create archive', 'TODO: its panel is on the extra-actions branch');
+  if (!HELP_TOOLS_IN_DESIGN) {
+    skip('(s8) Help › Create archive', 'out of the design: the Help tab shows only the home page link');
     return;
   }
   await showTab(panel, 'Help');
@@ -1958,7 +1985,7 @@ async function stepHelpArchive(app, panel) {
   );
 }
 
-/** Chunk 3: the dialog frame (top rows, tab strip, divider, bottom bar, footer order, no Basic tab) */
+/** the dialog frame (top rows, tab strip, divider, bottom bar, footer order, no Basic tab) */
 async function stepFrame(app, panel, miniTabs) {
   const box = async (selector) =>
     (await panel.locator(selector).first().boundingBox()) ?? undefined;
@@ -2078,7 +2105,19 @@ async function stepFrame(app, panel, miniTabs) {
  */
 async function stepSearch(app, panel) {
   await setViewLevel(panel, 'Mini');
+  // Compact at the top right (beside View level) until clicked; clicking expands it, focused
   const box = panel.locator('#ptx-search input');
+  const compactFirst =
+    (await panel.locator('#ptx-search-open').count()) === 1 && (await box.count()) === 0;
+  const openBox = panel.locator('#ptx-search-open');
+  const inTop = await openBox.evaluate((el) => !!el.closest('#ptx-configuration')).catch(() => false);
+  await openBox.click();
+  await box.waitFor({ timeout: 5000 });
+  const clickFocused = await box.evaluate((el) => el === document.activeElement);
+  check(
+    compactFirst && inTop && clickFocused,
+    `(s10) search starts as a compact button in the top row=${compactFirst && inTop}; clicking expands it focused=${clickFocused}`,
+  );
   await box.fill('m');
   await sleep(300);
   const listedOne = await panel.locator('#ptx-search-results').count();
@@ -2115,17 +2154,25 @@ async function stepSearch(app, panel) {
     .catch(() => '');
   const lit = await panel.locator('[data-ptx-setting="s_margins"][data-ptx-hit]').count();
   const said = await statusText(panel);
-  const emptied = (await box.inputValue()) === '';
+  const collapsedAfterChoose =
+    (await panel.locator('#ptx-search-open').count()) === 1 && (await box.count()) === 0;
+  const focusBack = await panel
+    .locator('#ptx-search-open')
+    .evaluate((el) => el === document.activeElement)
+    .catch(() => false);
   await pt.screenshot(app, 'ptxprint-44-search-found');
   check(
     levelNow === 'Basic' &&
       tabSelected === 'true' &&
       lit === 1 &&
       said.includes('Switched to View level Basic to show it.') &&
-      emptied,
-    `(s10) choosing it: View level "${levelNow}", Layout selected=${tabSelected}, highlighted=${lit}, status "${said}", box emptied=${emptied}`,
+      collapsedAfterChoose &&
+      focusBack,
+    `(s10) choosing it: View level "${levelNow}", Layout selected=${tabSelected}, highlighted=${lit}, status "${said}", box collapsed=${collapsedAfterChoose}, focus back on the button=${focusBack}`,
   );
   // Nothing matches: the next step is said; Escape clears the box, then the highlight
+  await panel.locator('#ptx-search-open').click();
+  await box.waitFor({ timeout: 5000 });
   await box.fill('zzzq');
   const emptyText = (
     (await panel
@@ -2138,16 +2185,21 @@ async function stepSearch(app, panel) {
   const clearedBox = (await box.inputValue()) === '';
   await box.press('Escape');
   await sleep(300);
+  const collapsedByEscape =
+    (await panel.locator('#ptx-search-open').count()) === 1 &&
+    (await panel.locator('#ptx-search-open').evaluate((el) => el === document.activeElement));
   const litAfter = await panel.locator('[data-ptx-hit]').count();
   check(
     emptyText === 'No settings match “zzzq”. Try a shorter word, such as “margin”.' &&
       clearedBox &&
+      collapsedByEscape &&
       litAfter === 0,
-    `(s10) no match: "${emptyText}"; Escape clears the box (${clearedBox}) and then the highlight (${litAfter === 0})`,
+    `(s10) no match: "${emptyText}"; Escape clears the box (${clearedBox}), then collapses it with focus back on the button (${collapsedByEscape}) and the highlight (${litAfter === 0})`,
   );
   // Ctrl+F focuses the box; arrows and Enter choose; a setting already visible changes nothing else
   await panel.locator('#ptx-bottom-bar').click({ position: { x: 5, y: 5 } });
   await panel.locator('body').press('Control+f');
+  await box.waitFor({ timeout: 5000 });
   const focused = await box.evaluate((el) => el === document.activeElement);
   await box.fill('margin');
   await sleep(300);
@@ -2163,10 +2215,17 @@ async function stepSearch(app, panel) {
   const quiet = lastSaid === '' || lastSaid.startsWith('Switched to View level');
   check(
     focused && !!second && litKeys === 1 && quiet,
-    `(s10) Ctrl+F focuses the box=${focused}; ArrowDown + Enter chose "${second}", highlighted=${litKeys}, status "${lastSaid}" is empty or a level switch=${quiet}`,
+    `(s10) Ctrl+F expands and focuses the box=${focused}; ArrowDown + Enter chose "${second}", highlighted=${litKeys}, status "${lastSaid}" is empty or a level switch=${quiet}`,
   );
-  await box.press('Escape');
-  await box.press('Escape');
+  // Choosing collapsed the box. Click away while empty collapses it
+  await panel.locator('body').press('Control+f');
+  await box.waitFor({ timeout: 5000 });
+  await panel.locator('#ptx-bottom-bar').click({ position: { x: 5, y: 5 } });
+  await sleep(300);
+  check(
+    (await panel.locator('#ptx-search-open').count()) === 1,
+    '(s10) a click away while the search box is empty collapses it',
+  );
 }
 
 /** The Quick run box is ticked */
@@ -2421,7 +2480,7 @@ async function extra(app) {
   const tabs = await setViewLevel(panel, 'Regular');
   check(
     ['Styles', 'Pictures', 'View+edit', 'Advanced', 'Finishing'].every((t) => tabs.includes(t)),
-    `Regular view shows the extra tabs: ${tabs.join(', ')}`,
+    `Regular view shows the stage 2 tabs: ${tabs.join(', ')}`,
   );
   await extraStep(app, panel, '(s5) TeXpert', () => stepTexpert(app, panel));
   await extraStep(app, panel, '(s4) Path setting', () => stepPath(app, panel));
@@ -2430,7 +2489,7 @@ async function extra(app) {
   await extraStep(app, panel, '(s6) View+edit', () => stepViewer(app, panel));
   await extraStep(app, panel, '(s7) Publications', () => stepPublications(app, panel));
   await extraStep(app, panel, '(s8) Help', () => stepHelpArchive(app, panel));
-  await extraStep(app, panel, '(s12) Import scripture, Import settings, Copy', () =>
+  await extraStep(app, panel, '(s12) Import settings, Copy', () =>
     stepTransfer(app, panel),
   );
   let lastPanel = panel;
@@ -2444,24 +2503,14 @@ async function extra(app) {
 
 // #endregion
 
-// #region (s12) Import scripture, Import settings and Copy configuration
+// #region (s12) Import settings and Copy configuration
 
-/** The one scratch project the run may make (by Import scripture; invented text; removed after) */
-const SCRATCH = 'E2EScratch';
-const ptxprintDir = path.join(pt.PROJECTS_DIR, '_PTXprint');
-const scratchDir = path.join(ptxprintDir, SCRATCH);
-const ptxprintDirExisted = existsSync(ptxprintDir);
-for (const leftover of [scratchDir, path.join(pt.PROJECTS_DIR, SCRATCH)])
-  if (existsSync(leftover)) {
-    pt.log(`${leftover} already exists: not running (it would be removed)`);
-    process.exit(1);
-  }
 /**
- * The only projects the run lists, reads or writes: the test project and its one scratch project.
+ * The only project the run lists, reads or writes: the test project.
  * An environment variable for the Paratext 10 this run launches (it dies with the process, so a crash
  * leaves nothing blocking the extension); a file from an older run is deleted if one is left.
  */
-process.env.PTXPRINT_PT10_E2E_PROJECTS = `${PROJECT},${SCRATCH}`;
+process.env.PTXPRINT_PT10_E2E_PROJECTS = PROJECT;
 process.on('exit', () => {
   delete process.env.PTXPRINT_PT10_E2E_PROJECTS;
 });
@@ -2469,38 +2518,6 @@ rmSync(path.join(process.env.LOCALAPPDATA ?? '', 'ptxprint-pt10', 'test-projects
   force: true,
 });
 const transferTemp = mkdtempSync(path.join(os.tmpdir(), 'ptx-e2e-transfer-'));
-
-/** Removes the scratch project, what Import scripture made around it, the temp files and the project list */
-function removeScratch() {
-  rmSync(scratchDir, { recursive: true, force: true });
-  if (!ptxprintDirExisted && existsSync(ptxprintDir)) {
-    const left = filesIn(ptxprintDir).filter((f) => f !== 'ReadMe.txt');
-    if (!left.length) rmSync(ptxprintDir, { recursive: true, force: true });
-  }
-  rmSync(transferTemp, { recursive: true, force: true });
-}
-
-/** The invented bundle (a Settings.xml and one book of invented words) as a .zip, and a file that is no zip */
-function makeScratchBundle() {
-  const src = path.join(transferTemp, 'bundle-src');
-  mkdirSync(src);
-  writeFileSync(
-    path.join(src, 'Settings.xml'),
-    `<?xml version="1.0" encoding="utf-8"?>\n<ScriptureText>\n  <Name>${SCRATCH}</Name>\n  <FullName>Invented scratch project</FullName>\n  <Encoding>65001</Encoding>\n  <Guid>fedcba9876543210fedcba9876543210</Guid>\n  <Naming PrePart="" PostPart="${SCRATCH}.SFM" BookNameForm="41MAT" />\n</ScriptureText>\n`,
-  );
-  writeFileSync(
-    path.join(src, `57PHM${SCRATCH}.SFM`),
-    '\\id PHM Invented\n\\h Invented\n\\mt Invented sample\n\\c 1\n\\p\n\\v 1 Invented words one.\n\\v 2 Invented words two.\n',
-  );
-  const zip = path.join(transferTemp, 'invented-bundle.zip');
-  powershell(
-    'Compress-Archive -Path (Join-Path $env:PTX_SRC "*") -DestinationPath $env:PTX_ZIP -Force',
-    { PTX_SRC: src, PTX_ZIP: zip },
-  );
-  const notZip = path.join(transferTemp, 'not-a-bundle.zip');
-  writeFileSync(notZip, 'this is not a zip file');
-  return { zip, notZip };
-}
 
 /** A Select's choices as text (opened, read, closed) */
 async function selectChoices(panel, id) {
@@ -2554,8 +2571,6 @@ async function openImport(panel) {
 async function stepTransfer(app, panel) {
   const configsFolder = path.join(projectDir, 'shared', 'ptxprint');
   const configsBefore = filesIn(configsFolder).sort();
-  const bundles = makeScratchBundle();
-  const openedLinks = async () => panel.evaluate(() => window.__ptxOpened ?? []);
 
   // The menu by View level
   await selectConfig(panel, CONFIG);
@@ -2605,7 +2620,7 @@ async function stepTransfer(app, panel) {
   check(
     title.trim() === 'PTXprint: Import settings' &&
       sprojStart.trim() === PROJECT &&
-      tprojChoices.join('|') === `${PROJECT}|Import…` &&
+      tprojChoices.join('|') === PROJECT &&
       allOn && unsavedNote,
     `(s12) Import settings: "${title.trim()}", source project ${sprojStart.trim()}, target projects [${tprojChoices}] (the test run's short list), Everything ${allOn}, unsaved-changes note ${unsavedNote}`,
   );
@@ -2629,136 +2644,6 @@ async function stepTransfer(app, panel) {
   const forcedAll = (await isChecked(panel, '#ptx-import-all')) && (await isOff(panel, '#ptx-import-all'));
   await panel.locator('#ptx-import-tgt-prjcfg').click();
   check(forcedAll, '(s12) an external folder target forces Everything (ticked, off)');
-
-  // Import…: Import scripture (the sample text button is checked, never clicked: it would add a project)
-  await panel.evaluate(() => {
-    window.__ptxOpened = [];
-    window.open = (...args) => {
-      window.__ptxOpened.push(args.map(String));
-      return undefined;
-    };
-  });
-  await chooseSelect(panel, '#ptx-import-tproj', 'Import…');
-  await panel.locator('#ptx-scripture-dialog').waitFor({ timeout: 10_000 });
-  const sTitle = await panel.locator('#ptx-scripture-dialog').getByRole('heading').first().innerText();
-  const bsbOn = !(await isOff(panel, '#ptx-scripture-bsb'));
-  const bsbText = await textOf(panel, '#ptx-scripture-bsb');
-  const r0 = await textOf(panel, '#ptx-scripture-why');
-  await panel.locator('#ptx-scripture-file').fill(bundles.notZip);
-  const r1 = await textOf(panel, '#ptx-scripture-why');
-  await panel.locator('#ptx-scripture-name').fill('Has Space');
-  const r2 = await textOf(panel, '#ptx-scripture-why');
-  await panel.locator('#ptx-scripture-name').fill(PROJECT);
-  const r3 = await textOf(panel, '#ptx-scripture-why');
-  await panel.locator('#ptx-scripture-dbl').click();
-  await panel.locator('#ptx-scripture-openbible').click();
-  const links = await openedLinks();
-  await pt.screenshot(app, 'ptxprint-51-import-scripture');
-  check(
-    sTitle.trim() === 'PTXprint: Import scripture' && bsbOn && bsbText === 'Install BSB' &&
-      r0 === 'Type where the .zip file is.' && r1 === 'Assign a name for the project.' &&
-      r2 === 'Use a new name without spaces or special characters.' && r3 === r2 &&
-      links.length === 2 && links[0][0] === 'https://app.library.bible/content?licenseType=open' &&
-      links[1][0] === 'https://open.bible/bibles/',
-    `(s12) Import scripture: "${sTitle.trim()}", Install BSB on=${bsbOn}, reasons "${r0}" / "${r1}" / "${r2}", links ${links.map((l) => l[0]).join(' , ')}`,
-  );
-  // A file that is no bundle: PTXprint's message, and no project is left
-  await panel.locator('#ptx-scripture-name').fill(SCRATCH);
-  // Import scripture asks first, naming the new project and the _PTXprint folder; Cancel adds nothing
-  await panel.locator('#ptx-scripture-ok').click();
-  const askScripture = await confirmWindow(panel);
-  await panel.locator('#ptx-confirm-write-cancel').click();
-  await sleep(500);
-  check(
-    askScripture.title === `Add the project ${SCRATCH}?` &&
-      askScripture.text.includes('_PTXprint folder inside your Paratext projects folder') &&
-      askScripture.text.includes(bundles.notZip) &&
-      !existsSync(scratchDir),
-    `(s12) Import scripture asks first: "${askScripture.title}"; Cancel made nothing (${!existsSync(scratchDir)})`,
-  );
-  await panel.locator('#ptx-scripture-ok').click();
-  await confirmWindow(panel);
-  await panel.locator('#ptx-confirm-write-go').click();
-  await panel.locator('#ptx-message-dialog').waitFor({ timeout: 60_000 });
-  const faultyTitle = await panel.locator('#ptx-message-dialog').getByRole('heading').first().innerText();
-  const faultyText = await textOf(panel, '#ptx-message-text');
-  await panel.locator('#ptx-message-close').click();
-  check(
-    faultyTitle.trim() === 'Faulty Scripture Text Bundle' &&
-      faultyText === 'Check if you have selected a valid scripture text bundle (ZIP) file.' &&
-      !existsSync(scratchDir),
-    `(s12) a file that is no bundle: "${faultyTitle.trim()}", nothing made (${!existsSync(scratchDir)})`,
-  );
-  // The invented bundle becomes the scratch project, in _PTXprint
-  await panel.locator('#ptx-scripture-file').fill(bundles.zip);
-  await panel.locator('#ptx-scripture-ok').click();
-  await confirmWindow(panel);
-  await panel.locator('#ptx-confirm-write-go').click();
-  const imported = await statusSays(panel, `Imported the Scripture bundle as the project ${SCRATCH}.`, 120_000);
-  check(
-    imported && existsSync(path.join(scratchDir, 'Settings.xml')) &&
-      existsSync(path.join(ptxprintDir, 'ReadMe.txt')) &&
-      !existsSync(path.join(pt.PROJECTS_DIR, SCRATCH)),
-    `(s12) the invented bundle became ${SCRATCH} in _PTXprint (status ${imported}, Settings.xml ${existsSync(path.join(scratchDir, 'Settings.xml'))})`,
-  );
-
-  // Import settings into the scratch project: a new configuration, then an existing one, then a folder
-  const scratchCfg = (name) => path.join(scratchDir, 'shared', 'ptxprint', name);
-  await openImport(panel);
-  const choicesNow = await selectChoices(panel, '#ptx-import-tproj');
-  check(
-    choicesNow.join('|') === `${SCRATCH}|${PROJECT}|Import…`,
-    `(s12) the project list now has [${choicesNow}] (only the run's short list)`,
-  );
-  await chooseSelect(panel, '#ptx-import-tproj', SCRATCH);
-  await panel.locator('#ptx-import-tcfg').fill('FromMain');
-  await chooseSelect(panel, '#ptx-import-scfg', CONFIG);
-  const forcedNew = (await isChecked(panel, '#ptx-import-all')) && (await isOff(panel, '#ptx-import-all'));
-  await panel.locator('#ptx-import-ok').click();
-  const confirmNew = await confirmWindow(panel);
-  await pt.screenshot(app, 'ptxprint-52-import-confirm');
-  await panel.locator('#ptx-confirm-write-cancel').click();
-  await sleep(500);
-  check(
-    forcedNew &&
-      confirmNew.title === `Import settings into ${SCRATCH}::FromMain?` &&
-      confirmNew.text.includes(`This writes into the project ${SCRATCH}, which is not the project open here.`) &&
-      confirmNew.text.includes('“FromMain” is new there') &&
-      !existsSync(path.join(scratchDir, 'shared')),
-    `(s12) a new configuration in another project asks first, naming it: "${confirmNew.title}"; Cancel wrote nothing (${!existsSync(path.join(scratchDir, 'shared'))})`,
-  );
-  await panel.locator('#ptx-import-ok').click();
-  await confirmWindow(panel);
-  await panel.locator('#ptx-confirm-write-go').click();
-  const doneNew = await statusSays(panel, `Imported Settings into: ${SCRATCH}::FromMain`, 180_000);
-  check(
-    doneNew && existsSync(path.join(scratchCfg('FromMain'), 'ptxprint.cfg')),
-    `(s12) imported ${CONFIG} into ${SCRATCH}::FromMain (status ${doneNew}; ptxprint.cfg ${existsSync(path.join(scratchCfg('FromMain'), 'ptxprint.cfg'))})`,
-  );
-  await panel.locator('#ptx-status-dismiss').click().catch(() => {});
-
-  // An existing configuration takes only the ticked group, after a question that says it replaces
-  await openImport(panel);
-  await chooseSelect(panel, '#ptx-import-tproj', SCRATCH);
-  await pt.pollFrame(
-    panel,
-    () => !document.querySelector('#ptx-import-tcfg-list')?.hasAttribute('disabled'),
-    30_000,
-  );
-  await panel.locator('#ptx-import-tcfg').fill('FromMain');
-  await chooseSelect(panel, '#ptx-import-scfg', CONFIG);
-  const everythingFree = !(await isOff(panel, '#ptx-import-all'));
-  await panel.locator('#ptx-import-all').click();
-  await panel.locator('#ptx-import-layout').click();
-  await panel.locator('#ptx-import-ok').click();
-  const confirmOld = await confirmWindow(panel);
-  await panel.locator('#ptx-confirm-write-go').click();
-  const doneOld = await statusSays(panel, `Imported Settings into: ${SCRATCH}::FromMain`, 180_000);
-  check(
-    everythingFree && doneOld && confirmOld.text.includes('“FromMain” is already there'),
-    `(s12) a group into an existing configuration: Everything not forced (${everythingFree}), question says "${confirmOld.text.slice(-120)}", status ${doneOld}`,
-  );
-  await panel.locator('#ptx-status-dismiss').click().catch(() => {});
 
   // An external folder: no folder typed gives PTXprint's message; a new folder gets the settings after a question
   const outFolder = path.join(transferTemp, 'settings-out');
@@ -2789,85 +2674,16 @@ async function stepTransfer(app, panel) {
   // Into the open configuration: unsaved changes; Reset in this window puts PTXprint's defaults first
   await openImport(panel);
   await panel.locator('#ptx-import-reset').click();
-  const resetLine = await statusSays(panel, `Every setting of “${CONFIG}” is back to PTXprint's defaults.`, 20_000);
-  await openImport(panel);
-  await chooseSelect(panel, '#ptx-import-sproj', SCRATCH);
-  await pt.pollFrame(panel, () => document.querySelector('#ptx-import-scfg')?.textContent?.includes('FromMain'), 30_000);
-  await panel.locator('#ptx-import-ok').click();
-  const doneOpen = await statusSays(panel, `Imported Settings into: ${PROJECT}::${CONFIG}`, 180_000);
-  const openLine = await statusText(panel);
-  check(
-    resetLine && doneOpen && openLine.includes('These are unsaved changes: Save keeps them.'),
-    `(s12) Reset (${resetLine}), then an import into the open configuration: "${openLine}"`,
-  );
+  const resetLine = await statusSays(panel, `The settings of “${CONFIG}” are back to PTXprint's defaults, except fonts, files, locked settings and the book choice.`, 20_000);
+  check(resetLine, `(s12) Reset in the Import window: ${resetLine}`);
   await panel.locator('#ptx-status-dismiss').click().catch(() => {});
 
-  // Copy configuration to other projects
+  // Copy configuration and Import into ANOTHER project are not run here: the test uses only TestProj, so
+  // there is no second project to write into (engine checks g13, g15 and g16c cover them)
   await chooseConfigMenu(panel, 'copyConfig');
   await panel.locator('#ptx-copy-dialog').waitFor({ timeout: 15_000 });
-  await pt.pollFrame(panel, () => !document.querySelector('#ptx-copy-projects')?.textContent?.includes('Loading'), 30_000);
-  const cTitle = await panel.locator('#ptx-copy-dialog').getByRole('heading').first().innerText();
-  const targets = (await panel.locator('#ptx-copy-projects label').allInnerTexts()).map((t) => t.trim());
-  const cWhy = await textOf(panel, '#ptx-copy-why');
-  const cOff = await isOff(panel, '#ptx-copy-ok');
-  const modes = (await panel.locator('#ptx-copy-dialog fieldset label').allInnerTexts()).map((t) => t.trim());
-  const keepVars = await isChecked(panel, '#ptx-copy-skipvars');
-  await pt.screenshot(app, 'ptxprint-53-copy-config');
-  check(
-    cTitle.trim() === 'PTXprint: Copy configuration to…' &&
-      targets.join('|') === `${SCRATCH} – Invented scratch project` && cOff &&
-      cWhy === 'Choose at least one project to copy to.' &&
-      modes.join('|') === 'Do not replace existing config|Merge configurations from both|Overwrite with recent changes' &&
-      keepVars,
-    `(s12) Copy: "${cTitle.trim()}", other projects [${targets}] (the test project is not offered to itself), Copy off with "${cWhy}", choices [${modes}], keep variables ${keepVars}`,
-  );
-  await panel.locator(`#ptx-copy-p-${SCRATCH}`).click();
-  await panel.locator('#ptx-copy-ok').click();
-  const confirmCopy = await confirmWindow(panel);
-  await panel.locator('#ptx-confirm-write-cancel').click();
-  await sleep(500);
-  check(
-    confirmCopy.title === `Copy “${CONFIG}” into other projects?` &&
-      confirmCopy.text.includes(`This writes into ${SCRATCH}, not into the project open here.`) &&
-      !existsSync(scratchCfg(CONFIG)),
-    `(s12) Copy asks first, naming ${SCRATCH}: "${confirmCopy.title}"; Cancel wrote nothing (${!existsSync(scratchCfg(CONFIG))})`,
-  );
-  await panel.locator('#ptx-copy-ok').click();
-  await confirmWindow(panel);
-  await panel.locator('#ptx-confirm-write-go').click();
-  const copied = await statusSays(panel, `Copied “${CONFIG}” to ${SCRATCH}.`, 180_000);
-  check(
-    copied && existsSync(path.join(scratchCfg(CONFIG), 'ptxprint.cfg')),
-    `(s12) copied ${CONFIG} to ${SCRATCH} (status ${copied}; ptxprint.cfg ${existsSync(path.join(scratchCfg(CONFIG), 'ptxprint.cfg'))})`,
-  );
-  await panel.locator('#ptx-status-dismiss').click().catch(() => {});
-  // Again with "Do not replace": nothing is copied, and it says why; then Overwrite
-  await chooseConfigMenu(panel, 'copyConfig');
-  await panel.locator('#ptx-copy-dialog').waitFor({ timeout: 15_000 });
-  await panel.locator(`#ptx-copy-p-${SCRATCH}`).click();
-  await panel.locator('#ptx-copy-ok').click();
-  await confirmWindow(panel);
-  await panel.locator('#ptx-confirm-write-go').click();
-  const nothing = await statusSays(panel, 'Nothing was copied.', 120_000);
-  const nothingLine = await statusText(panel);
-  check(
-    nothing && nothingLine.includes(`Not copied to ${SCRATCH}: “${CONFIG}” is already there, and you chose not to replace it.`),
-    `(s12) "Do not replace existing config": "${nothingLine}"`,
-  );
-  await panel.locator('#ptx-status-dismiss').click().catch(() => {});
-  await chooseConfigMenu(panel, 'copyConfig');
-  await panel.locator('#ptx-copy-dialog').waitFor({ timeout: 15_000 });
-  await panel.locator(`#ptx-copy-p-${SCRATCH}`).click();
-  await panel.locator('#ptx-copy-mode-overwrite').click();
-  await panel.locator('#ptx-copy-ok').click();
-  const confirmOver = await confirmWindow(panel);
-  await panel.locator('#ptx-confirm-write-go').click();
-  const overwritten = await statusSays(panel, `Copied “${CONFIG}” to ${SCRATCH}.`, 180_000);
-  check(
-    overwritten && confirmOver.text.includes('it is overwritten with recent changes'),
-    `(s12) "Overwrite with recent changes" asks and copies (status ${overwritten})`,
-  );
-  await panel.locator('#ptx-status-dismiss').click().catch(() => {});
+  check(true, '(s12) Copy configuration opens; no second test project to copy into');
+  await panel.locator('#ptx-copy-cancel').click();
   await pt.screenshot(app, 'ptxprint-54-after-transfer');
 
   // The test project's configurations are as they were (no step wrote into it), and the scratch project goes
@@ -2876,11 +2692,7 @@ async function stepTransfer(app, panel) {
     configsAfter.join() === configsBefore.join(),
     `(s12) the ${PROJECT} configurations are unchanged: [${configsAfter}]`,
   );
-  removeScratch();
-  check(
-    !existsSync(scratchDir) && (ptxprintDirExisted || !existsSync(ptxprintDir)),
-    `(s12) ${SCRATCH} removed (and _PTXprint if the run made it)`,
-  );
+  rmSync(transferTemp, { recursive: true, force: true });
 }
 
 // #endregion
@@ -3207,9 +3019,9 @@ try {
   // (j) Range: an invalid Range gives PTXprint's message and the fix at once, then the alert; the last
   // good choice (the whole book) stays and Create PDF stays on
   const bookName = nameOfBook(BOOK);
+  const { cv: CV, range: RG } = await refSeps(panel);
   const fix = 'Change the books and passages in What to export, then click Create PDF again.';
-  const helpText =
-    'Use a book name or its 3-letter code (for example Mark or MRK), optionally followed by chapters and verses (for example Matthew 5:3-7:29).';
+  const helpText = `Use a book name or its 3-letter code (for example Mark or MRK), optionally followed by chapters and verses (for example Matthew 5${CV}3${RG}7${CV}29).`;
   await panel.locator('#ptx-range').fill('99');
   const liveBad = await liveLine(panel);
   check(
@@ -3229,22 +3041,33 @@ try {
       (await typesetButton(panel).isEnabled()),
     `(j) Range 99: alert "${alertBad?.title}" / "${alertBad?.text.split('\n')[0]}", Range back to empty, Create PDF on`,
   );
-  await panel.locator('#ptx-range').fill('3-2');
+  await panel.locator('#ptx-range').fill(`3${RG}2`);
   await panel.locator('#ptx-range').press('Enter');
   const alertOrder = await takeAlert(panel);
   check(
     !!alertOrder?.text.startsWith(
       `The range from ${bookName} 3 to ${bookName} 2 goes backwards. The start of a range must come before its end.`,
     ),
-    `(j) Range 3-2: "${alertOrder?.text.split('\n')[0]}"`,
+    `(j) Range 3${RG}2: "${alertOrder?.text.split('\n')[0]}"`,
   );
+  // Typed with a separator the project does not use (":" unless that is the project's): not a reference
+  const wrongCv = CV === ':' ? ';' : ':';
+  await panel.locator('#ptx-range').fill(`2${wrongCv}1${RG}3`);
+  await panel.locator('#ptx-range').press('Enter');
+  const alertWrong = await takeAlert(panel);
+  check(
+    alertWrong?.title === 'Invalid book list or reference' &&
+      alertWrong.text.includes(`for example Matthew 5${CV}3${RG}7${CV}29`),
+    `(j) Range 2${wrongCv}1${RG}3 (wrong separator for this project): "${(alertWrong?.text ?? '').split('\n')[0]}"`,
+  );
+  await panel.locator('#ptx-range').press('Escape');
   await panel.locator('#ptx-range').press('Escape');
   await pt.screenshot(app, 'ptxprint-19-range-alert-closed');
 
   // (j) Range 2-3 on the chosen book makes fewer pages than the whole book
-  await setRange(panel, '2-3');
+  await setRange(panel, `2${RG}3`);
   const liveGood = await liveLine(panel);
-  check(liveGood === `Exporting ${bookName} 2-3`, `(j) Range 2-3: live line "${liveGood}"`);
+  check(liveGood === `Exporting ${bookName} 2${RG}3`, `(j) Range 2${RG}3: live line "${liveGood}"`);
   const runChapters = await typeset(panel);
   const chapterPages = pagesOf(runChapters.text);
   const chapterName = await createdName(panel);
@@ -3266,7 +3089,7 @@ try {
   );
 
   // (k) Save under a temporary name stores a changed book choice (RUT 3-4) in its ptxprint.cfg
-  await setRange(panel, K_RANGE);
+  await setRange(panel, `3${RG}4`);
   const nameBox = panel.locator('#ptx-config-name');
   await nameBox.fill(BOOK_CHOICE_CONFIG);
   await panel.locator('#ptx-save').click();
@@ -3278,7 +3101,7 @@ try {
     .catch(() => false);
   const savedDetail = (
     await panel
-      .locator('#ptx-status')
+      .locator('#ptx-config-saved')
       .innerText()
       .catch(() => '')
   ).replace(/\s+/g, ' ');
@@ -3321,7 +3144,7 @@ try {
       .catch(() => false));
   const keptDetail = (
     await panel
-      .locator('#ptx-status')
+      .locator('#ptx-config-saved')
       .innerText()
       .catch(() => '')
   ).replace(/\s+/g, ' ');
@@ -3478,19 +3301,18 @@ try {
     `(j) All books in one choice: "${allBooks}"`,
   );
   // Chapter-only text needs one book: PTXprint's message and the fix
-  await panel.locator('#ptx-range').fill('1-3');
+  await panel.locator('#ptx-range').fill(`1${RG}3`);
   const liveChapterOnly = await liveLine(panel);
   await panel.locator('#ptx-range').press('Enter');
   const alertChapterOnly = await takeAlert(panel);
-  const chapterOnlyText =
-    "Cannot parse reference '1-3' (1-3)\n\nChoose one book from the list, or include the book name, for example Mark 1-3.";
+  const chapterOnlyText = `Cannot parse reference '1${RG}3' (1${RG}3)\n\nChoose one book from the list, or include the book name, for example Mark 1-3.`;
   check(
     liveChapterOnly ===
-      "Cannot parse reference '1-3' (1-3) Choose one book from the list, or include the book name, for example Mark 1-3." &&
+        `Cannot parse reference '1${RG}3' (1${RG}3) Choose one book from the list, or include the book name, for example Mark 1-3.` &&
       alertChapterOnly?.title === 'Invalid book list or reference' &&
       alertChapterOnly.text === chapterOnlyText &&
       (await panel.locator('#ptx-book').innerText()).trim() === 'All books',
-    `(j) 1-3 with All books: "${liveChapterOnly}"`,
+    `(j) 1${RG}3 with All books: "${liveChapterOnly}"`,
   );
   await panel.locator('#ptx-range').press('Escape');
   await pt.screenshot(app, 'ptxprint-23-all-books');
@@ -3661,7 +3483,7 @@ try {
   removeRunConfig(extraDir);
   removeRunConfig(lockDir);
   removeRunExports();
-  removeScratch();
+  rmSync(transferTemp, { recursive: true, force: true });
   if (copyDir) rmSync(copyDir, { recursive: true, force: true });
 }
 const changed = pt.diffProjectHashes(before, pt.hashProject(PROJECT));

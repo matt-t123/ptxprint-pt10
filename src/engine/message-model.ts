@@ -53,16 +53,19 @@ export function failureView(
 
 /**
  * What Create PDF / Update PDF does when clicked: while a PDF is being made it says "Printing busy";
- * unsupported callers (Paratext 9's check) stop it with their message; no books says so; else it runs
+ * unsupported callers (Paratext 9's check) stop it with their message; no books or no font says so; else it runs
  */
 export function mainClick(state: {
   isRunning: boolean;
   callersBad: boolean;
   noBooks: boolean;
-}): 'busy' | 'callers' | 'noBooks' | 'run' {
+  /** No body font is set yet: it says so (after the callers and books checks, as the design does) */
+  noFont?: boolean;
+}): 'busy' | 'callers' | 'noBooks' | 'noFont' | 'run' {
   if (state.isRunning) return 'busy';
   if (state.callersBad) return 'callers';
   if (state.noBooks) return 'noBooks';
+  if (state.noFont) return 'noFont';
   return 'run';
 }
 

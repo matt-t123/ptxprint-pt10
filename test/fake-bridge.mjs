@@ -71,7 +71,7 @@ stdin.on('end', async () => {
           type: 'result',
           ok: false,
           error:
-            "PTXprint won't save a copy there: it is inside a Paratext project. Choose another folder.",
+            "A copy can’t go into a project folder. Choose another folder, such as Documents.",
         });
       else write({ type: 'result', ok: true, savedPath: request.target });
       break;

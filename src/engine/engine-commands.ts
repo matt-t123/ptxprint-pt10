@@ -90,16 +90,14 @@ export const ENGINE_COMMANDS: Readonly<Record<string, EngineCommandSpec>> = {
   importSettings: { access: 'read' },
   /** Import settings / Copy configuration: the saved configurations of this or another project */
   listProjectConfigs: { access: 'read' },
-  /** Import scripture: the projects only PTXprint uses (and a test run's short project list) */
-  listPtxprintProjects: { access: 'read' },
+  /** The projects only PTXprint uses (and a test run's short project list) */
+  listAllowedProjects: { access: 'read' },
   /** Import settings into another saved configuration or project (writes that configuration's folder) */
   importSettingsInto: { access: 'write', crossProject: true },
   /** Import settings out to a new or empty folder outside every project */
   exportSettingsFolder: { access: 'write', crossProject: true },
   /** Copy configuration to other projects (writes the targets' configuration folders) */
   copyConfig: { access: 'write', crossProject: true },
-  /** Import scripture / Install BSB: a new project in the projects folder's _PTXprint folder */
-  importScripture: { access: 'write', cancellable: true, crossProject: true, timeoutMs: 8 * 60 * 1000 },
 };
 
 /** Fields the backend sets itself; a request may not set them */

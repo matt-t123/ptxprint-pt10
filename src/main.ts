@@ -47,6 +47,7 @@ import {
   toWarnings,
 } from './engine/engine-commands';
 import { decideDialogLayout } from './engine/placement';
+import { callersProblem, INVALID_CALLERS_TEXT } from './engine/message-model';
 
 const WEB_VIEW_TYPE = 'ptxprintPt10.panel';
 const PANEL_ICON_URL = 'papi-extension://ptxprintPt10/assets/printer.svg';
@@ -191,9 +192,9 @@ async function listConfigs(
 }
 
 /**
- * The projects Import settings, Copy configuration and Import scripture list: Paratext's own (names
- * only, nothing else is read) and PTXprint's, merged. A test run's short list (the engine's
- * `allowed`) leaves out every other project before anything is read from it.
+ * The projects Import settings and Copy configuration list: Paratext's own (names only, nothing
+ * else is read). A test run's short list (the engine's `allowed`) leaves out every other project
+ * before anything is read from it.
  */
 async function listProjects(
   progressEmitter: ProgressEmitter,
@@ -202,7 +203,7 @@ async function listProjects(
   const outcome = await runs.other(
     projectId,
     async () => ({
-      command: 'listPtxprintProjects',
+      command: 'listAllowedProjects',
       projectName: await projectNameOrThrow(projectId),
     }),
     listingProgress(progressEmitter, projectId),
@@ -212,15 +213,6 @@ async function listProjects(
   const allowed = Array.isArray(outcome.result.allowed)
     ? asStringArray(outcome.result.allowed)
     : undefined;
-  const own = (Array.isArray(outcome.result.projects) ? outcome.result.projects : []).map(
-    (p: unknown) => {
-      const record = p && typeof p === 'object' ? p : {};
-      return {
-        name: 'name' in record ? String(record.name) : '',
-        fullName: 'fullName' in record ? String(record.fullName) : '',
-      };
-    },
-  );
   try {
     const metadata = await papi.projectLookup.getMetadataForAllProjects({
       includeProjectInterfaces: ['platformScripture.USFM_Book'],
@@ -240,7 +232,6 @@ async function listProjects(
       ok: true,
       projects: mergeProjects({
         paratext: named,
-        ptxprintOnly: own,
         allowed,
       }),
     };
@@ -505,7 +496,43 @@ async function resolveProjectId(webViewIdOrProjectId?: string): Promise<string |
   });
 }
 
-async function openPanel(webViewIdOrProjectId?: string): Promise<string | undefined> {
+/**
+ * Paratext 9's check, as the design has it: callers PTXprint can't print mean nothing opens, only
+ * the message. True when the message was shown; false when there is no problem or the message could
+ * not be shown (the dialog then opens and says it itself).
+ */
+async function stopForCallers(
+  progressEmitter: ProgressEmitter,
+  projectId: string,
+): Promise<boolean> {
+  try {
+    const response = await engine(progressEmitter, { projectId, command: 'checkCallers' });
+    if (!callersProblem(response)) return false;
+    const [title, template, project] = await Promise.all([
+      papi.localization.getLocalizedString({ localizeKey: '%ptxprintPt10_callers_title%' }),
+      papi.localization.getLocalizedString({ localizeKey: '%ptxprintPt10_callers_message%' }),
+      getProjectShortName(projectId),
+    ]);
+    const message = template
+      .replaceAll('{project}', project)
+      .replaceAll('{characters}', INVALID_CALLERS_TEXT);
+    await papi.notifications.send({
+      message: `${title}
+
+${message}`,
+      severity: 'warning',
+    });
+    return true;
+  } catch (e) {
+    logger.warn(`PTXprint: the callers check or its message failed: ${String(e)}`);
+    return false;
+  }
+}
+
+async function openPanel(
+  progressEmitter: ProgressEmitter,
+  webViewIdOrProjectId?: string,
+): Promise<string | undefined> {
   let projectId = await resolveProjectId(webViewIdOrProjectId);
   // The menu was used from a web view that has no project: ask for one
   if (!projectId && webViewIdOrProjectId) projectId = await resolveProjectId(undefined);
@@ -517,6 +544,7 @@ async function openPanel(webViewIdOrProjectId?: string): Promise<string | undefi
   const existing = openViews.find(
     (view) => view.webViewType === WEB_VIEW_TYPE && view.projectId === projectId,
   );
+  if (!existing && (await stopForCallers(progressEmitter, projectId))) return undefined;
   const options: PanelOptions = { projectId, existingId: existing?.id, bringToFront: true };
   return papi.webViews.openWebView(WEB_VIEW_TYPE, decideDialogLayout(), options);
 }
@@ -568,7 +596,9 @@ export async function activate(context: ExecutionActivationContext): Promise<voi
 
   const registrations = await Promise.all([
     papi.webViewProviders.registerWebViewProvider(WEB_VIEW_TYPE, webViewProvider),
-    papi.commands.registerCommand('ptxprintPt10.open', openPanel),
+    papi.commands.registerCommand('ptxprintPt10.open', (webViewIdOrProjectId?: string) =>
+      openPanel(progressEmitter, webViewIdOrProjectId),
+    ),
     papi.commands.registerCommand(
       'ptxprintPt10.listConfigs',
       (projectId: string) => listConfigs(progressEmitter, projectId),

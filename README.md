@@ -1,12 +1,10 @@
 # PTXprint for Paratext 10
 
 A Paratext 10 extension that typesets Scripture to PDF from inside Paratext 10 by driving the
-**unmodified** [PTXprint](https://github.com/sillsdev/ptx2pdf) engine (Python job builder, XeTeX and the ptx2pdf macros).
-Nothing is ported: the engine is bundled at package time with its own Python runtime and XeTeX, so users install nothing else.
-Windows x64 only; tested with Paratext 10 0.8.16 (Simple and Power mode).
-
-Export or print > PDF opens one window with Mini, Basic, Regular and Full view levels, a Book(s) and Range choice, saved
-configurations (Save as, Lock, Import settings, Copy configuration to other projects, Import scripture) and a live PDF preview.
+**unmodified** PTXprint engine (Python job builder + XeTeX + ptx2pdf macros). Nothing is ported:
+the engine is bundled with its own Python runtime and XeTeX, so users install nothing else.
+Windows x64 only; tested with Paratext 10 0.8.16 (Simple and Power mode). Export or print > PDF opens one window with Mini, Basic, Regular and Full view levels, a Book(s) and Range choice, saved
+configurations (Save as, Lock, Import settings, Copy configuration to other projects) and a live PDF preview.
 See [RELEASE-NOTES.md](RELEASE-NOTES.md) for what is in this version and what is not.
 
 ## Build

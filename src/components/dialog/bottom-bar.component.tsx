@@ -1,12 +1,7 @@
-import type { ReactNode } from 'react';
 import { Button, Checkbox, Label, Spinner } from 'platform-bible-react';
 
-/**
- * The bar under the settings: Search for settings, Quick run, and Save at the right with what it
- * would do.
- */
+/** The bar under the settings: Quick run, and Save at the right with what it would do. */
 export function BottomBar({
-  search,
   quickRun,
   onQuickRun,
   quickRunLabel,
@@ -20,8 +15,6 @@ export function BottomBar({
   isSaving,
   onSave,
 }: {
-  /** The Search for settings box */
-  search?: ReactNode;
   quickRun: boolean;
   onQuickRun: (on: boolean) => void;
   quickRunLabel: string;
@@ -44,7 +37,6 @@ export function BottomBar({
       id="ptx-bottom-bar"
       className="tw:flex tw:shrink-0 tw:flex-wrap tw:items-center tw:gap-3 tw:border-t tw:p-2"
     >
-      {search}
       <span className="tw:inline-flex tw:items-center tw:gap-2" title={quickRunTooltip}>
         <Checkbox
           id="ptx-quick-run"

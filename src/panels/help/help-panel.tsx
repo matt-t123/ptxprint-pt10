@@ -6,9 +6,14 @@ import { ActionButton, fill, requestFields, useAction } from '../actions/action-
 import { HELP_URL } from '../actions/actions-model';
 
 /**
- * PTXprint's Help tab: its home page link, Create archive, Tidy up and the Typesetting report.
- * PTXprint's folder links and "change projects folder" are not offered: Paratext 10 chooses the
- * project.
+ * The tools below the home page link (Create archive, Tidy up, Typesetting report, projects folder
+ * line) are out of the Paratext 10 design for this cycle: kept in the code, not shown.
+ */
+export const SHOW_HELP_TOOLS = false;
+
+/**
+ * PTXprint's Help tab: its home page link. PTXprint's folder links and "change projects folder" are
+ * not offered: Paratext 10 chooses the project.
  */
 export function HelpPanel({
   t,
@@ -118,7 +123,7 @@ export function HelpPanel({
           {t('act_help_link')}
         </Button>
       </div>
-      {level >= 4 && (
+      {SHOW_HELP_TOOLS && level >= 4 && (
         <div className="tw:flex tw:flex-wrap tw:items-center tw:gap-2">
           <ActionButton
             id="ptx-help-archive"
@@ -145,7 +150,7 @@ export function HelpPanel({
           )}
         </div>
       )}
-      {level >= 4 && (
+      {SHOW_HELP_TOOLS && level >= 4 && (
         <ActionButton
           id="ptx-help-tidy"
           label={t('act_help_tidy')}
@@ -155,7 +160,7 @@ export function HelpPanel({
           onClick={tidy}
         />
       )}
-      {level >= 5 && (
+      {SHOW_HELP_TOOLS && level >= 5 && (
         <div className="tw:flex tw:flex-col tw:gap-2">
           <div className="tw:flex tw:flex-wrap tw:items-center tw:gap-2">
             <span>{t('act_help_report_label')}</span>

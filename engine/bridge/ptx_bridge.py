@@ -2629,8 +2629,10 @@ def cmd_copy_pdf(req):
         raise BridgeError(f"That folder doesn't exist: {folder}. Type a folder that exists.")
     pdir = req.get("projectDir")
     why = write_folder_problem(folder, resolve_workdir(req), pdir if isinstance(pdir, str) and pdir else None)
-    if why:
+    if why and "work folder" in why:
         raise BridgeError(f"PTXprint won't save a copy there: {why}. Choose another folder.")
+    if why:      # a project or the projects folder: the design's two sentences
+        raise BridgeError("A copy can’t go into a project folder. Choose another folder, such as Documents.")
     real = os.path.join(os.path.realpath(folder), name)
     if os.path.lexists(target):
         real = os.path.realpath(target)

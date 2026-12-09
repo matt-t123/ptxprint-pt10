@@ -35,8 +35,6 @@ import {
 } from '../../engine/transfer-model';
 import useReturnFocus from './use-return-focus';
 
-const IMPORT_SCRIPTURE_VALUE = '__import__';
-
 /**
  * PTXprint's Import settings window: a source (a PDF or ZIP, or a saved configuration of any
  * project), a target (an external folder, or a project and configuration) and what to import.
@@ -50,7 +48,6 @@ export function ImportSettingsDialog({
   busy,
   error,
   onReset,
-  onImportScripture,
   onImport,
   onCancel,
 }: {
@@ -63,7 +60,6 @@ export function ImportSettingsDialog({
   busy: boolean;
   error?: string;
   onReset: () => void;
-  onImportScripture: () => void;
   onImport: (form: ImportForm, plan: ImportPlan) => void;
   onCancel: () => void;
 }) {
@@ -79,17 +75,8 @@ export function ImportSettingsDialog({
   const names = projects?.length ? projects.map((p) => p.name) : [ctx.project];
   const configsOf = (project: string) => ctx.configsOf(project) ?? [];
 
-  const projectSelect = (
-    value: string,
-    id: string,
-    onChange: (name: string) => void,
-    withImport?: boolean,
-  ) => (
-    <Select
-      value={value}
-      disabled={busy}
-      onValueChange={(v) => (v === IMPORT_SCRIPTURE_VALUE ? onImportScripture() : onChange(v))}
-    >
+  const projectSelect = (value: string, id: string, onChange: (name: string) => void) => (
+    <Select value={value} disabled={busy} onValueChange={onChange}>
       <SelectTrigger id={id} className="tw:w-44" aria-label={t('importDlg_project')}>
         <SelectValue />
       </SelectTrigger>
@@ -99,15 +86,6 @@ export function ImportSettingsDialog({
             {name}
           </SelectItem>
         ))}
-        {withImport && (
-          <SelectItem
-            id="ptx-import-scripture-item"
-            value={IMPORT_SCRIPTURE_VALUE}
-            className="tw:text-primary"
-          >
-            {t('importDlg_importItem')}
-          </SelectItem>
-        )}
       </SelectContent>
     </Select>
   );
@@ -241,7 +219,7 @@ export function ImportSettingsDialog({
                 <Label htmlFor="ptx-import-tproj" className="tw:font-normal">
                   {t('importDlg_project')}
                 </Label>
-                {projectSelect(form.tgtProject, 'ptx-import-tproj', pickTarget, true)}
+                {projectSelect(form.tgtProject, 'ptx-import-tproj', pickTarget)}
                 <Label htmlFor="ptx-import-tcfg" className="tw:font-normal">
                   {t('importDlg_config')}
                 </Label>

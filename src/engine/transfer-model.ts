@@ -1,14 +1,13 @@
-// Import settings…, Copy configuration to other projects… and Import scripture: the project list, what
+// Import settings… and Copy configuration to other projects…: the project list, what
 // each dialog asks, why its button waits, what the bridge is sent and the messages. Pure, so it is
 // unit-tested (test/transfer-model.test.mjs).
 
-/** A project in the dialogs' lists: one Paratext knows, or one only PTXprint uses (imported Scripture) */
+/** A project in the dialogs' lists: one Paratext knows */
 export type ProjectEntry = {
   name: string;
   fullName: string;
-  /** The Paratext project id (absent for a project only PTXprint uses) */
+  /** The Paratext project id */
   id?: string;
-  ptxprintOnly?: boolean;
   /** A project text may be copied into: not a published resource */
   editable: boolean;
 };
@@ -25,12 +24,10 @@ const byName = (a: { name: string }, b: { name: string }) =>
   a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
 
 /**
- * The projects the dialogs list, sorted by name: Paratext's (those it can open, with a name) and
- * PTXprint's own. A test run's short list (`allowed`) leaves out every other project.
+ * The projects the dialogs list, sorted by name: Paratext's (those it can open, with a name). A test run's short list (`allowed`) leaves out every other project.
  */
 export function mergeProjects(args: {
   paratext: readonly ParatextProject[];
-  ptxprintOnly: readonly { name: string; fullName?: string }[];
   allowed?: readonly string[] | null;
 }): ProjectEntry[] {
   const allowed = args.allowed ? new Set(args.allowed.map((n) => n.toLowerCase())) : undefined;
@@ -46,9 +43,6 @@ export function mergeProjects(args: {
     if (!p.name || p.unsupportedReason) return;
     add({ name: p.name, fullName: p.fullName ?? '', id: p.id, editable: p.isEditable !== false });
   });
-  args.ptxprintOnly.forEach((p) =>
-    add({ name: p.name, fullName: p.fullName ?? '', ptxprintOnly: true, editable: true }),
-  );
   return out.sort(byName);
 }
 
@@ -252,27 +246,6 @@ export function skippedNames(result: CopyResult, reason: 'exists' | 'locked'): s
     .filter((s) => s.reason === reason)
     .map((s) => s.project)
     .join(', ');
-}
-
-// #endregion
-
-// #region Import scripture
-
-/** PTXprint's name rule for a new project (no spaces or special characters) */
-const SCRIPTURE_NAME = /^[A-Za-z0-9()_-]+$/;
-
-/** Why Import waits (a string key), or undefined */
-export function scriptureReason(
-  file: string,
-  name: string,
-  existing: readonly string[],
-): string | undefined {
-  const trimmed = name.trim();
-  if (!file.trim()) return 'scripture_needFile';
-  if (!trimmed) return 'scripture_needName';
-  if (!SCRIPTURE_NAME.test(trimmed) || existing.some((n) => sameName(n, trimmed)))
-    return 'scripture_badName';
-  return undefined;
 }
 
 // #endregion

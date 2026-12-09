@@ -90,14 +90,13 @@ declare module 'ptxprint-pt10' {
 
   export type PtxListFontsResult = { ok: true; fonts: string[] } | PtxFailure;
 
-  /** A project in the Import settings, Copy configuration and Import scripture lists */
+  /** A project in the Import settings and Copy configuration lists */
   export type PtxProjectInfo = {
     /** Short name */
     name: string;
     fullName: string;
-    /** The Paratext project id; absent for a project only PTXprint uses (imported Scripture) */
+    /** The Paratext project id */
     id?: string;
-    ptxprintOnly?: boolean;
     /** False for a published resource: nothing is written into it */
     editable: boolean;
   };
@@ -272,8 +271,8 @@ declare module 'papi-shared-types' {
     /** List the saved PTXprint configurations of a project */
     'ptxprintPt10.listConfigs': (projectId: string) => Promise<PtxListConfigsResult>;
     /**
-     * The projects Paratext 10 knows (those it can open) and those only PTXprint uses, for Import
-     * settings, Copy configuration and Import scripture. Reads names only.
+     * The projects Paratext 10 knows (those it can open), for Import settings and Copy
+     * configuration. Reads names only.
      */
     'ptxprintPt10.listProjects': (projectId: string) => Promise<PtxListProjectsResult>;
     /** List the fonts installed on this computer, sorted case-insensitively */

@@ -552,9 +552,7 @@ test('checkRange is a read on the allow-list, and a failure keeps its kind', () 
   assert.equal('kind' in resultToFailure({ ok: false, error: 'x', kind: 'bogus' }), false);
 });
 
-test('Import scripture can be stopped and has a time limit; other writes are still let finish', async () => {
-  assert.equal(ENGINE_COMMANDS.importScripture.cancellable, true);
-  assert.equal(engineTimeoutMs(ENGINE_COMMANDS.importScripture), 8 * 60 * 1000);
+test('a write that can be stopped has a time limit; other writes are still let finish', async () => {
   assert.equal(ENGINE_COMMANDS.copyConfig.cancellable, undefined);
   const { tracker, engine } = makeEngine({
     slowSave: { access: 'write', cancellable: true, timeoutMs: 300 },
@@ -568,12 +566,7 @@ test('Import scripture can be stopped and has a time limit; other writes are sti
 });
 
 test('writes into other projects share one queue; a failed copy keeps its lists', () => {
-  for (const name of [
-    'copyConfig',
-    'importSettingsInto',
-    'exportSettingsFolder',
-    'importScripture',
-  ])
+  for (const name of ['copyConfig', 'importSettingsInto', 'exportSettingsFolder'])
     assert.equal(ENGINE_COMMANDS[name].crossProject, true, name);
   assert.equal(ENGINE_COMMANDS.saveConfig?.crossProject, undefined);
   assert.deepEqual(

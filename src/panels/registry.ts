@@ -18,7 +18,7 @@ import {
   RefreshFontsPanel,
 } from './actions/action-panels';
 import { AdvancedFilesPanel, PeripheralsFilesPanel, ViewerPanel } from './files/files-panels';
-import { HelpPanel } from './help/help-panel';
+import { HelpPanel, SHOW_HELP_TOOLS } from './help/help-panel';
 import { PicturesPanel } from './pictures/pictures-panel.component';
 import glade from './pictures/pictures-glade.json';
 import { PublicationsPanel } from './publications/publications-panel';
@@ -123,7 +123,10 @@ const pictureText = (id: string): string => PICTURE_TEXT[id]?.label?.replace(/\.
 export type PanelSearchSpec = Omit<PanelSearchEntry, 'label'> & { label: (t: T) => string };
 type T = (key: string) => string;
 
-export const PANEL_SEARCH: readonly PanelSearchSpec[] = [
+/** The Help tab's tools, which Search for settings lists only while the Help tab shows them */
+const HELP_TOOL_IDS: readonly string[] = ['help-archive', 'help-tidy', 'help-report'];
+
+const ALL_PANEL_SEARCH: readonly PanelSearchSpec[] = [
   {
     id: 'pic-generate',
     label: (t) => t('pic_generate'),
@@ -307,3 +310,7 @@ export const PANEL_SEARCH: readonly PanelSearchSpec[] = [
     elementId: 'ptx-act-compare',
   },
 ];
+
+export const PANEL_SEARCH: readonly PanelSearchSpec[] = SHOW_HELP_TOOLS
+  ? ALL_PANEL_SEARCH
+  : ALL_PANEL_SEARCH.filter((entry) => !HELP_TOOL_IDS.includes(entry.id));

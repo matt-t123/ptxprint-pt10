@@ -9,9 +9,8 @@ First public release.
 - **What to export**: a Book(s) list (All books, Several books…, book names in Bible order) and a Range box (chapters and verses such as
   2-3 or 1:3-5, or PTXprint's full reference list).
 - **Configurations**: saved configurations, Save as…, Reset, Delete…, Lock and Unlock (PTXprint's own password scheme), Import
-  settings…, Copy configuration to other projects… (both may write into other projects, after a confirmation naming where), Import
-  scripture (including Install BSB). Create PDF saves the configuration first.
-- **Settings**: Search for settings (Ctrl+F), bold sentence-case headings in bordered cards, reasons shown next to disabled controls.
+  settings…, Copy configuration to other projects… (both may write into other projects, after a confirmation naming where). Create PDF saves the configuration first.
+- **Settings**: Search for settings (a search button at the top right that expands when clicked; Ctrl+F), bold sentence-case headings in bordered cards, reasons shown next to disabled controls.
 - **PDF**: Create PDF, Update PDF, Quick run, Stop, progress words, Pages: N, Contents list from the PDF's bookmarks, Open PDF, Open
   folder, Save a copy, Print…, Give feedback (PTXprint's own form), failure messages by kind.
 - **Look and access**: theme tokens only (light and dark), keyboard use, focus returns to the control that opened a dialog, named
@@ -37,13 +36,11 @@ Known behaviours (as PTXprint):
   PTXprint.
 - **Import settings from a PDF or ZIP never brings in a custom script** (PTXprint would run it on every Create PDF); the window
   says so. A configuration of your own projects can still bring its script, as in PTXprint.
-- **Import scripture** refuses a bundle with too many files (5000), more than 600 MB once unpacked, file names that leave the project
-  folder, or shortcuts; it has a time limit, can be stopped, and adds the project only when complete.
 - **Copy configuration** copies the saved settings only (the confirmation says when you have unsaved changes), and refuses resource
   projects.
 
-Not built (by design): Printers tab, Cover wizard, Strong's index, Transcelerator questions, Show PDF,
-Language, Donate, preview page-fixing tools, Help-tab tools, Bible modules, other export formats (RTF, USX), Paratext 9's Print….
+Not built (by design, decisions): Printers tab, Cover wizard, Strong's index, Transcelerator questions, Show PDF,
+Language, Donate, preview page-fixing tools, Help-tab tools, Import scripture (and Install BSB), Bible modules, other export formats (RTF, USX), Paratext 9's Print….
 Diglot and polyglot configurations are listed but refused (they need their partner project). Windows x64 only. Book names are English.
 
 Unverified (no way to check on this machine):
@@ -52,9 +49,8 @@ Unverified (no way to check on this machine):
 - Whether core's command layer logs command arguments (the Lock password is sent to the engine on stdin only, never written, but a
   logging layer in core could record the command call).
 - The Deuterocanon and Extra material book sets in Select books are from USFM codes, not checked against PTXprint's own lists.
-- A real (not invented) Paratext project with its full Settings.xml as an import or copy target; that Paratext 10 ignores the
-  `_PTXprint` folder (imported scripture lives there, as in PTXprint). Copy has no rollback across projects already copied.
-- Install BSB is checked by an engine check, not clicked in the e2e run (it would add a project).
+- A real (not invented) Paratext project with its full Settings.xml as an import or copy target (the e2e uses only TestProj, so
+  import or copy into another project is covered by engine checks only). Copy has no rollback across projects already copied.
 - Open PDF and Print… cannot be proved by a window title (every PDF of the project has the same title): only the bridge call is checked.
 - A real USFM failure was not forced; only the classifier is checked.
 

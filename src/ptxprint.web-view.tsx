@@ -86,7 +86,7 @@ import {
   withPickerChange,
   withPickerNow,
 } from './engine/export-picker-model';
-import { namesInMessage } from './engine/range-model';
+import { cleanSeps, namesInMessage } from './engine/range-model';
 import {
   callersProblem,
   failureView,
@@ -245,6 +245,21 @@ globalThis.webViewComponent = function PtxprintWebView({
 
   const [shortName] = useProjectSetting(projectId, 'platform.name', '');
   const [booksPresent] = useProjectSetting(projectId, 'platformScripture.booksPresent', '');
+  // The project's Scripture Reference Settings (read-only here): the Range box types and shows them
+  const [chapterVerseSeparator] = useProjectSetting(
+    projectId,
+    'platformScripture.chapterVerseSeparator',
+    '.',
+  );
+  const [verseRangeSeparator] = useProjectSetting(
+    projectId,
+    'platformScripture.verseRangeSeparator',
+    '-',
+  );
+  const refSeps = useMemo(
+    () => cleanSeps(chapterVerseSeparator, verseRangeSeparator),
+    [chapterVerseSeparator, verseRangeSeparator],
+  );
   const [scrRef] = useWebViewScrollGroupScrRef();
 
   // Remembered for this dialog: PTXprint's view level (Mini view the first time), the tab, the
@@ -290,6 +305,8 @@ globalThis.webViewComponent = function PtxprintWebView({
   const [page, setPage] = useState(1);
   const [previewFailed, setPreviewFailed] = useState(false);
   const [feedback, setFeedback] = useState<Feedback | undefined>(undefined);
+  /** "Saved “X”." after a Save, shown under the Configuration controls until something changes */
+  const [savedNote, setSavedNote] = useState<(Feedback & { name: string }) | undefined>(undefined);
   /** A message in its own window (title, text): a failed PDF, a typed list, the callers */
   const [alertMessage, setAlertMessage] = useState<
     { title: string; text: string } | 'callers' | undefined
@@ -317,12 +334,13 @@ globalThis.webViewComponent = function PtxprintWebView({
   /** Lock… / Unlock…'s window, and which action is running (the password is never kept here) */
   const [lockOpen, setLockOpen] = useState(false);
   const [locking, setLocking] = useState(false);
-  /** Import settings…, Copy configuration… or Import scripture, whichever window is open */
+  /** Import settings… or Copy configuration…, whichever window is open */
   const [transferOpen, setTransferOpen] = useState<TransferKind | undefined>(undefined);
   const say = (tone: Feedback['tone'], text: string, detail?: string) =>
     setFeedback({ tone, text, ...(detail ? { detail } : {}) });
   /** Search for settings: what is typed, the box, and the setting last chosen (highlighted) */
   const [searchTyped, setSearchTyped] = useState('');
+  const [searchOpen, setSearchOpen] = useState(false);
   const searchInput = useRef<HTMLInputElement | undefined>(undefined);
   const [searchHit, setSearchHit] = useState<{ selector: string; n: number } | undefined>(
     undefined,
@@ -342,6 +360,7 @@ globalThis.webViewComponent = function PtxprintWebView({
       if (!(event.ctrlKey || event.metaKey) || event.shiftKey || event.altKey) return;
       if (event.key.toLowerCase() !== 'f') return;
       event.preventDefault();
+      setSearchOpen(true);
       searchInput.current?.focus();
       searchInput.current?.select();
     };
@@ -673,15 +692,10 @@ globalThis.webViewComponent = function PtxprintWebView({
     if (configs.status !== 'loading' && !workBusy) setListingProgress('');
   }, [configs.status, workBusy]);
   const fontNeeded = needsFontChoice(config, draft.fontFamily);
-  // Create PDF / Update PDF stay clickable while a PDF is being made (it says "Printing busy") and with
-  // no books chosen (it says so); the other reasons switch them off, with the reason beside them
+  // Create PDF / Update PDF stay clickable while a PDF is being made (it says "Printing busy"), with
+  // no books chosen and with no font set (they say so); the other reasons switch them off, with the reason beside them
   const canClickMain =
-    !!projectId &&
-    !isSaving &&
-    !workBusy &&
-    !engineMissing &&
-    !fontNeeded &&
-    configs.status !== 'loading';
+    !!projectId && !isSaving && !workBusy && !engineMissing && configs.status !== 'loading';
   // Why Create PDF / Update PDF is disabled, unless a notice already says (no font, no engine) or it
   // is running
   let noBooksReason: string | undefined;
@@ -781,6 +795,11 @@ globalThis.webViewComponent = function PtxprintWebView({
   // #region Save
 
   const isDirty = hasChanges(draft);
+  // The saved notice stays until the user changes something or moves to another configuration
+  useEffect(() => {
+    if (savedNote && (isDirty || typedNew || savedNote.name !== config.name))
+      setSavedNote(undefined);
+  }, [savedNote, isDirty, typedNew, config.name]);
   // What to export only stops Save when Save would store it
   const describeBookChoiceProblem = (problem: BookChoiceProblem) => {
     return problem.kind === 'noBooks' ? t('noBooks') : '';
@@ -813,6 +832,7 @@ globalThis.webViewComponent = function PtxprintWebView({
     const sentBookChoice = toBookChoice(picker, presentBooks, chapterCounts);
     setIsSaving(true);
     setFeedback(undefined);
+    setSavedNote(undefined);
     try {
       const response = await papi.commands.sendCommand(
         'ptxprintPt10.saveConfig',
@@ -850,7 +870,12 @@ globalThis.webViewComponent = function PtxprintWebView({
       ]
         .filter(Boolean)
         .join(' ');
-      setFeedback({ tone: 'info', text: fill(t('saved'), { name: response.config }), detail });
+      setSavedNote({
+        tone: 'info',
+        text: fill(t('saved'), { name: response.config }),
+        detail,
+        name: response.config,
+      });
       return response.config;
     } catch (e) {
       setFeedback({ tone: 'error', text: t('save_failed'), detail: String(e) });
@@ -879,7 +904,12 @@ globalThis.webViewComponent = function PtxprintWebView({
   // The main button: Create PDF saves the settings first, then makes the PDF
   const typeset = async () => {
     if (!projectId || !canClickMain) return;
-    const click = mainClick({ isRunning, callersBad, noBooks: selectedBooks.length === 0 });
+    const click = mainClick({
+      isRunning,
+      callersBad,
+      noBooks: selectedBooks.length === 0,
+      noFont: fontNeeded,
+    });
     if (click === 'busy') {
       say('warn', t('busy'), t('busy_fix'));
       return;
@@ -890,6 +920,10 @@ globalThis.webViewComponent = function PtxprintWebView({
     }
     if (click === 'noBooks') {
       say('warn', t('noBooks'), t('noBooks_fix'));
+      return;
+    }
+    if (click === 'noFont') {
+      say('warn', t('noFont'), t('noFont_fix'));
       return;
     }
     // Create PDF saves the configuration first, as PTXprint does; a locked one is left as it is
@@ -1379,6 +1413,18 @@ globalThis.webViewComponent = function PtxprintWebView({
     else if (id === 'copyConfig') setTransferOpen('copy');
   };
 
+  // The Name box's tooltip says where Notes starts to show, below that level (as the design does)
+  const notesLevel = SCHEMA.tabs
+    .flatMap((tab) => tab.groups)
+    .flatMap((g) => g.settings)
+    .find((setting) => setting.id === 't_configNotes')?.level;
+  const notesLevelLabel = SCHEMA.levels.find((l) => l.level === notesLevel)?.label;
+  const nameTooltip =
+    notesLevel !== undefined && notesLevelLabel && viewLevel < notesLevel
+      ? `${t('configName_tooltip')}
+
+${fill(t('configName_notesFrom'), { level: notesLevelLabel })}`
+      : t('configName_tooltip');
   /** The Configuration row's controls: its name, the saved ones, the lock mark and the "…" menu */
   const configurationControls = (
     <>
@@ -1387,7 +1433,7 @@ globalThis.webViewComponent = function PtxprintWebView({
           <Input
             id="ptx-config-name"
             value={nameText}
-            title={t('configName_tooltip')}
+            title={nameTooltip}
             onChange={(event) => {
               setNameText(event.target.value);
               setFeedback(undefined);
@@ -1441,6 +1487,28 @@ globalThis.webViewComponent = function PtxprintWebView({
           disabledReason={busy ? busyText : undefined}
           onChoose={chooseMenuEntry}
         />
+      </div>
+      {/* The live region exists before its text, so screen readers announce the notice */}
+      <div id="ptx-config-saved-region" role="status">
+        {savedNote && (
+          <p
+            id="ptx-config-saved"
+            className="tw:flex tw:flex-wrap tw:items-center tw:gap-2 tw:text-xs tw:text-foreground"
+          >
+            <span>
+              <b>{savedNote.text}</b>
+              {savedNote.detail ? ` ${savedNote.detail}` : ''}
+            </span>
+            <Button
+              id="ptx-config-saved-dismiss"
+              variant="ghost"
+              size="sm"
+              onClick={() => setSavedNote(undefined)}
+            >
+              {t('dismiss')}
+            </Button>
+          </p>
+        )}
       </div>
       {configs.status === 'loading' && (
         <p className="tw:flex tw:items-center tw:gap-2 tw:text-muted-foreground">
@@ -1508,6 +1576,7 @@ globalThis.webViewComponent = function PtxprintWebView({
       t={t}
       present={presentBooks}
       nameOf={bookName}
+      seps={refSeps}
       picker={picker}
       counts={chapterCounts}
       disabled={busy}
@@ -1695,25 +1764,6 @@ globalThis.webViewComponent = function PtxprintWebView({
         onDismiss={() => setFeedback(undefined)}
       />
       <BottomBar
-        search={
-          <SettingsSearch
-            inputRef={searchInput}
-            schema={SCHEMA}
-            index={searchIndex}
-            level={viewLevel}
-            typed={searchTyped}
-            onTyped={(typed) => {
-              setSearchTyped(typed);
-              if (typed) setSearchHit(undefined);
-            }}
-            onChoose={chooseFound}
-            onEscapeWhenEmpty={() => setSearchHit(undefined)}
-            placeholder={t('search_placeholder')}
-            listLabel={t('search_results')}
-            emptyText={(word) => fill(t('search_empty'), { word })}
-            shownFromText={(level) => fill(t('search_shownFrom'), { level })}
-          />
-        }
         quickRun={quickRun}
         onQuickRun={setQuickRun}
         quickRunLabel={t('quickRun')}
@@ -2023,6 +2073,28 @@ globalThis.webViewComponent = function PtxprintWebView({
         }}
         levelDisabled={!!actionWork}
         levelReasonId={actionWork ? 'ptx-tabs-wait' : undefined}
+        search={
+          <SettingsSearch
+            expanded={searchOpen}
+            onExpandedChange={setSearchOpen}
+            openLabel={t('search_open')}
+            inputRef={searchInput}
+            schema={SCHEMA}
+            index={searchIndex}
+            level={viewLevel}
+            typed={searchTyped}
+            onTyped={(typed) => {
+              setSearchTyped(typed);
+              if (typed) setSearchHit(undefined);
+            }}
+            onChoose={chooseFound}
+            onEscapeWhenEmpty={() => setSearchHit(undefined)}
+            placeholder={t('search_placeholder')}
+            listLabel={t('search_results')}
+            emptyText={(word) => fill(t('search_empty'), { word })}
+            shownFromText={(level) => fill(t('search_shownFrom'), { level })}
+          />
+        }
       />
       <SplitView
         percent={splitPercent}
@@ -2087,7 +2159,6 @@ globalThis.webViewComponent = function PtxprintWebView({
         projectId={projectId}
         project={typeof shortName === 'string' ? shortName : ''}
         open={transferOpen}
-        onOpen={setTransferOpen}
         onClose={() => setTransferOpen(undefined)}
         panel={panelProps}
         savedConfigs={configItems.filter((c) => c.saved !== false).map((c) => c.name)}

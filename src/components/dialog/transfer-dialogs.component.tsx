@@ -20,29 +20,25 @@ import {
 } from '../../engine/transfer-model';
 import { ConfirmWriteDialog } from './confirm-write-dialog.component';
 import { CopyConfigDialog } from './copy-config-dialog.component';
-import { ImportScriptureDialog } from './import-scripture-dialog.component';
 import { ImportSettingsDialog } from './import-settings-dialog.component';
 import { MessageDialog } from './message-dialog.component';
 
-export type TransferKind = 'import' | 'copy' | 'scripture';
+export type TransferKind = 'import' | 'copy';
 
 type Pending =
   | { kind: 'import'; form: ImportForm; plan: ImportPlan }
-  | { kind: 'copy'; projects: string[]; mode: CopyMode; keepVariables: boolean }
-  | { kind: 'scripture'; fields: Record<string, unknown>; name: string; doneText: string };
+  | { kind: 'copy'; projects: string[]; mode: CopyMode; keepVariables: boolean };
 
 /**
- * The three dialogs behind the Configuration "…" menu that move settings and projects around:
- * Import settings, Copy configuration to other projects and Import scripture (opened from Import
- * settings' project list). They ask before anything is written into another project or to a
- * folder.
+ * The two dialogs behind the Configuration "…" menu that move settings around: Import settings and
+ * Copy configuration to other projects. They ask before anything is written into another project or
+ * to a folder.
  */
 export function TransferDialogs({
   t,
   projectId,
   project,
   open,
-  onOpen,
   onClose,
   panel,
   savedConfigs,
@@ -54,7 +50,6 @@ export function TransferDialogs({
   /** The project's short name */
   project: string;
   open: TransferKind | undefined;
-  onOpen: (kind: TransferKind) => void;
   onClose: () => void;
   /** The open configuration, its draft and the way into it (for an import into unsaved changes) */
   panel: PanelProps;
@@ -279,54 +274,8 @@ export function TransferDialogs({
 
   // #endregion
 
-  // #region Import scripture
-
-  const importedScripture = async (fields: Record<string, unknown>, doneText: string) => {
-    setBusy(true);
-    setError(undefined);
-    try {
-      const result = await engine('importScripture', { ...fields, confirmed: true });
-      if (!result.ok) {
-        if (/Faulty Scripture/i.test(result.error))
-          setAlert({ title: t('scripture_failed_title'), text: t('scripture_failed') });
-        else setError(result.error);
-        return;
-      }
-      onClose();
-      panel.feedback('info', fill(doneText, { name: String(result.project ?? '') }));
-    } catch (e) {
-      setError(String(e));
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  // #endregion
-
   const confirm = (() => {
     if (!pending) return undefined;
-    if (pending.kind === 'scripture') {
-      const { fields, name, doneText } = pending;
-      const file = typeof fields.file === 'string' ? fields.file : '';
-      return (
-        <ConfirmWriteDialog
-          title={fill(t('scripture_confirm_title'), { name })}
-          lines={[
-            fill(t('scripture_confirm_into'), { name }),
-            ...(file ? [fill(t('scripture_confirm_from'), { file })] : []),
-            t('scripture_confirm_nothingElse'),
-          ]}
-          confirmLabel={t('scripture_confirm_go')}
-          cancelLabel={t('cancel')}
-          busy={busy}
-          onConfirm={() => {
-            setPending(undefined);
-            importedScripture(fields, doneText);
-          }}
-          onCancel={() => setPending(undefined)}
-        />
-      );
-    }
     if (pending.kind === 'copy') {
       const names = pending.projects.join(', ');
       return (
@@ -379,8 +328,6 @@ export function TransferDialogs({
     );
   })();
 
-  const existing = projects?.map((p) => p.name) ?? [project];
-  const bsbInstalled = existing.some((n) => n.toLowerCase() === 'bsb');
   return (
     <>
       {open === 'import' && (
@@ -395,7 +342,6 @@ export function TransferDialogs({
             onClose();
             onReset();
           }}
-          onImportScripture={() => onOpen('scripture')}
           onImport={askImport}
           onCancel={onClose}
         />
@@ -409,34 +355,6 @@ export function TransferDialogs({
           onCopy={(names, mode, keepVariables) =>
             setPending({ kind: 'copy', projects: names, mode, keepVariables })
           }
-          onCancel={onClose}
-        />
-      )}
-      {open === 'scripture' && (
-        <ImportScriptureDialog
-          t={t}
-          existing={existing}
-          bsbInstalled={bsbInstalled}
-          busy={busy}
-          error={error}
-          onInstallBsb={() =>
-            setPending({
-              kind: 'scripture',
-              fields: { mode: 'bsb' },
-              name: 'BSB',
-              doneText: t('scripture_bsbDone'),
-            })
-          }
-          onImport={(file, name) =>
-            setPending({
-              kind: 'scripture',
-              fields: { mode: 'bundle', file, name },
-              name,
-              doneText: t('scripture_done'),
-            })
-          }
-          onStop={() => papi.commands.sendCommand('ptxprintPt10.cancel', projectId, true)}
-          onOpenLink={(url) => window.open(url, '_blank', 'noopener,noreferrer')}
           onCancel={onClose}
         />
       )}

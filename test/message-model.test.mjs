@@ -130,6 +130,8 @@ test('a click while a PDF is made says busy; then callers, then no books, else i
   assert.equal(mainClick({ isRunning: true, callersBad: true, noBooks: true }), 'busy');
   assert.equal(mainClick({ isRunning: false, callersBad: true, noBooks: true }), 'callers');
   assert.equal(mainClick({ isRunning: false, callersBad: false, noBooks: true }), 'noBooks');
+  assert.equal(mainClick({ isRunning: false, callersBad: false, noBooks: true, noFont: true }), 'noBooks');
+  assert.equal(mainClick({ isRunning: false, callersBad: false, noBooks: false, noFont: true }), 'noFont');
   assert.equal(mainClick({ isRunning: false, callersBad: false, noBooks: false }), 'run');
 });
 

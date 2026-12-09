@@ -5,7 +5,8 @@
 >
 > **Look of the settings area:** each setting group is a bordered card (`rounded-md border p-3`) with a bold
 > sentence-case heading (`text-sm font-semibold`), using platform-bible-react's theme tokens only; expanders (TeXpert, Complex
-> scripts) use the same card with the heading as the summary. The Search for settings box is `w-52`. Lock and Unlock work (the "drawn but inert" wording below is superseded). Focus returns to the control that opened a dialog (`use-return-focus.ts`).
+> scripts) use the same card with the heading as the summary. Search for settings is a compact button (`#ptx-search-open`) at the right end of the View level / Configuration row that expands in place to a `w-44` box (`#ptx-search`). Lock and Unlock work (chunk 6;
+> the "drawn but inert" wording below is superseded). Focus returns to the control that opened a dialog (`use-return-focus.ts`).
 
 Paratext 10 extension `ptxprintPt10` (publisher `sil`). It drives the bundled PTXprint engine in
 `engine/` through the JSON-lines bridge in [bridge-contract.md](bridge-contract.md); it does no
@@ -96,7 +97,10 @@ typesetting itself.
   Deuterocanon and Extra material (off with a reason when the project has none), Toggle books, Reset all,
   "Why is the front matter not listed?" (opens the Peripherals tab; inert with "It shows from View level …"
   while that tab is hidden), Cancel, Use these books. **Range** takes chapters and verses of the chosen
-  book (`2-3`, `1:3-5`, `3`) or PTXprint's full list with English names, abbreviations (Mk, 1 Cor, Ps…) or
+  book (`2-3`, `1.3-5`, `3`: typed and shown with the project's own chapter-verse and verse-range separators,
+  `platformScripture.chapterVerseSeparator` / `verseRangeSeparator`, read-only through the extension API with
+  `.` and `-` as the fallback; a wrong separator is an invalid reference whose help names the project's;
+  PTXprint's list in `project/booklist` is always written with `:` and `-`) or PTXprint's full list with English names, abbreviations (Mk, 1 Cor, Ps…) or
   codes, any case (`Mark 1:3-5, Ruth 2-3`, `MAT-REV`), which switches Book(s); it is read on Enter or when
   the box is left. An unreadable Range shows PTXprint's message with the fix at once (live line) and in an
   alert titled "Invalid book list or reference", and the last good choice stays; chapter-only text with
@@ -129,7 +133,7 @@ typesetting itself.
   one replaces it. The main button sits bottom right:
   **Create PDF**, **Update PDF** once a PDF exists. "Close this window with × when you're done."
   stays beside it. **[Earlier design]** footer order, Cancel/Close and Give feedback follow the design where core allows.
-  **Chunks 8 and 9:** the PDF toolbar has PTXprint's icon buttons (open, folder, save a copy, print) with its
+  the PDF toolbar has PTXprint's icon buttons (open, folder, save a copy, print) with its
   tooltips and "Pages: N"; a Contents list (the PDF's bookmarks: a book, then its chapters; a click jumps to the page) sits
   beside the pages, with Adjustments and Paragraph boxes drawn inert. Quick run (bottom bar) is the user setting
   `ptxprintPt10.quickRun`. **Give feedback** calls `window.open("https://tiny.cc/ptxprintfeedback", "_blank")`: core's
@@ -138,7 +142,9 @@ typesetting itself.
   ("Printing busy") and with no books ("No books to print."). Messages: a failed run is an alert titled "Failed to create:
   <PDF name>" (generated-USFM text, or the engine's own sentence); a font or no-books failure is the status line; a typed list
   that fails is the "Invalid book list or reference" alert; unsupported callers (`checkCallers`) show Paratext 9's message
-  (title "Paratext", button "Close") when the dialog opens and again on Create PDF. Alerts name their action ("Close"), never OK.
+  (title "Paratext") and open nothing: `openPanel` runs the check first and sends the message as a Paratext
+  notification (`papi.notifications`; unverified in the real app, as the callers can't be forced on TestProj). If the
+  notification can't be sent, the dialog opens and shows the message itself (button "Close"), and again on Create PDF. Alerts name their action ("Close"), never OK.
   "Cannot update PDF file while it is locked!" is not built: every run writes a new work file and a new export file.
 - **Foundation** 
   - Panels: `src/panels/registry.ts` `TAB_PANELS` / `GROUP_PANELS` (`{ level, component }` by PTXprint's
@@ -158,8 +164,8 @@ typesetting itself.
   - Reset buttons beside Copyright text, the footnote and cross-reference callers, Colophon text and the
     tab groups put PTXprint's default in as an unsaved change (`src/engine/resets-model.ts`, from
     `projectDefaults`), with PTXprint's tooltip and a message.
-  - **Configuration row** (`src/engine/config-menu-model.ts`, `src/components/dialog/config-menu.component.tsx`, `save-as-dialog.component.tsx`): the Name box with the saved-configurations list beside it (type a new name to save it as one), a lock mark when the configuration has a password, the **"…"** menu and View level; the line "Saved configurations are kept in the project, so other project members get them when you send and receive." under the row (wording is the design's; that Paratext 10 sync carries them is unverified). The menu: **Reset** (PTXprint's default for every setting with one, as unsaved changes; locked settings, fonts, files and the book choice are left; "Every setting of “X” is back to PTXprint's defaults." + "These are unsaved changes: Save keeps them."); **Delete…** (asks in place "Delete configuration “X”? This can’t be undone." Cancel left / Delete configuration; off with "Not saved yet: nothing to delete." or "Locked: unlock the configuration first."; then the list is read again and Default shows; for **Default** PTXprint resets instead of removing it, so Delete configuration saves every setting back at PTXprint's default, "The 'Default' config settings have been reset."); **Lock…** / **Unlock…** drawn but inert ("Coming in a later step"; for Default "The Default configuration can’t be locked."); **Save as…** from View level Full (window "PTXprint: Save current configuration as…": name by PTXprint's rule a-z A-Z 0-9 ( ) _ -, Replace it if it already exists; Save is off with "Enter a name for the configuration." or the rule; an existing name without Replace saves nothing and says so, Default is never replaced; "Saved “X”." on success). Import settings… (Basic) and Copy configuration to other projects… (Regular) are described below. A typed name that breaks the rule shows the rule and keeps Save off.
-  - **Switching configuration drops the unsaved changes** of the one left. What to export is the dialog's own state and stays as it is.
+  - **Configuration row** (`src/engine/config-menu-model.ts`, `src/components/dialog/config-menu.component.tsx`, `save-as-dialog.component.tsx`): the Name box with the saved-configurations list beside it (type a new name to save it as one), a lock mark when the configuration has a password, the **"…"** menu and View level; the line "Saved configurations are kept in the project." under the row (wording is the design's; that Paratext 10 sync carries them is unverified). The menu: **Reset** (PTXprint's default for every setting with one, as unsaved changes; locked settings, fonts, files and the book choice are left; "The settings of “X” are back to PTXprint's defaults, except fonts, files, locked settings and the book choice." + "These are unsaved changes: Save keeps them."); **Delete…** (asks in place "Delete configuration “X”? This can’t be undone." Cancel left / Delete configuration; off with "Not saved yet: nothing to delete." or "Locked: unlock the configuration first."; then the list is read again and Default shows; for **Default** PTXprint resets instead of removing it, so Delete configuration saves every setting back at PTXprint's default, "The 'Default' config settings have been reset."); **Lock…** / **Unlock…** drawn but inert ("Coming in a later step"; for Default "The Default configuration can’t be locked."); **Save as…** from View level Full (window "PTXprint: Save current configuration as…": name by PTXprint's rule a-z A-Z 0-9 ( ) _ -, Replace it if it already exists; Save is off with "Enter a name for the configuration." or the rule; an existing name without Replace saves nothing and says so, Default is never replaced; "Saved “X”." on success, shown in the Configuration row under the name box (`#ptx-config-saved`, with its own Dismiss), not in the bottom status line; it stays until something is changed, another configuration is chosen or it is dismissed). Import settings… (Basic) and Copy configuration to other projects… (Regular) are described below. A typed name that breaks the rule shows the rule and keeps Save off.
+  - **Switching configuration drops the unsaved changes** of the one left ( "Loaded “X”. Unsaved changes to the previous configuration were not kept."). What to export is the dialog's own state and stays as it is.
   - **Create PDF (and Update PDF) saves the configuration first**, as the tooltip says: only when there is something to keep (unsaved changes, or a new name typed), the name is usable and the configuration has no password (PTXprint does not save a locked one, so it runs with the changes as before). A failed save stops the run and says why. A run with nothing changed writes nothing to the project.
   - Not offered: custom scripts (Process text with custom script, never run here) and the Bible module
     (What to export chooses the books, and a run always prints those): `notBuilt` with why.
@@ -324,10 +330,10 @@ controls `files-components.tsx`; panels `files-panels.tsx`); bridge `engine/brid
   others / Cancel); **Stop** cancels the publication being made and prints no more; then **Open
   folder**. Print selected asks for no preview PDF (`returnPdf` is off), only the export copy. A
   publication's `pagecount` row shows when the cover has a spine (or one has it already).
-- **Help** (`TAB_PANELS.tb_Help`): PTXprint home page link (every view level), **Create archive**
-  (with **Stop**; the archive is made even when the PDF fails, and the message says so) and **Tidy up**
-  (Basic view; it keeps the newest run of each project and configuration, and any run still young), Typesetting report **Show report** (Regular view, shown in place).
-- **Configuration "…" menu › Import settings…**: the window "PTXprint: Import
+- **Help** (`TAB_PANELS.tb_Help`): PTXprint home page link (every view level). Create archive, Tidy up, the
+  Typesetting report and the projects-folder line are out of the design: kept in `help-panel.tsx` behind
+  `SHOW_HELP_TOOLS = false`, not shown at any view level.
+- **Configuration "…" menu › Import settings…** (Basic view): the window "PTXprint: Import
   settings" (`import-settings-dialog.component.tsx`, rules in `src/engine/transfer-model.ts`). Source:
   a PDF or ZIP (typed path) or a saved configuration of any project; target: an external folder
   (typed; PTXprint extracts the settings files there) or a project and configuration (a new name makes
@@ -339,20 +345,14 @@ controls `files-components.tsx`; panels `files-panels.tsx`); bridge `engine/brid
   project and copies only that configuration's folder back; it asks first (naming the project) when the
   target is another project or an existing configuration, and refuses a locked one. A folder goes
   through `exportSettingsFolder`: a new or empty folder outside every Paratext project, after a
-  question. The project list ends in **Import…**, which opens Import scripture.
-- **Configuration "…" menu › Copy configuration to other projects…**: "PTXprint:
+  question.
+- **Configuration "…" menu › Copy configuration to other projects…** (Regular view): "PTXprint:
   Copy configuration to…": one tick box per other project, the three "If configuration already exists"
   choices and "Keep each project's own language-specific variables"; off for Default and for an unsaved
   configuration. `copyConfig` runs PTXprint's own copy (`applyConfig`) on private copies and copies
   each target's configuration folder back, one project at a time (all or nothing for each); a question
   names the projects first. A target that has it and is locked, or has it with "Do not replace",
   is skipped and the status says so. Paratext 9's `unique.id` marker is not written.
-- **Import scripture**: "PTXprint: Import scripture" from Import settings' project list.
-  Install BSB (the Berean Standard Bible PTXprint bundles, `engine\ptxprint\resources\bsb.zip`) or a
-  Scripture text bundle (.zip, typed path) with a new name. As in PTXprint the project is made in
-  `<Paratext projects folder>\_PTXprint\<name>` (with PTXprint's ReadMe): Paratext 10 does not list
-  it, but the lists here do (it can be a source or target of Import settings and of Copy). A bundle
-  with no Settings.xml gets a minimal one. Nothing existing is touched.
 - While an action runs, the other tabs and the view level menu are disabled (with the reason shown):
   a tab's panel is unmounted when you leave it, which would lose its Stop button and its errors.
 - **Layout**: **Fine tune line spacing** (Page setup; with Lock ratio on it moves the base font size too,
@@ -364,9 +364,7 @@ controls `files-components.tsx`; panels `files-panels.tsx`); bridge `engine/brid
   and kept as unsaved changes; Add syllable-based… is greyed, with why, unless syllable line breaking is
   on; PTXprint writes the list into the project at once, so it says Save is not needed).
 - **Finishing › Compare PDFs**: shown disabled, with why (no Poppler in the engine).
-- Differences from PTXprint: Print selected doesn't save first and doesn't print modules; Create
-  archive asks for no file name (it goes to Documents\Paratext exports); the report shows in place, not
-  in a browser; Tidy up clears only this extension's work folder; Find missing characters works whether
+- Differences from PTXprint: Print selected doesn't save first and doesn't print modules; Find missing characters works whether
   or not Use fallback font is on; Import settings into the open configuration brings no files (the other
   targets do); Copy configuration doesn't write PTXprint's `unique.id`; a test run may keep the engine
   to a short list of projects (the environment variable `PTXPRINT_PT10_E2E_PROJECTS`, set only by the e2e).

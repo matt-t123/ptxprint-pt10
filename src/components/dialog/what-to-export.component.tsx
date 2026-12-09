@@ -13,9 +13,11 @@ import {
   type ExportChoice,
   exportSummary,
   type NameOf,
+  PTX_SEPS,
   rangeAlertMessage,
   rangeLiveError,
   rangeText,
+  type RefSeps,
   resolveExport,
 } from '../../engine/range-model';
 
@@ -29,6 +31,7 @@ export function WhatToExport({
   t,
   present,
   nameOf,
+  seps = PTX_SEPS,
   picker,
   counts,
   disabled,
@@ -42,6 +45,8 @@ export function WhatToExport({
   /** The project's books in Bible order */
   present: readonly string[];
   nameOf: NameOf;
+  /** The project's chapter-verse and verse-range separators (Scripture Reference Settings) */
+  seps?: RefSeps;
   picker: ExportChoice;
   counts: Readonly<Record<string, number>>;
   disabled?: boolean;
@@ -56,7 +61,10 @@ export function WhatToExport({
   confirmList?: (list: string) => Promise<string | undefined>;
 }) {
   const dropdown = dropdownOf(picker, present);
-  const shown = rangeText(picker, nameOf);
+  const shown = rangeText(picker, nameOf, seps);
+  /** A string with the project's separators put in */
+  const withSeps = (key: string) =>
+    t(key).replaceAll('{cv}', seps.cv).replaceAll('{range}', seps.range);
   const [draft, setDraft] = useState<string | undefined>(undefined);
   const [checking, setChecking] = useState(false);
   const busyRef = useRef(false);
@@ -68,7 +76,7 @@ export function WhatToExport({
   else if (dropdown) dropdownLabel = nameOf(dropdown);
 
   const resolve = (text: string) =>
-    resolveExport({ dropdown, text, present, current: picker, nameOf, counts });
+    resolveExport({ dropdown, text, present, current: picker, nameOf, counts, seps });
 
   const typed = draft ?? shown;
   let live = '';
@@ -79,7 +87,7 @@ export function WhatToExport({
     if (res.ok)
       live = t('exportPicker_live').replace(
         '{summary}',
-        exportSummary(res.choice, present, { allBooks: t('exportPicker_allBooks'), nameOf }),
+        exportSummary(res.choice, present, { allBooks: t('exportPicker_allBooks'), nameOf, seps }),
       );
     else {
       live = rangeLiveError(res.error, t);
@@ -104,7 +112,7 @@ export function WhatToExport({
     const res = resolve(text);
     if (!res.ok) {
       setDraft(undefined);
-      onInvalid(rangeAlertMessage(res.error, t));
+      onInvalid(rangeAlertMessage(res.error, t, seps));
       return;
     }
     // Every typed list is confirmed by PTXprint's own parser too (one source of truth for what it accepts)
@@ -166,8 +174,8 @@ export function WhatToExport({
         id="ptx-range"
         className="tw:w-56"
         autoComplete="off"
-        placeholder={t('exportPicker_rangePlaceholder')}
-        title={t('exportPicker_tooltip')}
+        placeholder={withSeps('exportPicker_rangePlaceholder')}
+        title={withSeps('exportPicker_tooltip')}
         aria-labelledby="ptx-range-label"
         aria-describedby={noChaptersBook ? 'ptx-no-chapters' : 'ptx-export-help'}
         aria-invalid={liveError}
@@ -191,7 +199,7 @@ export function WhatToExport({
         </span>
       )}
       <p id="ptx-export-help" className="tw:basis-full tw:text-xs tw:text-muted-foreground">
-        {t('exportPicker_rangeHelp')}
+        {withSeps('exportPicker_rangeHelp')}
       </p>
       {live && (
         <p

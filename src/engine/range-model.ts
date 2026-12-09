@@ -43,6 +43,66 @@ for (const [word, code] of [['Gn', 'GEN'], ['Lv', 'LEV'], ['Nm', 'NUM'], ['Nu', 
 
 // #endregion
 
+/**
+ * The project's separators (Scripture Reference Settings): between chapter and verse, and for a range.
+ * What is typed and shown follows them; PTXprint's own list (`bookList`) always uses ":" and "-".
+ */
+export type RefSeps = {
+  /** Shown between chapter and verse (the first alternative the project lists) */
+  cv: string;
+  /** Shown for a range (the first alternative the project lists) */
+  range: string;
+  /** Every alternative the project lists, when it lists more than one: all are read, `cv` is shown */
+  cvAlts?: readonly string[];
+  rangeAlts?: readonly string[];
+};
+/** PTXprint's own separators: what the engine reads and `project/booklist` holds */
+export const PTX_SEPS: RefSeps = { cv: ':', range: '-' };
+/** Paratext's defaults, used when the project's settings can't be read */
+export const DEFAULT_SEPS: RefSeps = { cv: '.', range: '-' };
+
+/** The usable "|" alternatives of a project setting, in order; the default alone when none is usable */
+function cleanSep(raw: unknown, fallback: string, banned: string): string[] {
+  if (typeof raw !== 'string') return [fallback];
+  const usable = raw
+    .split('|')
+    .map((alt) => alt.trim())
+    .filter(
+      (sep) =>
+        sep && sep.length <= 3 && !/[\p{L}\p{N}\s]/u.test(sep) && ![...sep].some((c) => banned.includes(c)),
+    );
+  return usable.length ? [...new Set(usable)] : [fallback];
+}
+
+/**
+ * The project's two separators as read from its settings, each falling back to Paratext's default.
+ * Alternatives ("|") are alternatives: any is read, the first is shown.
+ */
+export function cleanSeps(cv?: unknown, range?: unknown): RefSeps {
+  const cvList = cleanSep(cv, DEFAULT_SEPS.cv, ';');
+  const rangeList = cleanSep(range, DEFAULT_SEPS.range, ',;');
+  // Any alternative of one would read as the other: use the defaults
+  if (cvList.some((c) => rangeList.includes(c))) return { ...DEFAULT_SEPS };
+  return {
+    cv: cvList[0],
+    range: rangeList[0],
+    ...(cvList.length > 1 ? { cvAlts: cvList } : {}),
+    ...(rangeList.length > 1 ? { rangeAlts: rangeList } : {}),
+  };
+}
+
+/** A regular expression reading any alternative of a separator */
+function sepRe(alts: readonly string[]): string {
+  return `(?:${[...alts]
+    .sort((a, b) => b.length - a.length)
+    .map(reLit)
+    .join('|')})`;
+}
+const cvAlternatives = (seps: RefSeps) => seps.cvAlts ?? [seps.cv];
+const rangeAlternatives = (seps: RefSeps) => seps.rangeAlts ?? [seps.range];
+/** What separates passages in a shown list: ", ", or "; " where "," already separates chapter and verse */
+const listSep = (seps: RefSeps) => (cvAlternatives(seps).includes(',') ? '; ' : ', ');
+
 export type Passage = { book: string; fc?: number; fv?: number; lc?: number; lv?: number };
 
 export type RangeError =
@@ -89,9 +149,12 @@ function chaptersOf(book: string, counts: Readonly<Record<string, number>>): num
 }
 
 /** "Mark 2:3" style label of a chapter and verse, for the backwards message */
-function refLabel(nameOf: NameOf, book: string, c?: number, v?: number): string {
-  return `${nameOf(book)}${c === undefined ? '' : ` ${c}`}${v === undefined ? '' : `:${v}`}`;
+function refLabel(nameOf: NameOf, book: string, seps: RefSeps, c?: number, v?: number): string {
+  return `${nameOf(book)}${c === undefined ? '' : ` ${c}`}${v === undefined ? '' : `${seps.cv}${v}`}`;
 }
+
+/** A literal piece of text for a regular expression */
+const reLit = (x: string) => x.replace(/[.*+?^${}()|[\]\\-]/g, '\\$&');
 
 /**
  * Reads a typed list of books and passages the way PTXprint does ("MAT-ACT", "PSA 23; 100; 117 LUK
@@ -101,10 +164,17 @@ export function parseRange(
   typed: string,
   nameOf: NameOf = defaultNameOf,
   counts: Readonly<Record<string, number>> = {},
+  seps: RefSeps = PTX_SEPS,
 ): { items: Passage[]; error?: undefined } | { items?: undefined; error: RangeError } {
   const text = readBookNames(typed);
   const items: Passage[] = [];
-  const re = /[^\s,;]+/g;
+  // A "," between chapter and verse is not a list separator then
+  const re = cvAlternatives(seps).includes(',') ? /[^\s;]+/g : /[^\s,;]+/g;
+  const cvRe = sepRe(cvAlternatives(seps));
+  const rangeRe = sepRe(rangeAlternatives(seps));
+  const refRe = new RegExp(
+    `^(\\d+)(?:${cvRe}(\\d+|END))?(?:${rangeRe}(\\d+|END)(?:${cvRe}(\\d+|END))?)?$`,
+  );
   let book = '';
   let m = re.exec(text);
   const bad = (): RangeError => ({
@@ -115,7 +185,7 @@ export function parseRange(
   const known = (code: string) => code in BOOK_CHAPTERS || chaptersOf(code, counts) !== undefined;
   while (m) {
     const tok = m[0].toUpperCase();
-    const rng = /^([1-3A-Z][A-Z0-9]{2})-([1-3A-Z][A-Z0-9]{2})$/.exec(tok);
+    const rng = new RegExp(`^([1-3A-Z][A-Z0-9]{2})(?:-|${rangeRe})([1-3A-Z][A-Z0-9]{2})$`).exec(tok);
     if (rng && /[A-Z]/.test(rng[1]) && /[A-Z]/.test(rng[2])) {
       const unknown = [rng[1], rng[2]].filter((c) => !known(c));
       if (unknown.length) return { error: { kind: 'unknownBook', codes: unknown } };
@@ -133,7 +203,7 @@ export function parseRange(
       book = tok;
       items.push({ book });
     } else {
-      const r = /^(\d+)(?::(\d+|END))?(?:-(\d+|END)(?::(\d+|END))?)?$/.exec(tok);
+      const r = refRe.exec(tok);
       if (!r || !book) return { error: bad() };
       const num = (x?: string) => {
         if (x === undefined) return undefined;
@@ -176,8 +246,8 @@ export function parseRange(
         return {
           error: {
             kind: 'backwards',
-            from: refLabel(nameOf, book, entry.fc, entry.fv),
-            to: refLabel(nameOf, book, entry.lc, entry.lv),
+            from: refLabel(nameOf, book, seps, entry.fc, entry.fv),
+            to: refLabel(nameOf, book, seps, entry.lc, entry.lv),
           },
         };
       // A bare book just before its references is replaced by them
@@ -192,18 +262,20 @@ export function parseRange(
 }
 
 /** `forEngine`: PTXprint has no END, so the end of a chapter is verse 999 (what PTXprint itself uses) */
-const verseText = (v: number, forEngine: boolean) => (v === END && !forEngine ? 'END' : String(v));
+const verseText = (v: number, forEngine: boolean) => (v === END && !forEngine ? 'end' : String(v));
 
 /** A passage in PTXprint's own list form with the book code: "RUT 2-3", "MRK 1:3-5", "MAT 5:3-7:29" */
-export function passageText(p: Passage, forEngine = true): string {
+export function passageText(p: Passage, forEngine = true, seps: RefSeps = PTX_SEPS): string {
   if (p.fc === undefined) return p.book;
   const { fc, fv } = p;
   const lc = p.lc ?? fc;
   const lv = p.lv;
+  const { cv, range } = seps;
   let tail = String(fc);
-  if (fv !== undefined) tail += `:${verseText(fv, forEngine)}`;
-  if (lc !== fc) tail += `-${lc}${lv !== undefined ? `:${verseText(lv, forEngine)}` : ''}`;
-  else if (lv !== undefined && lv !== fv) tail += `-${fv === undefined ? `${lc}:` : ''}${verseText(lv, forEngine)}`;
+  if (fv !== undefined) tail += `${cv}${verseText(fv, forEngine)}`;
+  if (lc !== fc) tail += `${range}${lc}${lv !== undefined ? `${cv}${verseText(lv, forEngine)}` : ''}`;
+  else if (lv !== undefined && lv !== fv)
+    tail += `${range}${fv === undefined ? `${lc}${cv}` : ''}${verseText(lv, forEngine)}`;
   return `${p.book} ${tail}`;
 }
 
@@ -213,8 +285,12 @@ export function passagesToList(items: readonly Passage[]): string {
 }
 
 /** A passage as the Range box shows it, with the book name: "Mark 1:3-5", "Ruth 2-3" */
-export function passageLabel(p: Passage, nameOf: NameOf = defaultNameOf): string {
-  return nameOf(p.book) + passageText(p, false).slice(p.book.length);
+export function passageLabel(
+  p: Passage,
+  nameOf: NameOf = defaultNameOf,
+  seps: RefSeps = PTX_SEPS,
+): string {
+  return nameOf(p.book) + passageText(p, false, seps).slice(p.book.length);
 }
 
 const isWhole = (p: Passage) => p.fc === undefined;
@@ -239,26 +315,34 @@ export function dropdownOf(choice: ExportChoice, present: readonly string[]): st
 }
 
 /** What the Range box shows for a choice: chapters and verses of the one book, or the whole list */
-export function rangeText(choice: ExportChoice, nameOf: NameOf = defaultNameOf): string {
+export function rangeText(
+  choice: ExportChoice,
+  nameOf: NameOf = defaultNameOf,
+  seps: RefSeps = PTX_SEPS,
+): string {
   if (!choice.list) return '';
   const parsed = parseRange(choice.list, nameOf);
   if (parsed.error || parsed.items.every(isWhole)) return '';
   if (uniqueBooks(parsed.items).length === 1)
-    return parsed.items.map((i) => passageLabel(i, nameOf).slice(nameOf(i.book).length + 1)).join(', ');
-  return parsed.items.map((i) => passageLabel(i, nameOf)).join(', ');
+    return parsed.items
+      .map((i) => passageLabel(i, nameOf, seps).slice(nameOf(i.book).length + 1))
+      .join(listSep(seps));
+  return parsed.items.map((i) => passageLabel(i, nameOf, seps)).join(listSep(seps));
 }
 
 /** A plain summary of what will be exported: "Mark", "Ruth, Mark", "All books", "Mark 1:3-5" */
 export function exportSummary(
   choice: ExportChoice,
   present: readonly string[],
-  labels: { allBooks: string; nameOf?: NameOf },
+  labels: { allBooks: string; nameOf?: NameOf; seps?: RefSeps },
 ): string {
   const nameOf = labels.nameOf ?? defaultNameOf;
   if (dropdownOf(choice, present) === 'all') return labels.allBooks;
   const parsed = choice.list ? parseRange(choice.list, nameOf) : undefined;
   if (parsed && !parsed.error && !parsed.items.every(isWhole))
-    return parsed.items.map((i) => passageLabel(i, nameOf)).join(', ');
+    return parsed.items
+      .map((i) => passageLabel(i, nameOf, labels.seps))
+      .join(labels.seps ? listSep(labels.seps) : ', ');
   return choice.books.map(nameOf).join(', ');
 }
 
@@ -278,8 +362,10 @@ export function resolveExport(args: {
   current: ExportChoice;
   nameOf?: NameOf;
   counts?: Readonly<Record<string, number>>;
+  /** What the user types follows the project's separators; the choice's list is PTXprint's */
+  seps?: RefSeps;
 }): ResolveResult {
-  const { dropdown, present, current, counts = {} } = args;
+  const { dropdown, present, current, counts = {}, seps = PTX_SEPS } = args;
   const nameOf = args.nameOf ?? defaultNameOf;
   const text = args.text.trim();
   if (!text) {
@@ -290,14 +376,15 @@ export function resolveExport(args: {
   }
   const norm = readBookNames(text);
   const first = norm.split(/[\s,;]+/)[0].toUpperCase();
-  const namesBook = isCode(first) || /^[1-3A-Z][A-Z0-9]{2}-[1-3A-Z][A-Z0-9]{2}/.test(first);
+  const bookRange = new RegExp(`^[1-3A-Z][A-Z0-9]{2}(?:-|${sepRe(rangeAlternatives(seps))})[1-3A-Z][A-Z0-9]{2}`);
+  const namesBook = isCode(first) || bookRange.test(first);
   let list = norm;
   if (!namesBook) {
     if (dropdown === 'all' || dropdown === 'several' || !dropdown)
       return { ok: false, error: { kind: 'chapterOnly', text } };
     list = `${dropdown} ${norm}`;
   }
-  const parsed = parseRange(list, nameOf, counts);
+  const parsed = parseRange(list, nameOf, counts, seps);
   if (parsed.error) return { ok: false, error: parsed.error };
   const kept = parsed.items.filter((i) => present.includes(i.book));
   if (kept.length === 0)
@@ -339,12 +426,25 @@ export function describeRangeError(error: RangeError, t: RangeStrings): string {
   }
 }
 
+/** PTXprint's help for a reference, with the project's separators in its example and named after it */
+export function rangeHelp(t: RangeStrings, seps: RefSeps): string {
+  return fill(t('rangeErr_help'), {
+    example: `Matthew 5${seps.cv}3${seps.range}7${seps.cv}29`,
+    cv: seps.cv,
+    range: seps.range,
+  });
+}
+
 /** The whole message: the error, PTXprint's help for it, then the fix (what the alert shows) */
-export function rangeAlertMessage(error: RangeError, t: RangeStrings): string {
+export function rangeAlertMessage(
+  error: RangeError,
+  t: RangeStrings,
+  seps: RefSeps = PTX_SEPS,
+): string {
   const head = describeRangeError(error, t);
   if (error.kind === 'chapterOnly') return `${head}\n\n${t('rangeErr_chapterOnlyFix')}`;
   if (error.kind === 'notInProject') return `${head}\n\n${t('rangeErr_fix')}`;
-  return `${head}\n\n${t('rangeErr_help')}\n\n${t('rangeErr_fix')}`;
+  return `${head}\n\n${rangeHelp(t, seps)}\n\n${t('rangeErr_fix')}`;
 }
 
 /** The live line's error: the error and its fix at once, without the help */

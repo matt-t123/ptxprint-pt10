@@ -139,9 +139,6 @@ def build_ptxprint(src, out):
     xsrc = os.path.join(src, "xetex")
     copytree(os.path.join(xsrc, "bin", "win32_x86_64"), os.path.join(out, "xetex", "bin", "win32_x86_64"), set())
     copytree(os.path.join(xsrc, "texmf-dist"), os.path.join(out, "xetex", "texmf-dist"), set())
-    # Import scripture's "Install BSB" (the Berean Standard Bible, public domain): PTXprint's own resource
-    os.makedirs(os.path.join(out, "resources"), exist_ok=True)
-    shutil.copy2(os.path.join(src, "resources", "bsb.zip"), os.path.join(out, "resources", "bsb.zip"))
     for f in ("README.md", "LICENSE", "LICENSE.txt", "INSTALL.txt"):
         if os.path.exists(os.path.join(src, f)):
             shutil.copy2(os.path.join(src, f), os.path.join(out, f))

@@ -1,18 +1,15 @@
 """Moving settings and projects between configurations and projects (Configuration "..." menu):
 Import settings into another configuration or project, or out to a folder, Copy configuration to other
-projects, and Import scripture (PTXprint's own routines on private copies; the bridge then copies back
-only what changed). Commands: listProjectConfigs, listPtxprintProjects, importSettingsInto,
-exportSettingsFolder, copyConfig, importScripture.
+projects (PTXprint's own routines on private copies; the bridge then copies back only what changed).
+Commands: listProjectConfigs, listAllowedProjects, importSettingsInto, exportSettingsFolder, copyConfig.
 
 What gets written, and where (every write needs `confirmed: true`, set only after the dialog named the
 projects):
 - a configuration's folder (shared/ptxprint/<name>/) in the project the user chose, by the same
   all-or-nothing copy as Save (ptx_bridge.copy_back); nothing else in any project;
 - exportSettingsFolder: files into a new or empty folder outside every Paratext project;
-- importScripture: a new project folder in <projects>/_PTXprint/, as PTXprint does.
 A test run's short list of allowed projects (ptx_bridge.test_projects) limits which projects are used.
 """
-import datetime
 import json
 import os
 import re
@@ -20,34 +17,15 @@ import secrets
 import shutil
 import subprocess
 import sys
-import time
 import zipfile
 
 sys.dont_write_bytecode = True
 
-if __name__ == "__main__":      # the child that unpacks an imported bundle (see unpack_in_child)
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import ptx_apply  # noqa: F401  (handles --ptx-dir and makes PTXprint importable headless)
-
 import ptx_bridge as pb  # noqa: E402
 
-PTX_FOLDER = "_PTXprint"      # PTXprint's folder for projects only it uses (inside the Paratext projects folder)
-README = ("This folder contains (downloaded) resource projects for PTXprint. These projects\n"
-          "are NOT visible in Paratext, but appear in purple in the list of selectable projects \n"
-          "in PTXprint. You may safely delete any projects in here that are no longer required. \n"
-          "Note that this folder is NOT included in Paratext's Send/Recv operation, so if you \n"
-          "have carefully crafted PTXprint settings [in the 'shared' subfolder], you will need \n"
-          "to back these up yourself.\n")
 ACTION_TIMEOUT = 5 * 60
 MAX_TARGETS = 100
-MAX_BUNDLE_BYTES = 200 * 1024 * 1024          # the .zip itself
-MAX_BUNDLE_EXPANDED = 600 * 1024 * 1024       # everything in it, once unpacked (declared sizes)
-MAX_BUNDLE_ENTRIES = 5000
-UNPACK_TIMEOUT = 5 * 60
-STAGING_PREFIX = ".import-"                   # an import is unpacked here, then renamed into place
-STAGING_STALE_SECS = 60 * 60
 MAX_EXPORT_BYTES = 300 * 1024 * 1024
-PROJECT_NAME = re.compile(r"^[A-Za-z0-9()_-]{1,40}$")      # a new project's name (PTXprint: no spaces or special characters)
 # Import settings' categories: those of the unsaved-changes import, and those that bring in files too
 FILE_CATEGORIES = ("c_impStyles", "c_impPictures", "c_oth_Cover", "c_oth_FrontMatter", "c_oth_customScript",
                    "c_oth_OverwriteFrtMatter")
@@ -67,13 +45,12 @@ def plain_name(name, what="project"):
 
 
 def project_roots(pdir):
-    """The folders other projects are in: beside this one, and PTXprint's own _PTXprint folder."""
-    parent = os.path.dirname(pdir)
-    return [parent, os.path.join(parent, PTX_FOLDER)]
+    """The folders other projects are in: beside this one."""
+    return [os.path.dirname(pdir)]
 
 
 def find_project(pdir, name):
-    """The folder of the project called `name`, beside the project at `pdir` (or in _PTXprint)."""
+    """The folder of the project called `name`, beside the project at `pdir`."""
     name = plain_name(name)
     pb.check_test_project(name)
     for base in project_roots(pdir):
@@ -85,9 +62,7 @@ def find_project(pdir, name):
 
 def require_editable(pdir):
     """Writes go only into projects Paratext lets the user change: a published resource project
-    (Settings.xml `<Editable>F</Editable>`) is refused. PTXprint's own _PTXprint projects are always fine."""
-    if os.path.basename(os.path.dirname(pdir)) == PTX_FOLDER:
-        return
+    (Settings.xml `<Editable>F</Editable>`) is refused."""
     try:
         with open(os.path.join(pdir, "Settings.xml"), encoding="utf-8-sig", errors="ignore") as f:
             m = re.search(r"<Editable>\s*(.*?)\s*</Editable>", f.read(), re.S)
@@ -126,15 +101,6 @@ def has_password(folder):
     return bool(pb.cfg_get(pb.read_cfg(os.path.join(folder, "ptxprint.cfg")), "config", "pwd", ""))
 
 
-def full_name(pdir):
-    try:
-        with open(os.path.join(pdir, "Settings.xml"), encoding="utf-8-sig", errors="ignore") as f:
-            m = re.search(r"<FullName>(.*?)</FullName>", f.read(), re.S)
-    except OSError:
-        return ""
-    return m.group(1).strip() if m else ""
-
-
 # ---------------------------------------------------------------- listings (read only)
 
 def cmd_list_project_configs(req):
@@ -146,18 +112,10 @@ def cmd_list_project_configs(req):
             "configs": [{"name": n, "locked": has_password(f)} for n, f in saved_configs(folder).items()]}
 
 
-def cmd_list_ptxprint_projects(req):
-    """listPtxprintProjects: the projects only PTXprint uses (in _PTXprint beside the Paratext projects)."""
-    pdir, _ = pb.resolve_project(req)
-    base = project_roots(pdir)[1]
-    allowed = pb.test_projects()
-    out = []
-    for d in sorted(os.listdir(base), key=str.lower) if os.path.isdir(base) else []:
-        p = os.path.join(base, d)
-        if (os.path.isdir(p) and not pb.is_link(p) and pb.is_paratext_project(p) and not d.startswith(".")
-                and (allowed is None or d.lower() in allowed)):
-            out.append({"name": d, "fullName": full_name(p)})
-    return {"projects": out, "allowed": allowed}
+def cmd_list_allowed_projects(req):
+    """listAllowedProjects: the test run's short list of projects (None for a normal run)."""
+    pb.resolve_project(req)
+    return {"projects": [], "allowed": pb.test_projects()}
 
 
 # ---------------------------------------------------------------- private copies and the child
@@ -484,173 +442,9 @@ def cmd_copy_config(req):
     return {"config": config, "copied": copied, "skipped": skipped, "ifExists": mode}
 
 
-# ---------------------------------------------------------------- Import scripture
-
-def settings_xml(name, guid):
-    return ('<?xml version="1.0" encoding="utf-8"?>\n<ScriptureText>\n'
-            f"  <Name>{name}</Name>\n  <FullName>{name}</FullName>\n  <Encoding>65001</Encoding>\n"
-            f"  <Guid>{guid}</Guid>\n  <Editable>F</Editable>\n  <StyleSheet>usfm.sty</StyleSheet>\n"
-            f'  <Naming PrePart="" PostPart="{name}.USFM" BookNameForm="41MAT" />\n</ScriptureText>\n')
-
-
-def bundle_path(raw):
-    text = pb.unquote_target(raw) if isinstance(raw, str) else ""
-    if not text:
-        raise pb.BridgeError("Type where the .zip file is.")
-    if not re.match(r"^[A-Za-z]:[\\/]", text) or text.startswith(("\\\\", "//")):
-        raise pb.BridgeError("Type a full path that starts with a drive letter, such as C:\\.")
-    if pb.is_network_drive(text):
-        raise pb.BridgeError("PTXprint can't read a bundle from a network folder here: copy the file to this "
-                             "computer first.")
-    if not os.path.isfile(text):
-        raise pb.BridgeError(f"There is no file at that path: {text}")
-    if not text.lower().endswith(".zip"):
-        raise pb.BridgeError("Choose a Scripture text bundle (a .zip file).")
-    if os.path.getsize(text) > MAX_BUNDLE_BYTES:
-        raise pb.BridgeError("That file is too large to import.")
-    return os.path.realpath(text)
-
-
-def check_bundle(zip_path):
-    """Refuses a bundle that is too big once unpacked, has too many files, or has a name that leaves the
-    project folder (absolute, drive, `..`) or is a symbolic link; nothing has been written yet."""
-    faulty = "Faulty Scripture Text Bundle. Check if you have selected a valid scripture text bundle (ZIP) file."
-    try:
-        with zipfile.ZipFile(zip_path) as zf:
-            infos = zf.infolist()
-    except (zipfile.BadZipFile, OSError, ValueError, NotImplementedError):
-        raise pb.BridgeError(faulty)
-    if len(infos) > MAX_BUNDLE_ENTRIES:
-        raise pb.BridgeError(f"That bundle has too many files (over {MAX_BUNDLE_ENTRIES}), so nothing was imported.")
-    total = 0
-    for info in infos:
-        name = info.filename.replace("\\", "/")
-        if name.startswith("/") or re.match(r"^[A-Za-z]:", name) or any(p == ".." for p in name.split("/")):
-            raise pb.BridgeError("The bundle has a file name that goes outside the project folder, so nothing "
-                                 "was imported.")
-        if (info.external_attr >> 16) & 0o170000 == 0o120000:
-            raise pb.BridgeError("The bundle contains a shortcut (symbolic link), so nothing was imported.")
-        total += info.file_size
-    if total > MAX_BUNDLE_EXPANDED:
-        raise pb.BridgeError("That bundle is too large once unpacked (over 600 MB), so nothing was imported.")
-
-
-def sweep_staging(base):
-    """Removes the staging folders of imports that were stopped, once they are an hour old."""
-    for d in os.listdir(base):
-        p = os.path.join(base, d)
-        try:
-            if d.startswith(STAGING_PREFIX) and time.time() - os.path.getmtime(p) > STAGING_STALE_SECS:
-                shutil.rmtree(p, ignore_errors=True)
-        except OSError:
-            pass
-
-
-def unpack_in_child(req, zip_path, name, staging):
-    """PTXprint's UnpackBundle in a child process (this file as __main__) with a time limit, so a bundle
-    that takes too long is stopped, and Stop (which ends the bridge) ends it too."""
-    wd = pb.resolve_workdir(req)
-    state = pb.state_dirs(wd)
-    pb.prepare_engine()
-    cmd = [sys.executable, "-I", "-X", "utf8", os.path.abspath(__file__)]
-    if pb.headless.PTX_DIR != pb.headless.DEFAULT_PTX_DIR:
-        cmd += ["--ptx-dir", pb.headless.PTX_DIR]
-    data = (json.dumps({"zip": zip_path, "name": name, "base": staging}) + "\n").encode("utf-8")
-    try:
-        output = pb.run_save_child(cmd, state["tmp"], pb.child_env(state), data, UNPACK_TIMEOUT)
-    except subprocess.TimeoutExpired:
-        raise pb.BridgeError("Importing took too long and was stopped; nothing was added.")
-    res = pb.child_result(output.decode("utf-8", errors="replace"))
-    if not res:
-        raise pb.BridgeError("PTXprint could not import that bundle.", pb.tail(output.decode("utf-8", errors="replace")))
-    return res
-
-
-def unpack_main():
-    req = json.loads(sys.stdin.readline())
-    from ptxprint.dbl import UnpackBundle
-    try:
-        res = {"ok": True, "unpacked": bool(UnpackBundle(req["zip"], req["name"], req["base"]))}
-    except (zipfile.BadZipFile, KeyError, ValueError, OSError, AttributeError, TypeError) as e:
-        res = {"ok": False, "faulty": type(e).__name__}
-    sys.stdout.write("\n" + json.dumps(res) + "\n")
-    sys.stdout.flush()
-
-
-def cmd_import_scripture(req):
-    """importScripture {mode: "bsb" | "bundle", file?, name?, confirmed}: PTXprint's Import scripture
-    (gtkview.py onInstallBSBclicked / onImportProject, dbl.py UnpackBundle): a new project in
-    <projects>/_PTXprint/<name>. Nothing existing is touched; a failed import removes the folder it made."""
-    pdir, _ = pb.resolve_project(req)
-    need_confirmed(req, "Importing Scripture")
-    mode = req.get("mode")
-    if mode == "bsb":
-        name, zip_path = "BSB", None
-    elif mode == "bundle":
-        name = req.get("name")
-        zip_path = bundle_path(req.get("file"))
-        if not isinstance(name, str) or not name.strip():
-            raise pb.BridgeError("Assign a name for the project.")
-        name = name.strip()
-        if not PROJECT_NAME.match(name):
-            raise pb.BridgeError("Use a new name without spaces or special characters.")
-    else:
-        raise pb.BridgeError("Choose Install BSB, or a Scripture text bundle to import.")
-    pb.check_test_project(name)
-    roots = project_roots(pdir)
-    for base in roots:
-        if os.path.isdir(os.path.join(base, name)):
-            raise pb.BridgeError(f"There is already a project called “{name}”. Use a new name.")
-    base = roots[1]
-    if mode == "bsb":
-        zip_path = os.path.join(pb.headless.PTX_DIR, "resources", "bsb.zip")
-        if not os.path.isfile(zip_path):
-            raise pb.BridgeError("The Berean Standard Bible is not part of this PTXprint engine, so it can't be "
-                                 "installed here.")
-    faulty = ("Faulty Scripture Text Bundle. Check if you have selected a valid scripture text bundle (ZIP) "
-              "file.")
-    check_bundle(zip_path)
-    made_base = not os.path.isdir(base)
-    made = os.path.join(base, name)
-    staging = os.path.join(base, f"{STAGING_PREFIX}{secrets.token_hex(6)}")
-    try:
-        os.makedirs(base, exist_ok=True)
-        sweep_staging(base)
-        readme = os.path.join(base, "ReadMe.txt")
-        if not os.path.isfile(readme):
-            with open(readme, "w", encoding="utf-8", newline="\n") as f:
-                f.write(README)
-        os.makedirs(staging)
-        res = unpack_in_child(req, zip_path, name, staging)
-        if not res.get("ok"):
-            raise pb.BridgeError(faulty + (f" ({res['faulty']})." if res.get("faulty") else ""))
-        built = os.path.join(staging, name)
-        if not res.get("unpacked") or not os.path.isdir(built):
-            raise pb.BridgeError(faulty)
-        if not os.path.isfile(os.path.join(built, "Settings.xml")):
-            with open(os.path.join(built, "Settings.xml"), "w", encoding="utf-8", newline="\n") as f:
-                f.write(settings_xml(name, secrets.token_hex(16)))
-        if not pb.book_files(built):
-            raise pb.BridgeError(faulty)
-        if os.path.exists(made):
-            raise pb.BridgeError(f"There is already a project called “{name}”. Use a new name.")
-        os.rename(built, made)      # the project appears whole or not at all
-    except BaseException:
-        shutil.rmtree(made, ignore_errors=True)
-        if made_base:
-            shutil.rmtree(base, ignore_errors=True)
-        raise
-    finally:
-        shutil.rmtree(staging, ignore_errors=True)
-    return {"project": name, "path": made, "fullName": full_name(made), "installedBsb": mode == "bsb"}
-
-
 ACTIONS = {"copy": act_copy}
-COMMANDS = {"listProjectConfigs": cmd_list_project_configs, "listPtxprintProjects": cmd_list_ptxprint_projects,
+COMMANDS = {"listProjectConfigs": cmd_list_project_configs, "listAllowedProjects": cmd_list_allowed_projects,
             "importSettingsInto": cmd_import_settings_into, "exportSettingsFolder": cmd_export_settings_folder,
-            "copyConfig": cmd_copy_config, "importScripture": cmd_import_scripture}
-JOB_COMMANDS = {"importSettingsInto", "copyConfig", "importScripture"}
+            "copyConfig": cmd_copy_config}
+JOB_COMMANDS = {"importSettingsInto", "copyConfig"}
 
-
-if __name__ == "__main__":
-    unpack_main()
