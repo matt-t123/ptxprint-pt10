@@ -5,8 +5,7 @@
 >
 > **Look of the settings area:** each setting group is a bordered card (`rounded-md border p-3`) with a bold
 > sentence-case heading (`text-sm font-semibold`), using platform-bible-react's theme tokens only; expanders (TeXpert, Complex
-> scripts) use the same card with the heading as the summary. Search for settings is a compact button (`#ptx-search-open`) at the right end of the View level / Configuration row that expands in place to a `w-44` box (`#ptx-search`). Lock and Unlock work (chunk 6;
-> the "drawn but inert" wording below is superseded). Focus returns to the control that opened a dialog (`use-return-focus.ts`).
+> scripts) use the same card with the heading as the summary. Search for settings is a compact button (`#ptx-search-open`) at the right end of the View level / Configuration row that expands in place to a `w-44` box (`#ptx-search`). Lock and Unlock work (the "drawn but inert" wording below is superseded). Focus returns to the control that opened a dialog (`use-return-focus.ts`).
 
 Paratext 10 extension `ptxprintPt10` (publisher `sil`). It drives the bundled PTXprint engine in
 `engine/` through the JSON-lines bridge in [bridge-contract.md](bridge-contract.md); it does no
