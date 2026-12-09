@@ -94,6 +94,19 @@ export function buildSearchIndex(
 }
 
 /** What was typed, trimmed and lower-cased; shorter than two letters lists nothing */
+/**
+ * Whether a key press opens the search box: Ctrl+F (Cmd+F), and not while a dialog is open (the box
+ * is behind it, out of reach).
+ */
+export function opensSearch(
+  event: { key: string; ctrlKey: boolean; metaKey: boolean; shiftKey: boolean; altKey: boolean },
+  dialogOpen: boolean,
+): boolean {
+  if (dialogOpen) return false;
+  if (!(event.ctrlKey || event.metaKey) || event.shiftKey || event.altKey) return false;
+  return event.key.toLowerCase() === 'f';
+}
+
 export function searchWord(typed: string): string {
   return typed.trim().toLowerCase();
 }

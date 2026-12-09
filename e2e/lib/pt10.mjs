@@ -516,6 +516,13 @@ export async function clickMenu(
   let rest = path;
   if (webView) {
     root = await webViewFrame(app, webView, { timeoutMs });
+    // A tooltip left from the pointer's last place (a radix popper) can cover the trigger
+    await app.page.mouse.move(2, 2);
+    await root
+      .locator('[data-radix-popper-content-wrapper]')
+      .first()
+      .waitFor({ state: 'detached', timeout: 3000 })
+      .catch(() => {});
     await root
       .getByRole('button', { name: trigger, exact: true })
       .first()

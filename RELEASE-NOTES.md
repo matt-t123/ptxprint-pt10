@@ -34,13 +34,14 @@ Known behaviours (as PTXprint):
   project's own localised book names are not read. PTXprint itself has no END, so `3-END` is read here as chapter 3 to the last
   chapter and `1:3-END` as verse 3 to the end of the chapter (verse 999 for PTXprint). Chapter 0 and verse 0 are accepted, as in
   PTXprint.
-- **Import settings from a PDF or ZIP never brings in a custom script** (PTXprint would run it on every Create PDF); the window
-  says so. A configuration of your own projects can still bring its script, as in PTXprint.
+- **Import settings and Copy configuration never bring in a custom script** from any source (PTXprint would run it on every
+  Create PDF); there is no Custom script tick box, and the window says so when a source had one.
 - **Copy configuration** copies the saved settings only (the confirmation says when you have unsaved changes), and refuses resource
   projects.
 
 Not built (by design, decisions): Printers tab, Cover wizard, Strong's index, Transcelerator questions, Show PDF,
-Language, Donate, preview page-fixing tools, Help-tab tools, Import scripture (and Install BSB), Bible modules, other export formats (RTF, USX), Paratext 9's Print….
+Language, Donate, preview page-fixing tools, Help-tab tools, Import scripture (and Install BSB), Bible modules, other export formats (RTF, USX), Paratext 9's Print…, and six small PTXprint settings the design leaves out of the dialog (the APM decides later): Lines per page
+read-out, Only use English links, Disable all internet use, Test recording, Run tutorial, Layout only. (Unbalanced lines (max) is built.)
 Diglot and polyglot configurations are listed but refused (they need their partner project). Windows x64 only. Book names are English.
 
 Unverified (no way to check on this machine):

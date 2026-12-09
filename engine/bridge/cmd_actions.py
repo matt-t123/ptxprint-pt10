@@ -820,32 +820,35 @@ def act_import(view, args):
             zf = UnzipDir(os.path.dirname(path) if kind == "cfg" else path)
     except (BadZipFile, TypeError, ValueError, OSError) as e:
         return {"ok": False, "error": f"No PTXprint settings could be read from {os.path.basename(path)} ({e})."}
+    cats.discard("c_oth_customScript")      # there is no such choice: a custom script never comes in
     for c in IMPORT_CATEGORIES + ("c_oth_Cover", "c_oth_FrontMatter", "c_oth_customScript", "c_impStyles",
                                   "c_impPictures", "c_oth_OverwriteFrtMatter"):
         view.set(c, c in cats, skipmissing=True)
     before = view.createConfig()
     vars_before = {k: view.getvar(k) for k in view.allvars()}
-    # A custom script (a Python file or a program that PTXprint runs on every Create PDF) never comes in
-    # from a PDF or ZIP someone else made: its settings keep this configuration's own values and the
-    # script file and the modules beside it are not copied
-    script_blocked = kind in ("pdf", "zip") and ("c_impEverything" in cats or "c_oth_customScript" in cats)
-    if kind in ("pdf", "zip"):
-        view._importScriptFiles = lambda *a, **k: None
-        localise = view.localiseConfig
+    # A custom script (a Python file or a program that PTXprint runs on every Create PDF) never comes in,
+    # from any source (a PDF, a ZIP, another project or another configuration): its settings keep this
+    # configuration's own values and the script file and the modules beside it are not copied
+    script_blocked = []
+    view._importScriptFiles = lambda *a, **k: None
+    localise = view.localiseConfig
 
-        def keep_own_script(config, *a, **k):
-            for opt in SCRIPT_OPTIONS:
-                if before.has_option("project", opt):
-                    if not config.has_section("project"):
-                        config.add_section("project")
-                    config.set("project", opt, before.get("project", opt))
-                elif config.has_section("project"):
-                    config.remove_option("project", opt)
-            return localise(config, *a, **k)
-        view.localiseConfig = keep_own_script
+    def keep_own_script(config, *a, **k):
+        if config.has_option("project", "processscript") and config.get("project", "processscript").strip().lower() in (
+                "true", "1", "yes", "on"):
+            script_blocked.append(True)
+        for opt in SCRIPT_OPTIONS:
+            if before.has_option("project", opt):
+                if not config.has_section("project"):
+                    config.add_section("project")
+                config.set("project", opt, before.get("project", opt))
+            elif config.has_section("project"):
+                config.remove_option("project", opt)
+        return localise(config, *a, **k)
+    view.localiseConfig = keep_own_script
     view.importConfig(zf, prefix=prefix, tgtPrj=view.project, tgtCfg=view.cfgid)
     if args.get("write"):       # importSettingsInto: PTXprint has saved the copy's configuration; the bridge copies it back
-        return {"ok": True, "scriptNotImported": script_blocked}
+        return {"ok": True, "scriptNotImported": bool(script_blocked)}
     after = view.createConfig()
     settings = {}
     for sec in after.sections():
@@ -855,7 +858,7 @@ def act_import(view, args):
             v = after.get(sec, opt)
             if before.get(sec, opt, fallback=None) != v:
                 settings[f"{sec}/{opt}"] = v
-    res = {"ok": True, "settings": settings, "scriptNotImported": script_blocked}
+    res = {"ok": True, "settings": settings, "scriptNotImported": bool(script_blocked)}
     font = settings.pop("document/fontregular", None)
     if font:
         res["fontFamily"] = font.split("|")[0].strip()

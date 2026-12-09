@@ -27,8 +27,7 @@ ACTION_TIMEOUT = 5 * 60
 MAX_TARGETS = 100
 MAX_EXPORT_BYTES = 300 * 1024 * 1024
 # Import settings' categories: those of the unsaved-changes import, and those that bring in files too
-FILE_CATEGORIES = ("c_impStyles", "c_impPictures", "c_oth_Cover", "c_oth_FrontMatter", "c_oth_customScript",
-                   "c_oth_OverwriteFrtMatter")
+FILE_CATEGORIES = ("c_impStyles", "c_impPictures", "c_oth_Cover", "c_oth_FrontMatter", "c_oth_OverwriteFrtMatter")
 COPY_MODES = {"noReplace": None, "merge": 1, "overwrite": 0}      # PTXprint's applyConfig action
 
 
@@ -359,15 +358,48 @@ def cmd_export_settings_folder(req):
 
 # ---------------------------------------------------------------- Copy configuration to other projects
 
+def keep_own_script(path, own):
+    """A copied configuration never brings a custom script: the script settings of the configuration in
+    the target are put back as they were (or removed when it had none)."""
+    if not os.path.isfile(path):
+        return
+    pb.set_cfg_values(path, {("project", o): v for o, v in own.items() if v is not None})
+    gone = [o for o, v in own.items() if v is None]
+    if not gone:
+        return
+    with open(path, encoding="utf-8", newline="") as f:
+        lines = f.read().splitlines(True)
+    out, section, skipping = [], None, False
+    for line in lines:
+        if skipping and line[:1] in (" ", "	"):
+            continue
+        skipping = False
+        m = re.match(r"^\[(.+)\]\s*$", line)
+        if m:
+            section = m.group(1)
+        else:
+            km = re.match(r"^([^=\s][^=]*?)\s*=", line)
+            if km and section == "project" and km.group(1) in gone:
+                skipping = True
+                continue
+        out.append(line)
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write("".join(out))
+
+
 def act_copy(view, args):
     """PTXprint's copy (gtkview.py onChooseTargetProjectsClicked): view.applyConfig into each target."""
+    from cmd_actions import SCRIPT_OPTIONS
     cfg = view.cfgid
     done = []
     for name in args["targets"]:
         p = view.prjTree.findProject(name)
         if p is None:
             return {"ok": False, "error": f"PTXprint could not find the project {name}."}
+        target = os.path.join(str(p.path), "shared", "ptxprint", cfg, "ptxprint.cfg")
+        own = {o: v for o in SCRIPT_OPTIONS for v in [pb.cfg_get(pb.read_cfg(target), "project", o)]}
         view.applyConfig(cfg, cfg, action=args["action"], newprj=p, skipvars=bool(args["skipVars"]))
+        keep_own_script(target, own)
         done.append(name)
     return {"ok": True, "done": done}
 

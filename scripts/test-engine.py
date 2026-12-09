@@ -3935,6 +3935,40 @@ def transfer_checks(check, pb):
           f"into {h1.get('error') or h1.get('scriptNotImported')}; cfg {own_script}; files {script_files}; "
           f"draft {h2.get('error') or h2.get('scriptNotImported')}")
 
+    # g13c: a custom script never comes in from another configuration or by Copy configuration either:
+    # a saved configuration that has the script on is imported (into a new configuration and as unsaved
+    # changes) and copied to another project; no copy has the script on or names a script file
+    shutil.copytree(os.path.join(src, "shared", "ptxprint", "Booklet"), os.path.join(src, "shared", "ptxprint", "ScriptSrc"))
+    pb.set_cfg_values(os.path.join(src, "shared", "ptxprint", "ScriptSrc", "ptxprint.cfg"),
+                      {("project", "processscript"): "True", ("project", "selectscript"): "${prjdir}/evil.py",
+                       ("project", "when2processscript"): "after"})
+    o1 = bridge({"command": "importSettingsInto", **base, "source": {"config": "ScriptSrc"},
+                 "categories": ["c_impEverything"], "target": {"config": "FromScriptSrc"}, "confirmed": True})
+    o2 = bridge({"command": "importSettings", **base, "config": "Default", "source": {"config": "ScriptSrc"},
+                 "categories": ["c_impEverything"]})
+    o3 = bridge({"command": "importSettingsInto", **base, "source": {"config": "ScriptSrc"},
+                 "categories": ["c_oth_customScript"], "target": {"config": "FromScriptSrc"}, "confirmed": True})
+    o4 = bridge({"command": "copyConfig", **base, "config": "ScriptSrc", "targets": ["TGTA"], "ifExists": "noReplace",
+                 "keepVariables": True, "confirmed": True})
+    copied = [cfg(tgt, "ScriptSrc", ("project", k)) for k in ("processscript", "selectscript", "when2processscript")]
+    imported = [cfg(src, "FromScriptSrc", ("project", k)) for k in ("processscript", "selectscript")]
+    check("g13c", "importSettingsInto, importSettings and copyConfig from a configuration whose custom script is on: "
+                  "the other settings come across, the script's settings stay off or unset in the new configuration, "
+                  "the result says the script was not imported, and the Custom script category is refused",
+          o1.get("ok") and o1.get("scriptNotImported") is True and cfg(src, "FromScriptSrc") == A4
+          and imported[0] in (None, "False", "false") and not imported[1]
+          and o2.get("ok") and o2.get("scriptNotImported") is True
+          and "project/processscript" not in (o2.get("settings") or {})
+          and "project/selectscript" not in (o2.get("settings") or {})
+          and o3.get("ok") is False
+          and o4.get("ok") and cfg(tgt, "ScriptSrc") == A4
+          and copied[0] in (None, "False", "false") and not copied[1] and copied[2] is None,
+          f"into {o1.get('error') or o1.get('scriptNotImported')}; cfg {imported}; draft {o2.get('error') or o2.get('scriptNotImported')}; "
+          f"category {o3.get('error')!r}; copy {o4.get('error') or copied}")
+    for proj in (src, tgt):
+        for name in ("ScriptSrc", "FromScriptSrc"):
+            shutil.rmtree(os.path.join(proj, "shared", "ptxprint", name), ignore_errors=True)
+
     # g14: Import settings out to a folder
     out = os.path.join(t, "exported")
     ex_req = {"command": "exportSettingsFolder", **base, "source": {"config": "Booklet"}, "folder": out, "confirmed": True}

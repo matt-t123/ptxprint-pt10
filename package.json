@@ -26,7 +26,7 @@
     "lint-fix:scripts": "npm run format && npm run lint:scripts",
     "bump-versions": "ts-node ./lib/bump-versions.ts",
     "typecheck": "tsc -p tsconfig.json",
-    "test": "node --test test/bridge-runner.test.mjs test/run-tracker.test.mjs test/panel-model.test.mjs test/placement.test.mjs test/views-model.test.mjs test/export-picker.test.mjs test/range-model.test.mjs test/footer-model.test.mjs test/extract-views.test.mjs test/foundation.test.mjs test/files-model.test.mjs test/pictures-model.test.mjs test/styles-model.test.mjs test/actions-model.test.mjs test/dialog-frame.test.mjs test/config-menu-model.test.mjs test/lock-model.test.mjs test/settings-search-model.test.mjs test/message-model.test.mjs test/transfer-model.test.mjs",
+    "test": "node --test test/bridge-runner.test.mjs test/run-tracker.test.mjs test/panel-model.test.mjs test/placement.test.mjs test/views-model.test.mjs test/export-picker.test.mjs test/range-model.test.mjs test/footer-model.test.mjs test/extract-views.test.mjs test/foundation.test.mjs test/files-model.test.mjs test/pictures-model.test.mjs test/styles-model.test.mjs test/actions-model.test.mjs test/dialog-frame.test.mjs test/config-menu-model.test.mjs test/lock-model.test.mjs test/settings-search-model.test.mjs test/message-model.test.mjs test/transfer-model.test.mjs test/saved-note-model.test.mjs",
     "sideload": "node ./scripts/sideload.mjs",
     "test:real-engine": "node --test test/real-engine.test.mjs"
   },

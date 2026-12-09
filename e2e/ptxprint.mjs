@@ -1205,6 +1205,14 @@ async function stepResetDelete(app, panel) {
       Number(await sizeBox.inputValue()) === Number(tempSize),
     `(s3) Save as made ${EXTRA_CONFIG} (Base font size ${tempSize}): ${extraCfg} there=${existsSync(extraCfg)}`,
   );
+  // Dismiss removes the saved notice and puts the keyboard focus on the name box
+  await panel.locator('#ptx-config-saved-dismiss').click();
+  await sleep(300);
+  check(
+    (await panel.locator('#ptx-config-saved').count()) === 0 &&
+      (await nameBox.evaluate((el) => el === document.activeElement)),
+    '(s3) Dismiss removes the saved notice and returns focus to the name box',
+  );
 
   // The same name again (any case), without Replace: nothing is saved, and it says so
   await chooseConfigMenu(panel, 'saveAs');
@@ -2226,6 +2234,18 @@ async function stepSearch(app, panel) {
     (await panel.locator('#ptx-search-open').count()) === 1,
     '(s10) a click away while the search box is empty collapses it',
   );
+  // Ctrl+F while a dialog is open does not open the search behind it
+  await openSeveralBooks(panel);
+  await panel.locator('body').press('Control+f');
+  await sleep(500);
+  const openedBehind =
+    (await box.count()) > 0 || (await panel.locator('#ptx-search-open').count()) === 0;
+  await panel.locator('#ptx-books-cancel').click();
+  await panel.locator('#ptx-books-dialog').waitFor({ state: 'detached', timeout: 10_000 });
+  check(
+    !openedBehind && (await panel.locator('#ptx-search-open').count()) === 1,
+    `(s10) Ctrl+F while the Select books window is open leaves the search closed (opened behind it: ${openedBehind})`,
+  );
 }
 
 /** The Quick run box is ticked */
@@ -2627,18 +2647,18 @@ async function stepTransfer(app, panel) {
   await panel.locator('#ptx-import-all').click();
   const groups = await panel.locator('#ptx-import-opts label').allInnerTexts();
   const off = [];
-  for (const id of ['styles', 'pictures', 'frt', 'cover', 'front', 'script'])
+  for (const id of ['styles', 'pictures', 'frt', 'cover', 'front'])
     if (await isOff(panel, `#ptx-import-${id}`)) off.push(id);
   const layoutOn = !(await isOff(panel, '#ptx-import-layout'));
   const layoutTip = await panel.locator('label[for="ptx-import-layout"]').evaluate((el) => el.parentElement?.title ?? '');
   const reasonNone = await textOf(panel, '#ptx-import-why');  // a source or a group is still to choose
   check(
-    groups.length === 17 && groups[0].trim() === 'Layout' && groups[16].trim() === 'Finishing settings' &&
-      off.join() === 'styles,pictures,frt,cover,front,script' && layoutOn &&
+    groups.length === 16 && groups[0].trim() === 'Layout' && groups[15].trim() === 'Finishing settings' &&
+      off.join() === 'styles,pictures,frt,cover,front' && layoutOn &&
       layoutTip === 'Import page size, margins, columns, line spacing and related settings.' &&
       reasonNone !== '' &&
       (await isOff(panel, '#ptx-import-ok')),
-    `(s12) What to import: ${groups.length} groups (${groups[0]?.trim()} … ${groups[16]?.trim()}), file groups off for the open configuration [${off}], Layout's tooltip ok=${layoutTip.length > 0}, reason "${reasonNone}"`,
+    `(s12) What to import: ${groups.length} groups (${groups[0]?.trim()} … ${groups[15]?.trim()}), file groups off for the open configuration [${off}], Layout's tooltip ok=${layoutTip.length > 0}, reason "${reasonNone}"`,
   );
   await panel.locator('#ptx-import-tgt-folder').click();
   const forcedAll = (await isChecked(panel, '#ptx-import-all')) && (await isOff(panel, '#ptx-import-all'));
@@ -2724,6 +2744,8 @@ try {
   check(true, 'extension activated (ptxprintPt10.open registered)');
   // A dialog left open by an earlier run comes back with the saved layout: close it first
   while (await pt.closeTab(app, DIALOG_TITLE).catch(() => false)) pt.log('closed a stale dialog');
+  // A tab of another extension left in the saved layout (its web view can cover the menus we click)
+  while (await pt.closeTab(app, 'Version history').catch(() => false)) pt.log('closed another extension tab');
 
   const { opened } = await pt.openProjectForViewing(app, PROJECT);
   const editor = `${PROJECT} (`;
@@ -3118,6 +3140,20 @@ try {
       savedDetail.includes('It keeps your choice in What to export, as PTXprint does.'),
     `(k) Save stored the book choice in ${BOOK_CHOICE_CONFIG}: ${stored}`,
   );
+  // The saved notice goes as soon as a setting changes
+  await showTab(panel, 'Layout');
+  const noticeSize = panel.locator('#ptx-set-s_fontsize');
+  const noticeSizeOrig = await noticeSize.inputValue();
+  const noticeBefore = await panel.locator('#ptx-config-saved').count();
+  await noticeSize.fill(Number(noticeSizeOrig) === 12 ? '11.5' : '12');
+  await sleep(500);
+  const noticeAfter = await panel.locator('#ptx-config-saved').count();
+  await noticeSize.fill(noticeSizeOrig);
+  await sleep(300);
+  check(
+    noticeBefore === 1 && noticeAfter === 0,
+    `(k) the saved notice clears when a setting changes (shown ${noticeBefore}, after the change ${noticeAfter})`,
+  );
 
   // (k) A Save that doesn't change What to export keeps the saved book choice: the picker is moved
   // back to the whole book under CONFIG, then E2EBookChoice is chosen again (picker untouched) and
@@ -3168,6 +3204,10 @@ try {
   removeRunConfig(bookChoiceDir);
   // Back to the configuration that is still there; Save cleared the font change, so pick it again
   await selectConfig(panel, CONFIG);
+  check(
+    (await panel.locator('#ptx-config-saved').count()) === 0,
+    '(k) the saved notice clears when another configuration is chosen',
+  );
   await selectFont(panel, FONT, FONT.split(' ')[0]);
 
   // (j) Several books…: PTXprint's Select books dialog (names, the code in the tooltip)
@@ -3331,14 +3371,18 @@ try {
     running.some((p) => p.name === 'xetex.exe'),
     `(d) XeTeX running under Paratext 10: ${runningNames}`,
   );
-  await pt.screenshot(app, 'ptxprint-06-stop-running');
+  // Read the bar and press Stop at once, before the screenshot: All books can fail in under a minute
+  // (an error in a book's USFM), and a slow screenshot let the run end first
   const progressWord = (
     await panel
       .locator('#ptx-progress-word')
-      .innerText()
+      .innerText({ timeout: 5000 })
       .catch(() => '')
   ).trim();
-  const progressBox = await panel.locator('#ptx-progress').boundingBox();
+  const progressBox = await panel
+    .locator('#ptx-progress')
+    .boundingBox({ timeout: 5000 })
+    .catch(() => null);
   const createBox = await panel.locator('#ptx-create-pdf').boundingBox();
   check(
     ['Processing…', 'Laying out…', 'Making PDF…', 'Finishing…'].includes(progressWord) &&
@@ -3348,6 +3392,7 @@ try {
     `(frame) progress shows a stage word above the footer: "${progressWord}"`,
   );
   await panel.locator('#ptx-stop').click();
+  await pt.screenshot(app, 'ptxprint-06-stop-running');
   await panel.getByText('Typesetting was stopped.').waitFor({ timeout: 60_000 });
   let survivors = running;
   const goneDeadline = Date.now() + 15_000;

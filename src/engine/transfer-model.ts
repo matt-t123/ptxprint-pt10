@@ -64,7 +64,7 @@ export type ImportOption = {
   files: boolean;
 };
 
-/** The 17 groups, in the design's order (PTXprint 3.1.11's dialog) */
+/** The 16 groups, in the design's order (PTXprint 3.1.11's dialog less Custom script, which never comes in) */
 export const IMPORT_OPTIONS: readonly ImportOption[] = [
   { id: 'layout', widget: 'c_impLayout', other: false, files: false },
   { id: 'fonts', widget: 'c_impFontsScript', other: false, files: false },
@@ -78,7 +78,6 @@ export const IMPORT_OPTIONS: readonly ImportOption[] = [
   { id: 'adv', widget: 'c_oth_Advanced', other: true, files: false },
   { id: 'cover', widget: 'c_oth_Cover', other: true, files: true },
   { id: 'front', widget: 'c_oth_FrontMatter', other: true, files: true },
-  { id: 'script', widget: 'c_oth_customScript', other: true, files: true },
   { id: 'decor', widget: 'c_oth_Decorate', other: true, files: false },
   { id: 'vars', widget: 'c_oth_Variables', other: true, files: false },
   { id: 'texpert', widget: 'c_oth_Texpert', other: true, files: false },

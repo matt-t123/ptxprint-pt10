@@ -143,7 +143,7 @@ test('groups that bring in files are off for the open configuration, and not sen
   };
   const plan = importPlan(form, ctx);
   const off = IMPORT_OPTIONS.filter((o) => optionOff(o, plan)).map((o) => o.id);
-  assert.deepEqual(off, ['styles', 'pictures', 'frt', 'cover', 'front', 'script']);
+  assert.deepEqual(off, ['styles', 'pictures', 'frt', 'cover', 'front']);
   assert.deepEqual(importCategoryList(form, plan), [
     'c_impLayout',
     'c_impOther',
@@ -159,8 +159,8 @@ test('groups that bring in files are off for the open configuration, and not sen
   ]);
 });
 
-test('the 17 groups are PTXprint\u2019s, with the design2019s labels and tooltips', () => {
-  assert.equal(IMPORT_OPTIONS.length, 17);
+test('the 16 groups are PTXprint\u2019s, with the design\u2019s labels and tooltips', () => {
+  assert.equal(IMPORT_OPTIONS.length, 16);
   const strings = JSON.parse(
     readFileSync(new URL('../contributions/localizedStrings.json', import.meta.url)),
   ).localizedStrings.en;
@@ -178,7 +178,6 @@ test('the 17 groups are PTXprint\u2019s, with the design2019s labels and tooltip
     'Advanced settings',
     'Cover settings',
     'Front +back matter',
-    'Custom script',
     'Borders + decorations',
     'Variables + meta data',
     'Texpert hacks',
@@ -187,6 +186,24 @@ test('the 17 groups are PTXprint\u2019s, with the design2019s labels and tooltip
   IMPORT_OPTIONS.forEach((o) =>
     assert.ok(strings[`%ptxprintPt10_importDlg_opt_${o.id}_tip%`], o.id),
   );
+});
+
+test('Import settings and Copy never offer or send a custom script', () => {
+  assert.ok(!IMPORT_OPTIONS.some((o) => /script/i.test(o.widget) && o.widget !== 'c_impFontsScript'));
+  const strings = JSON.parse(
+    readFileSync(new URL('../contributions/localizedStrings.json', import.meta.url)),
+  ).localizedStrings.en;
+  assert.deepEqual(
+    Object.keys(strings).filter((k) => /importDlg_opt_script/.test(k)),
+    [],
+  );
+  const form = { ...start(), everything: true };
+  const cats = importCategoryList(form, importPlan(form, ctx));
+  assert.ok(!cats.includes('c_oth_customScript'));
+  // the engine refuses the category and keeps the target's own script settings for every source
+  const bridge = readFileSync(new URL('../engine/bridge/cmd_transfer.py', import.meta.url), 'utf8');
+  assert.ok(!/FILE_CATEGORIES = \([^)]*customScript/.test(bridge));
+  assert.match(bridge, /keep_own_script\(target, own\)/);
 });
 
 test('the source as the bridge takes it', () => {

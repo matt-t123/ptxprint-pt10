@@ -50,7 +50,13 @@ import { PdfPreview } from './components/pdf-preview.component';
 import { PdfToolbar } from './components/pdf-toolbar.component';
 import { SettingControl } from './components/setting-control.component';
 import { dialogSchema } from './engine/dialog-schema-model';
-import { buildSearchIndex, chooseTarget, type SettingHit } from './engine/settings-search-model';
+import { savedNoteCleared } from './engine/saved-note-model';
+import {
+  buildSearchIndex,
+  chooseTarget,
+  opensSearch,
+  type SettingHit,
+} from './engine/settings-search-model';
 import { coverageWarning, groupFonts, needsFontChoice } from './engine/panel-model';
 import { PROGRESS_STEPS, type ProgressStep, progressStep } from './engine/progress-model';
 import { DEFAULT_SPLIT } from './engine/split-model';
@@ -357,8 +363,7 @@ globalThis.webViewComponent = function PtxprintWebView({
   // Ctrl+F while this dialog is open (Paratext 10 has no extension key binding)
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (!(event.ctrlKey || event.metaKey) || event.shiftKey || event.altKey) return;
-      if (event.key.toLowerCase() !== 'f') return;
+      if (!opensSearch(event, !!document.querySelector('[role="dialog"]'))) return;
       event.preventDefault();
       setSearchOpen(true);
       searchInput.current?.focus();
@@ -797,7 +802,7 @@ globalThis.webViewComponent = function PtxprintWebView({
   const isDirty = hasChanges(draft);
   // The saved notice stays until the user changes something or moves to another configuration
   useEffect(() => {
-    if (savedNote && (isDirty || typedNew || savedNote.name !== config.name))
+    if (savedNoteCleared(savedNote, { isDirty, typedNew, configName: config.name }))
       setSavedNote(undefined);
   }, [savedNote, isDirty, typedNew, config.name]);
   // What to export only stops Save when Save would store it
@@ -1503,7 +1508,11 @@ ${fill(t('configName_notesFrom'), { level: notesLevelLabel })}`
               id="ptx-config-saved-dismiss"
               variant="ghost"
               size="sm"
-              onClick={() => setSavedNote(undefined)}
+              onClick={() => {
+                setSavedNote(undefined);
+                // The button goes with the notice: keep the keyboard focus in the row
+                document.getElementById('ptx-config-name')?.focus();
+              }}
             >
               {t('dismiss')}
             </Button>

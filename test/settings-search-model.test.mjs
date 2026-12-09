@@ -8,6 +8,7 @@ import {
   chooseTarget,
   levelFor,
   moveActive,
+  opensSearch,
   searchIsOpen,
   searchSettings,
   shownFrom,
@@ -139,4 +140,22 @@ test('arrows stop at the ends of the list', () => {
 
 test('no more than 40 are listed', () => {
   assert.ok(find('se').length <= 40);
+});
+
+test('Ctrl+F opens the search, but not while a dialog is open', () => {
+  const key = (over = {}) => ({
+    key: 'f',
+    ctrlKey: true,
+    metaKey: false,
+    shiftKey: false,
+    altKey: false,
+    ...over,
+  });
+  assert.equal(opensSearch(key(), false), true);
+  assert.equal(opensSearch(key({ key: 'F' }), false), true);
+  assert.equal(opensSearch(key({ ctrlKey: false, metaKey: true }), false), true);
+  assert.equal(opensSearch(key(), true), false);
+  assert.equal(opensSearch(key({ ctrlKey: false }), false), false);
+  assert.equal(opensSearch(key({ shiftKey: true }), false), false);
+  assert.equal(opensSearch(key({ key: 'g' }), false), false);
 });

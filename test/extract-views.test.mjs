@@ -127,6 +127,36 @@ test('file choosers are path settings with a kind and the ptxprint.cfg key', noS
 });
 
 test(
+  'the six small settings the design leaves out are not built, and are not in the dialog',
+  noSchema,
+  () => {
+    // Lines per page (read-out) and Layout only (c_noupdate) have no ptxprint.cfg key: no schema entry at all
+    for (const id of ['c_useEngLinks', 'c_noInternet', 'c_testrecording', 'btn_runTutorial'])
+      assert.ok(
+        notBuilt.some((n) => n.id === id),
+        `${id} is under notBuilt`,
+      );
+    for (const id of [
+      'c_useEngLinks',
+      'c_noInternet',
+      'c_testrecording',
+      'btn_runTutorial',
+      'c_noupdate',
+      'l_linesOnPage',
+      'l_linesOnPageLabel',
+    ])
+      assert.ok(!byId.has(id), `${id} is not a setting in the dialog`);
+    // Unbalanced lines (max) IS built, so it is not one of the six
+    assert.ok(byId.has('s_bottomrag'));
+    const ui = readFileSync(
+      path.join(here, '..', 'contributions', 'localizedStrings.json'),
+      'utf8',
+    );
+    assert.ok(!/Layout only|Lines per page|English links|internet use|Test recording/i.test(ui));
+  },
+);
+
+test(
   "Strong's index, Cover wizard, Printers and custom scripts are not built, and say why",
   noSchema,
   () => {
@@ -143,7 +173,11 @@ test(
     assert.match(why('btn_selectScript'), /custom scripts never run/);
     // Custom scripts never run, and a Bible module would never be printed (What to export chooses)
     ['c_processScript', 'r_when2processScript'].forEach((id) => {
-      assert.equal(why(id), "Custom scripts don't run in Paratext 10 (they could run any program)", id);
+      assert.equal(
+        why(id),
+        "Custom scripts don't run in Paratext 10 (they could run any program)",
+        id,
+      );
       assert.ok(!settings.some((s) => s.id === id), id);
     });
     assert.match(why('btn_chooseBibleModule'), /What to export chooses the books/);

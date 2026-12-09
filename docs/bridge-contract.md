@@ -479,8 +479,8 @@ the export folder.
   `ptxprint.cfg`. Writes nothing. Categories: `c_impEverything`, `c_impLayout`,
   `c_impFontsScript`, `c_impOther` with `c_oth_Body`, `NotesRefs`, `HeaderFooter`, `ThumbTabs`,
   `Advanced`, `Decorate`, `Variables`, `Texpert`, `Finish`; Pictures, Styles, Cover, Front + back matter
-  and Custom script (they bring in files) are refused. A result's `scriptNotImported` is true when the
-  source was a PDF or ZIP and the import asked for a custom script (see below).
+  (they bring in files) and Custom script (never imported) are refused. A result's `scriptNotImported` is true when the
+  source had a custom script switched on; it is never brought in, from any source (see below).
 - `importSettings` also takes `sourceProject` (a short name beside this project) for a
   `source.config`. Still writes nothing.
 - `listProjectConfigs {project?}` → `{project, configs: [{name, locked}]}`: the saved configurations (those
@@ -490,8 +490,8 @@ the export folder.
   `{project, config, created, files, everything, source, scriptNotImported}`: PTXprint's `importConfig` into a
   configuration other than the dialog's open one, on a private copy of the target project (the
   `import` action with `write`); the configuration's changed files are copied back by the Save
-  pipeline's all-or-nothing `copy_back`. All 17 groups are accepted (`c_impStyles`, `c_impPictures`,
-  `c_oth_Cover`, `c_oth_FrontMatter`, `c_oth_customScript`, `c_oth_OverwriteFrtMatter` bring in files).
+  pipeline's all-or-nothing `copy_back`. The 16 groups are accepted (`c_impStyles`, `c_impPictures`,
+  `c_oth_Cover`, `c_oth_FrontMatter`, `c_oth_OverwriteFrtMatter` bring in files; `c_oth_customScript` is refused).
   A configuration that doesn't exist is made with `c_impEverything`. Refused: no `confirmed: true`, a
   locked (password) target, importing a configuration into itself, an unknown project, a bad
   configuration name. `target.project` is a short name beside the project.
